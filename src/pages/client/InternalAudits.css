@@ -1,0 +1,84 @@
+/* Client > Internal audits. Uses the site's theme tokens, so it follows light and dark mode. */
+.ia__muted { color: var(--color-text-secondary); }
+.ia__alert { padding: 10px 14px; border-radius: 10px; background: var(--color-danger-bg); color: var(--color-danger); font-size: 14px; margin-bottom: 14px; }
+
+.ia__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.ia__stats div { display: flex; flex-direction: column; padding: 16px 18px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg-surface); }
+.ia__stats b { font-size: 26px; line-height: 1.1; }
+.ia__stats span { color: var(--color-text-secondary); font-size: 13px; margin-top: 4px; }
+.ia__stats .is-bad b { color: var(--color-danger); }
+.ia__stats .is-warn b { color: var(--color-warning); }
+
+.ia__note { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border: 1px solid var(--color-border); border-left: 3px solid var(--color-accent); border-radius: 10px; background: var(--color-bg-surface); margin-bottom: 20px; }
+.ia__note svg { flex: none; margin-top: 2px; color: var(--color-accent); }
+.ia__note p { margin: 0; font-size: 14px; color: var(--color-text-secondary); }
+.ia__note a { color: var(--color-accent-text); white-space: nowrap; }
+
+.ia__empty { text-align: center; padding: 48px 20px; border: 1px dashed var(--color-border-light); border-radius: 14px; color: var(--color-text-secondary); }
+.ia__empty svg { color: var(--color-accent); }
+.ia__empty h2 { margin: 10px 0 6px; color: var(--color-text-primary); font-size: 20px; }
+.ia__empty p { max-width: 440px; margin: 0 auto 18px; }
+
+.ia__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ia__card { border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg-surface); overflow: hidden; }
+.ia__card.is-open { border-color: var(--color-border-light); }
+.ia__head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ia__head:hover { background: var(--color-bg-surface-hover); }
+.ia__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--color-accent-light); color: var(--color-accent); }
+.ia__main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ia__main b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ia__main small { color: var(--color-text-secondary); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ia__chev { flex: none; color: var(--color-text-tertiary); transition: transform .15s; }
+.is-open .ia__chev { transform: rotate(180deg); }
+
+.ia__chip { flex: none; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--color-neutral-bg); color: var(--color-neutral); }
+.ia__chip--ok { background: var(--color-success-bg); color: var(--color-success); }
+.ia__chip--warn { background: var(--color-warning-bg); color: var(--color-warning); }
+.ia__chip--bad { background: var(--color-danger-bg); color: var(--color-danger); }
+.ia__chip--info { background: var(--color-info-bg); color: var(--color-info); }
+
+.ia__body { padding: 4px 16px 18px; border-top: 1px solid var(--color-border); }
+.ia__body h3 { font-size: 15px; margin: 18px 0 8px; }
+.ia__body h4 { font-size: 14px; margin: 0 0 10px; }
+.ia__meta { display: grid; grid-template-columns: 90px 1fr; gap: 6px 14px; margin: 14px 0 0; font-size: 14px; }
+.ia__meta dt { color: var(--color-text-secondary); }
+.ia__meta dd { margin: 0; }
+.ia__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ia__tags span { padding: 1px 8px; border-radius: 6px; background: var(--color-bg-elevated); font-size: 12px; }
+
+.ia__findings { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ia__findings li { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-secondary); }
+.ia__findings p { margin: 6px 0 4px; font-size: 14px; }
+.ia__findings small { color: var(--color-text-secondary); }
+.ia__findings small.is-bad { color: var(--color-danger); font-weight: 600; }
+.ia__kind { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 6px; background: var(--color-neutral-bg); color: var(--color-neutral); }
+.ia__kind--conformity { background: var(--color-success-bg); color: var(--color-success); }
+.ia__kind--minor_nc { background: var(--color-warning-bg); color: var(--color-warning); }
+.ia__kind--major_nc { background: var(--color-danger-bg); color: var(--color-danger); }
+.ia__kind--observation, .ia__kind--opportunity { background: var(--color-info-bg); color: var(--color-info); }
+.ia__clause { margin-left: 8px; font-size: 12px; color: var(--color-text-secondary); }
+
+.ia__fform { margin-top: 18px; padding: 14px; border: 1px solid var(--color-border); border-radius: 10px; display: grid; gap: 10px; }
+.ia__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ia__form { display: grid; gap: 14px; }
+.ia__label { display: block; font-size: 14px; margin-bottom: 8px; }
+.ia__pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.ia__pick button { padding: 4px 10px; border: 1px solid var(--color-border-light); border-radius: 8px; background: none; color: var(--color-text-secondary); font: inherit; font-size: 13px; cursor: pointer; }
+.ia__pick button.is-on { border-color: var(--color-accent); background: var(--color-accent-light); color: var(--color-accent-text); }
+
+.ia__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.ia__del { margin-left: auto; display: inline-flex; padding: 8px; border: 0; border-radius: 8px; background: none; color: var(--color-text-tertiary); cursor: pointer; }
+.ia__del:hover { color: var(--color-danger); background: var(--color-danger-bg); }
+
+@media (max-width: 640px) {
+  .ia__stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .ia__stats div { padding: 12px; }
+  .ia__stats b { font-size: 22px; }
+  .ia__head { flex-wrap: wrap; gap: 10px; }
+  .ia__main { flex-basis: calc(100% - 100px); }
+  .ia__chip { order: 3; }
+  .ia__row { grid-template-columns: 1fr; }
+  .ia__meta { grid-template-columns: 1fr; gap: 2px; }
+  .ia__meta dd { margin-bottom: 8px; }
+  .ia__findings li { flex-direction: column; }
+}

@@ -125,6 +125,108 @@ export const DEFAULT_RULES = [
       },
     },
   },
+  // ---- ISO 9001:2026 internal audit reminders for clients (30 Nov 2026) ----------------------------------
+  // The client's own audit programme (clause 9.2) lives in client_audits / client_audit_findings (phase56).
+  // All five go to in-app, email and WhatsApp; WhatsApp stays a no-op until a provider is configured.
+  {
+    key: 'audit_upcoming',
+    title: 'Internal audit coming up',
+    description: 'A planned internal audit is 14, 7 and 1 days away.',
+    enabled: true,
+    offsets: [14, 7, 1],
+    channels: ['in_app', 'email', 'whatsapp'],
+    recipient_role: 'client',
+    config: {},
+    templates: {
+      en: {
+        byOffset: {
+          14: { title: 'Internal audit in {{days}} days: {{audit}}', message: 'Your internal audit is planned for {{date}}. Confirm the auditor and the scope, and tell the people being audited.' },
+          7: { title: 'Internal audit in {{days}} days: {{audit}}', message: 'Planned for {{date}}. Check that the records for the clauses in scope are up to date and easy to find.' },
+          1: { title: 'Internal audit tomorrow: {{audit}}', message: 'Your internal audit is planned for {{date}}. Make sure the auditor and the auditees are ready.' },
+        },
+        default: { title: 'Internal audit coming up: {{audit}}', message: 'Planned for {{date}}.' },
+        cta: 'Open internal audits',
+        path: '/client/internal-audits',
+      },
+    },
+  },
+  {
+    key: 'audit_overdue',
+    title: 'Internal audit due or overdue',
+    description: 'A planned internal audit is due today, then 3, 7 and 14 days late. It stops when the audit is completed or cancelled.',
+    enabled: true,
+    offsets: [0, 3, 7, 14],
+    channels: ['in_app', 'email', 'whatsapp'],
+    recipient_role: 'client',
+    config: { lookback_days: 30 },
+    templates: {
+      en: {
+        byOffset: {
+          0: { title: 'Internal audit due today: {{audit}}', message: 'This audit was planned for today ({{date}}). Carry it out and record the result, or move the date.' },
+        },
+        default: { title: 'Internal audit overdue: {{audit}}', message: 'This audit was planned for {{date}} and is {{days}} days late. Complete it, or move the date, so your clause 9.2 record stays accurate.' },
+        cta: 'Open internal audits',
+        path: '/client/internal-audits',
+      },
+    },
+  },
+  {
+    key: 'audit_action_due',
+    title: 'Corrective action due soon',
+    description: 'A corrective action from an internal audit finding is due in 7, 3 and 1 days.',
+    enabled: true,
+    offsets: [7, 3, 1],
+    channels: ['in_app', 'email', 'whatsapp'],
+    recipient_role: 'client',
+    config: {},
+    templates: {
+      en: {
+        byOffset: {
+          1: { title: 'Corrective action due tomorrow', message: '{{finding}} (from {{audit}}) is due on {{date}}. Close it, or agree a new date.' },
+        },
+        default: { title: 'Corrective action due in {{days}} days', message: '{{finding}} (from {{audit}}) is due on {{date}}.' },
+        cta: 'Open internal audits',
+        path: '/client/internal-audits',
+      },
+    },
+  },
+  {
+    key: 'audit_action_overdue',
+    title: 'Corrective action due or overdue',
+    description: 'A corrective action is due today, then 3, 7 and 14 days late. It stops when the action is closed.',
+    enabled: true,
+    offsets: [0, 3, 7, 14],
+    channels: ['in_app', 'email', 'whatsapp'],
+    recipient_role: 'client',
+    config: { lookback_days: 30 },
+    templates: {
+      en: {
+        byOffset: {
+          0: { title: 'Corrective action due today', message: '{{finding}} (from {{audit}}) is due today. Close it, or agree a new date.' },
+        },
+        default: { title: 'Corrective action overdue by {{days}} days', message: '{{finding}} (from {{audit}}) was due on {{date}}. An open nonconformity weakens your ISO 9001 audit result.' },
+        cta: 'Open internal audits',
+        path: '/client/internal-audits',
+      },
+    },
+  },
+  {
+    key: 'audit_programme_gap',
+    title: 'No internal audit planned',
+    description: 'A client who uses the audit programme has not completed an internal audit for about a year and has none planned. Monthly, up to 18 months.',
+    enabled: true,
+    offsets: [30],
+    channels: ['in_app', 'email', 'whatsapp'],
+    recipient_role: 'client',
+    config: { remind_from_days: 335, max_months: 18 },
+    templates: {
+      en: {
+        default: { title: 'Plan your next internal audit', message: 'Clause 9.2 asks for internal audits at planned intervals. Last completed audit: {{last}}. Schedule the next one so your certificate stays secure.' },
+        cta: 'Plan an audit',
+        path: '/client/internal-audits',
+      },
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -158,6 +260,23 @@ export function pickAfter(offsets, daysPast) {
   return fit.length ? fit[0] : null;
 }
 
+/** YYYY-MM-DD for a Date (UTC), so day arithmetic on plain dates never drifts with the time of day. */
+export function dateKey(d) { return new Date(d).toISOString().slice(0, 10); }
+
+/** Whole days from date `b` to date `a` (both YYYY-MM-DD): positive when `a` is later. */
+export function dayDiff(a, b) {
+  return Math.round((Date.parse(`${String(a).slice(0, 10)}T00:00:00Z`) - Date.parse(`${String(b).slice(0, 10)}T00:00:00Z`)) / DAY);
+}
+
+const findingText = (f) => `${f.clause ? `Clause ${f.clause}: ` : ''}${String(f.statement || '').replace(/\s+/g, ' ').trim().slice(0, 90)}`;
+
+async function auditTitles(supabase, findings) {
+  const ids = [...new Set((findings || []).map((f) => f.audit_id))];
+  if (!ids.length) return {};
+  const { data } = await supabase.from('client_audits').select('id, title').in('id', ids);
+  return Object.fromEntries((data || []).map((a) => [a.id, a.title]));
+}
+
 export function eventId(ruleKey, entityId, bucket) {
   return `${ruleKey}:${entityId}:${bucket}`;
 }
@@ -185,7 +304,7 @@ export function renderTemplate(rule, { lang = 'en', bucket, vars = {} } = {}) {
 // Finders: who needs a message right now. Each returns
 //   [{ userId, entityType, entityId, bucket, vars }]
 // ---------------------------------------------------------------------------
-const FINDERS = {
+export const FINDERS = {
   async contractor_trial_ending({ supabase, now, rule }) {
     const trialDays = Number(rule.config?.trial_days) || 30;
     const { data, error } = await supabase
@@ -309,6 +428,122 @@ const FINDERS = {
     }
     return out;
   },
+
+  // ---- Internal audit reminders (phase56) --------------------------------------------------------------
+  async audit_upcoming({ supabase, now, rule }) {
+    const today = dateKey(now);
+    const horizon = Math.max(...rule.offsets);
+    const { data, error } = await supabase
+      .from('client_audits')
+      .select('id, client_id, title, planned_date')
+      .in('status', ['planned', 'in_progress'])
+      .gte('planned_date', today)
+      .lte('planned_date', dateKey(new Date(now.getTime() + horizon * DAY)));
+    if (error) throw error;
+    const out = [];
+    for (const a of data || []) {
+      const daysLeft = dayDiff(a.planned_date, today);
+      const bucket = pickBefore(rule.offsets, daysLeft);
+      if (bucket == null) continue;
+      out.push({ userId: a.client_id, entityType: 'client_audit', entityId: a.id, bucket, vars: { audit: a.title, date: a.planned_date, days: daysLeft } });
+    }
+    return out;
+  },
+
+  async audit_overdue({ supabase, now, rule }) {
+    const today = dateKey(now);
+    const lookback = Number(rule.config?.lookback_days) || 30;
+    const { data, error } = await supabase
+      .from('client_audits')
+      .select('id, client_id, title, planned_date')
+      .in('status', ['planned', 'in_progress'])
+      .lte('planned_date', today)
+      .gte('planned_date', dateKey(new Date(now.getTime() - lookback * DAY)));
+    if (error) throw error;
+    const out = [];
+    for (const a of data || []) {
+      const daysPast = dayDiff(today, a.planned_date);
+      const bucket = pickAfter(rule.offsets, daysPast);
+      if (bucket == null) continue;
+      out.push({ userId: a.client_id, entityType: 'client_audit', entityId: a.id, bucket, vars: { audit: a.title, date: a.planned_date, days: daysPast } });
+    }
+    return out;
+  },
+
+  async audit_action_due({ supabase, now, rule }) {
+    const today = dateKey(now);
+    const horizon = Math.max(...rule.offsets);
+    const { data, error } = await supabase
+      .from('client_audit_findings')
+      .select('id, client_id, audit_id, clause, statement, action_due')
+      .in('kind', ['minor_nc', 'major_nc'])
+      .eq('action_status', 'open')
+      .gte('action_due', today)
+      .lte('action_due', dateKey(new Date(now.getTime() + horizon * DAY)));
+    if (error) throw error;
+    const titles = await auditTitles(supabase, data);
+    const out = [];
+    for (const f of data || []) {
+      const daysLeft = dayDiff(f.action_due, today);
+      const bucket = pickBefore(rule.offsets, daysLeft);
+      if (bucket == null) continue;
+      out.push({ userId: f.client_id, entityType: 'client_audit_finding', entityId: f.id, bucket, vars: { audit: titles[f.audit_id] || 'your internal audit', finding: findingText(f), date: f.action_due, days: daysLeft } });
+    }
+    return out;
+  },
+
+  async audit_action_overdue({ supabase, now, rule }) {
+    const today = dateKey(now);
+    const lookback = Number(rule.config?.lookback_days) || 30;
+    const { data, error } = await supabase
+      .from('client_audit_findings')
+      .select('id, client_id, audit_id, clause, statement, action_due')
+      .in('kind', ['minor_nc', 'major_nc'])
+      .eq('action_status', 'open')
+      .lte('action_due', today)
+      .gte('action_due', dateKey(new Date(now.getTime() - lookback * DAY)));
+    if (error) throw error;
+    const titles = await auditTitles(supabase, data);
+    const out = [];
+    for (const f of data || []) {
+      const daysPast = dayDiff(today, f.action_due);
+      const bucket = pickAfter(rule.offsets, daysPast);
+      if (bucket == null) continue;
+      out.push({ userId: f.client_id, entityType: 'client_audit_finding', entityId: f.id, bucket, vars: { audit: titles[f.audit_id] || 'your internal audit', finding: findingText(f), date: f.action_due, days: daysPast } });
+    }
+    return out;
+  },
+
+  // Only a client who already uses the audit programme (has at least one audit row) is nudged, so nobody who never
+  // opened the feature gets a reminder about it. Reference date: the latest completed audit, else the first audit created.
+  async audit_programme_gap({ supabase, now, rule }) {
+    const today = dateKey(now);
+    const from = Number(rule.config?.remind_from_days) || 335;
+    const maxMonths = Number(rule.config?.max_months) || 18;
+    const { data, error } = await supabase.from('client_audits').select('client_id, status, planned_date, completed_date, created_at');
+    if (error) throw error;
+    const byClient = new Map();
+    for (const a of data || []) {
+      const c = byClient.get(a.client_id) || { upcoming: false, lastDone: null, firstSeen: null };
+      if ((a.status === 'planned' || a.status === 'in_progress') && a.planned_date >= today) c.upcoming = true;
+      if (a.status === 'completed' && a.completed_date && (!c.lastDone || a.completed_date > c.lastDone)) c.lastDone = a.completed_date;
+      const made = String(a.created_at || '').slice(0, 10);
+      if (made && (!c.firstSeen || made < c.firstSeen)) c.firstSeen = made;
+      byClient.set(a.client_id, c);
+    }
+    const out = [];
+    for (const [clientId, c] of byClient) {
+      if (c.upcoming) continue;
+      const ref = c.lastDone || c.firstSeen;
+      if (!ref) continue;
+      const age = dayDiff(today, ref);
+      if (age < from) continue;
+      const months = Math.floor(age / 30);
+      if (months > maxMonths) continue;
+      out.push({ userId: clientId, entityType: 'client', entityId: clientId, bucket: months, vars: { last: c.lastDone || 'none recorded yet', days: age } });
+    }
+    return out;
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -342,7 +577,7 @@ async function deliverDefault({ supabase, candidate, rule, message, profile, evI
 
   if (channels.includes('whatsapp')) {
     try {
-      const r = await sendWhatsApp({ to: profile?.phone, text: `${message.title}\n${message.message}\n${link}` });
+      const r = await sendWhatsApp({ to: profile?.phone, text: `${message.title}\n${message.message}\n${link}`, params: [message.title, message.message, link] });
       results.whatsapp = r?.ok ? 'sent' : `skipped: ${r?.skipped || r?.error || 'not configured'}`;
     } catch (e) {
       results.whatsapp = `failed: ${e.message}`;

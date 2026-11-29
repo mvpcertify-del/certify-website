@@ -137,6 +137,7 @@ const PaymentPlaceholder = lazy(() => import('./pages/client/PaymentPlaceholder'
 const StartPayment = lazy(() => import('./pages/client/StartPayment'));
 const GapAnalysis = lazy(() => import('./pages/client/GapAnalysis'));
 const MyCertificates = lazy(() => import('./pages/client/MyCertificates'));
+const InternalAudits = lazy(() => import('./pages/client/InternalAudits'));
 const Referrals = lazy(() => import('./pages/referrals/Referrals'));
 const ReferralProgramDashboard = lazy(() => import('./pages/referrals/ReferralProgramDashboard'));
 const ReferralCommissions = lazy(() => import('./pages/referrals/ReferralCommissions'));
@@ -346,6 +347,11 @@ function AppRoutes() {
             <Route path="/client/certificates" element={
               <ProtectedRoute allowedRoles={[ROLES.CLIENT]}>
                 <MyCertificates />
+              </ProtectedRoute>
+            } />
+            <Route path="/client/internal-audits" element={
+              <ProtectedRoute allowedRoles={[ROLES.CLIENT]}>
+                <InternalAudits />
               </ProtectedRoute>
             } />
 

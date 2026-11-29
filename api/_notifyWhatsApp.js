@@ -12,6 +12,11 @@
 //                       https://graph.facebook.com/v21.0/<PHONE_NUMBER_ID>/messages
 //   WHATSAPP_API_TOKEN  bearer token / access token
 //   WHATSAPP_FROM       (optional) sender id, only needed by some providers
+//   WHATSAPP_TEMPLATE_NAME  (needed for reminders) the name of a message template approved in Meta Business Manager.
+//                       WhatsApp only delivers a business-started message as an approved template; free text is accepted
+//                       only inside 24 hours of the customer's last message. The template body takes three variables:
+//                       {{1}} the title, {{2}} the message, {{3}} the link.
+//   WHATSAPP_TEMPLATE_LANG  (optional) template language code, default "en"
 //
 // The request body below matches the Meta WhatsApp Cloud API (the most common
 // "WhatsApp Business API"). If the client picks a different provider (e.g.
@@ -20,6 +25,8 @@
 const WA_API_URL = process.env.WHATSAPP_API_URL;
 const WA_API_TOKEN = process.env.WHATSAPP_API_TOKEN;
 const WA_FROM = process.env.WHATSAPP_FROM;
+const WA_TEMPLATE = process.env.WHATSAPP_TEMPLATE_NAME;
+const WA_TEMPLATE_LANG = process.env.WHATSAPP_TEMPLATE_LANG || 'en';
 
 export function whatsAppConfigured() {
   return !!(WA_API_URL && WA_API_TOKEN);
@@ -33,8 +40,13 @@ function normalisePhone(raw) {
   return digits.length >= 8 ? digits : null;
 }
 
-// Send one WhatsApp text message. Best-effort: never throws.
-export async function sendWhatsApp({ to, text }) {
+// A template variable may not contain newlines, tabs or runs of spaces.
+const oneLine = (v) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, 900);
+
+// Send one WhatsApp message. Best-effort: never throws.
+//   params  [title, message, link]: sent through the approved template when WHATSAPP_TEMPLATE_NAME is set.
+//   text    the free-text fallback, used when no template is configured (only delivers inside the 24-hour window).
+export async function sendWhatsApp({ to, text, params }) {
   const phone = normalisePhone(to);
   if (!phone) return { ok: false, skipped: 'no-recipient' };
   if (!whatsAppConfigured()) return { ok: false, skipped: 'not-configured' };
@@ -50,8 +62,16 @@ export async function sendWhatsApp({ to, text }) {
         messaging_product: 'whatsapp',
         ...(WA_FROM ? { from: WA_FROM } : {}),
         to: phone,
-        type: 'text',
-        text: { body: text },
+        ...(WA_TEMPLATE && Array.isArray(params) && params.length
+          ? {
+            type: 'template',
+            template: {
+              name: WA_TEMPLATE,
+              language: { code: WA_TEMPLATE_LANG },
+              components: [{ type: 'body', parameters: params.map((v) => ({ type: 'text', text: oneLine(v) || '-' })) }],
+            },
+          }
+          : { type: 'text', text: { body: text } }),
       }),
     });
     if (!resp.ok) {
