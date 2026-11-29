@@ -381,6 +381,7 @@ export const ZONES = [
           { id: 'qms_docs', label: 'Document Control & SOPs', path: '/qms/documents' },
           { id: 'qms_capa', label: 'Non-Conformance & CAPA', path: '/qms/capa' },
           { id: 'qms_audits', label: 'Internal Audits', path: '/qms/audits' },
+          { id: 'qms_companion', label: 'ISO 9001:2026 Companion', path: '/qms/companion' },
           { id: 'qms_risks', label: 'Risks & Objectives', path: '/qms/risks' },
           { id: 'qms_suppliers', label: 'Suppliers', path: '/qms/suppliers' },
           { id: 'qms_training', label: 'Training & Competence', path: '/qms/training' },
