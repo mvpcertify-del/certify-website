@@ -54,9 +54,14 @@ export default function ReferralTraining() {
             <p style={{ margin: '4px 0 0', color: 'var(--color-text-secondary)' }}>{t('refTraining.academyDesc', 'Nine short modules with quizzes: registering clients, email templates by country, booking meetings and recording results, and marketing Certify.cx™. Sign in with this same account.')}</p>
           </div>
         </div>
-        <a href={wikiUrl('academy')} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-          <Button variant="primary" size="md" type="button">{t('refTraining.academyOpen', 'Open the Academy')} <ArrowRight size={16} /></Button>
-        </a>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <a href={`${wikiUrl('academy')}#quick-start`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+            <Button variant="primary" size="md" type="button"><PlayCircle size={16} /> {t('refTraining.watchQuickStart', 'Watch the 90-second quick start')}</Button>
+          </a>
+          <a href={wikiUrl('academy')} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+            <Button variant="outline" size="md" type="button">{t('refTraining.academyOpen', 'Open the Academy')} <ArrowRight size={16} /></Button>
+          </a>
+        </div>
       </div>
 
       <DashboardBoxes
