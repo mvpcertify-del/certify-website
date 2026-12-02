@@ -1,0 +1,55 @@
+/* Affiliate > Contacts. Uses the site's theme tokens, so it follows light and dark mode. */
+.ct__muted { color: var(--color-text-secondary); }
+.ct__alert { padding: 10px 14px; border-radius: 10px; background: var(--color-danger-bg); color: var(--color-danger); font-size: 14px; margin-bottom: 14px; }
+
+.ct__bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.ct__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct__tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-surface); color: var(--color-text-secondary); font: inherit; font-size: 14px; cursor: pointer; }
+.ct__tabs button span { padding: 0 7px; border-radius: 99px; background: var(--color-bg-elevated); font-size: 12px; }
+.ct__tabs button:hover { border-color: var(--color-border-light); color: var(--color-text-primary); }
+.ct__tabs button.is-on { border-color: var(--color-accent); background: var(--color-accent-light); color: var(--color-accent-text); }
+.ct__search { display: flex; align-items: center; gap: 8px; min-width: 240px; padding: 0 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-surface); color: var(--color-text-tertiary); }
+.ct__search:focus-within { border-color: var(--color-accent); }
+.ct__search input { flex: 1; min-width: 0; padding: 9px 0; border: 0; outline: 0; background: none; color: var(--color-text-primary); font: inherit; font-size: 14px; }
+
+.ct__empty { text-align: center; padding: 48px 20px; border: 1px dashed var(--color-border-light); border-radius: 14px; color: var(--color-text-secondary); }
+.ct__empty svg { color: var(--color-accent); }
+.ct__empty h2 { margin: 10px 0 6px; color: var(--color-text-primary); font-size: 20px; }
+.ct__empty p { max-width: 420px; margin: 0 auto 18px; }
+
+.ct__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.ct__card { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg-surface); }
+.ct__top { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; }
+.ct__who { display: flex; flex-direction: column; min-width: 0; }
+.ct__who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct__who small { color: var(--color-text-secondary); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct__kind { flex: none; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--color-neutral-bg); color: var(--color-neutral); }
+.ct__kind--client { background: var(--color-success-bg); color: var(--color-success); }
+.ct__kind--certification_body { background: var(--color-info-bg); color: var(--color-info); }
+.ct__kind--auditor { background: var(--color-warning-bg); color: var(--color-warning); }
+.ct__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct__tags span { padding: 1px 8px; border-radius: 6px; background: var(--color-bg-elevated); font-size: 12px; }
+.ct__notes { margin: 0; font-size: 14px; color: var(--color-text-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ct__foot { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--color-border); }
+.ct__status { padding: 6px 10px; border: 1px solid var(--color-border-light); border-radius: 8px; background: var(--color-bg-secondary); color: var(--color-text-primary); font: inherit; font-size: 13px; }
+.ct__status[data-status="interested"] { border-color: var(--color-success); }
+.ct__status[data-status="not_interested"] { color: var(--color-text-tertiary); }
+.ct__acts { display: flex; gap: 2px; }
+.ct__acts a, .ct__acts button { display: inline-flex; padding: 7px; border: 0; border-radius: 8px; background: none; color: var(--color-text-secondary); cursor: pointer; }
+.ct__acts a:hover, .ct__acts button:hover { background: var(--color-bg-surface-hover); color: var(--color-text-primary); }
+.ct__acts .is-del:hover { background: var(--color-danger-bg); color: var(--color-danger); }
+.ct__hint { margin-top: 22px; color: var(--color-text-secondary); font-size: 14px; }
+.ct__hint a { color: var(--color-accent-text); }
+
+.ct__form { display: grid; gap: 14px; }
+.ct__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ct__label { display: block; font-size: 14px; margin-bottom: 8px; }
+.ct__pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct__pick button { padding: 5px 11px; border: 1px solid var(--color-border-light); border-radius: 8px; background: none; color: var(--color-text-secondary); font: inherit; font-size: 13px; cursor: pointer; }
+.ct__pick button.is-on { border-color: var(--color-accent); background: var(--color-accent-light); color: var(--color-accent-text); }
+
+@media (max-width: 640px) {
+  .ct__search { width: 100%; }
+  .ct__row { grid-template-columns: 1fr; }
+  .ct__list { grid-template-columns: 1fr; }
+}

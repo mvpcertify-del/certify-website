@@ -38,6 +38,7 @@ import {
   Briefcase,
   Receipt,
   ClipboardCheck,
+  Contact,
   Search,
   Zap,
   Paperclip,
@@ -190,6 +191,7 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
     // box that opens it is called Clients too. Two names for one screen is
     // exactly the confusion the box grid was meant to remove.
     { path: '/referrals', labelKey: 'nav.referralClients', icon: Gift, kind: KIND_CREATE, permissions: [PERMISSIONS.VIEW_REFERRALS], allowedRoles: [ROLES.REFERRAL, ROLES.CONSULTANCY] },
+    { path: '/referrals/contacts', labelKey: 'nav.referralContacts', icon: Contact, kind: KIND_CREATE, permissions: [PERMISSIONS.VIEW_REFERRALS], allowedRoles: [ROLES.REFERRAL, ROLES.CONSULTANCY] },
     // Marketing Tools and Training also have boxes on the dashboard. They are
     // repeated here on purpose: the 7 Sep report from a live partner was "I
     // can't access the ready email template", and she was looking at the

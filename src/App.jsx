@@ -147,6 +147,7 @@ const ReferralMaterials = lazy(() => import('./pages/referrals/ReferralMaterials
 const ReferralTemplates = lazy(() => import('./pages/referrals/ReferralTemplates'));
 const ReferralTraining = lazy(() => import('./pages/referrals/ReferralTraining'));
 const ReferralMarketing = lazy(() => import('./pages/referrals/ReferralMarketing'));
+const Contacts = lazy(() => import('./pages/referrals/Contacts'));
 const PartnerContract = lazy(() => import('./pages/partner/PartnerContract'));
 
 // Lightweight fallback shown while a route's chunk is being fetched. Kept tiny
@@ -694,6 +695,11 @@ function AppRoutes() {
             <Route path="/referrals/marketing" element={
               <ProtectedRoute requiredPermission={PERMISSIONS.VIEW_REFERRALS}>
                 <ReferralMarketing />
+              </ProtectedRoute>
+            } />
+            <Route path="/referrals/contacts" element={
+              <ProtectedRoute requiredPermission={PERMISSIONS.VIEW_REFERRALS}>
+                <Contacts />
               </ProtectedRoute>
             } />
 
