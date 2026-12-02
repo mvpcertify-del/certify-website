@@ -42,6 +42,8 @@
 .ct__hint a { color: var(--color-accent-text); }
 
 .ct__form { display: grid; gap: 14px; }
+.ct__form .form-input, .ct__form .form-select, .ct__form .form-textarea { width: 100%; box-sizing: border-box; }
+.ct__row > * { min-width: 0; }
 .ct__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ct__label { display: block; font-size: 14px; margin-bottom: 8px; }
 .ct__pick { display: flex; flex-wrap: wrap; gap: 6px; }

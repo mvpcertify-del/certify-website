@@ -259,6 +259,8 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
               <NavLink
                 key={item.path}
                 to={item.path}
+                // /referrals is the prefix of the other affiliate pages (contacts, marketing, training): match it exactly.
+                end={item.path === '/referrals'}
                 className={({ isActive }) =>
                   `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`
                 }

@@ -61,6 +61,8 @@
 .ia__fform { margin-top: 18px; padding: 14px; border: 1px solid var(--color-border); border-radius: 10px; display: grid; gap: 10px; }
 .ia__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ia__form { display: grid; gap: 14px; }
+.ia__form .form-input, .ia__form .form-select, .ia__form .form-textarea, .ia__fform .form-input, .ia__fform .form-select, .ia__fform .form-textarea { width: 100%; box-sizing: border-box; }
+.ia__row > * { min-width: 0; }
 .ia__label { display: block; font-size: 14px; margin-bottom: 8px; }
 .ia__pick { display: flex; flex-wrap: wrap; gap: 6px; }
 .ia__pick button { padding: 4px 10px; border: 1px solid var(--color-border-light); border-radius: 8px; background: none; color: var(--color-text-secondary); font: inherit; font-size: 13px; cursor: pointer; }
