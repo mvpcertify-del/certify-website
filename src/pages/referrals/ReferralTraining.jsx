@@ -45,6 +45,25 @@ export default function ReferralTraining() {
         </div>
       </div>
 
+      {/* The 90-second quick start plays right here (client, 2 Dec 2026). The file is hosted on Certify.wiki, so it is
+          streamed from there; a <video> element needs no cross-origin set-up. */}
+      <div className="referral-training__panel referral-training__video" id="quick-start" style={{ marginBottom: 20 }}>
+        <div>
+          <h2 className="referral-training__panel-title" style={{ marginTop: 0 }}>{t('refTraining.quickStartTitle', 'Quick start: 90 seconds')}</h2>
+          <p style={{ margin: '4px 0 0', color: 'var(--color-text-secondary)' }}>{t('refTraining.quickStartDesc', 'Watch this first. It shows how to move around your dashboard and how to add the clients, certification bodies and auditors you contact.')}</p>
+        </div>
+        <video
+          controls
+          preload="metadata"
+          playsInline
+          poster={wikiUrl('videos/affiliate-quick-start-poster.jpg')}
+          style={{ width: '100%', maxWidth: 760, aspectRatio: '16 / 9', borderRadius: 12, background: '#000', display: 'block', marginTop: 14 }}
+          aria-label="Certify.cx™ affiliate quick start video"
+        >
+          <source src={wikiUrl('videos/affiliate-quick-start.mp4')} type="video/mp4" />
+        </video>
+      </div>
+
       {/* The full course lives on the knowledge hub (client, 28 Nov 2026). Same login, so no second registration. */}
       <div className="referral-training__panel" style={{ marginBottom: 20, display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
@@ -54,14 +73,9 @@ export default function ReferralTraining() {
             <p style={{ margin: '4px 0 0', color: 'var(--color-text-secondary)' }}>{t('refTraining.academyDesc', 'Nine short modules with quizzes: registering clients, email templates by country, booking meetings and recording results, and marketing Certify.cx™. Sign in with this same account.')}</p>
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <a href={`${wikiUrl('academy')}#quick-start`} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-            <Button variant="primary" size="md" type="button"><PlayCircle size={16} /> {t('refTraining.watchQuickStart', 'Watch the 90-second quick start')}</Button>
-          </a>
-          <a href={wikiUrl('academy')} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-            <Button variant="outline" size="md" type="button">{t('refTraining.academyOpen', 'Open the Academy')} <ArrowRight size={16} /></Button>
-          </a>
-        </div>
+        <a href={wikiUrl('academy')} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+          <Button variant="primary" size="md" type="button">{t('refTraining.academyOpen', 'Open the Academy')} <ArrowRight size={16} /></Button>
+        </a>
       </div>
 
       <DashboardBoxes
