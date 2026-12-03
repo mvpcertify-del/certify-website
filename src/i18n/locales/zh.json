@@ -198,6 +198,9 @@
     "freeGapAnalysis": "Free Gap Analysis"
   },
   "auth": {
+    "chooseRole": "选择您的加入方式",
+    "chooseConsultant": "顾问",
+    "chooseOther": "选择其他账户类型",
     "sendingResetLink": "发送中…",
     "welcomeBack": "欢迎回来",
     "signInSubtitle": "登录您的 Certify.cx™ 账户",
@@ -253,7 +256,7 @@
     "backToInfo": "返回信息填写",
     "registrationSubmitted": "注册已提交",
     "thankYouRegister": "感谢您注册成为{{type}}！",
-    "registrationUnderReview": "您的注册申请正在审核中。CertifyCX 管理员将核实您的信息并批准您的账户。账户获批后，您即可登录。",
+    "registrationUnderReview": "您的注册申请正在审核中。Certify.cx™ 管理员将核实您的信息并批准您的账户。账户获批后，您即可登录。",
     "verifyYourEmail": "验证您的电子邮箱",
     "verificationEmailSent": "我们已向 {{email}} 发送了一封验证邮件。",
     "checkInboxMessage": "请查收您的收件箱并点击确认链接以激活账户。验证完成后，您即可登录仪表板。",
@@ -293,7 +296,7 @@
     "roleCertBody": "认证机构",
     "roleCertBodyDesc": "以获认可的机构身份合作，提供 ISO 认证。",
     "roleInvestor": "投资者",
-    "roleInvestorDesc": "探索与 CertifyCX 的投资机会。",
+    "roleInvestorDesc": "探索与 Certify.cx™ 的投资机会。",
     "enterYourEmail": "输入您的电子邮箱",
     "yourName": "您的姓名",
     "yourNamePlaceholder": "全名",
@@ -310,7 +313,7 @@
     "continueWithGoogle": "通过 Google 继续",
     "oauthCodeTitle": "确认是您本人",
     "oauthCodeSubtitle": "我们已向 {{email}} 发送验证码。输入验证码以继续。",
-    "newToCertify": "初次使用 Certify.cx？",
+    "newToCertify": "初次使用 Certify.cx™？",
     "createAccountLink": "创建账户",
     "alreadyMember": "已经是会员？",
     "logInLink": "登录",
@@ -771,7 +774,7 @@
     "benefits": "优势",
     "rulesRegulations": "规则与条例",
     "readyToStart": "准备好开始了吗？",
-    "joinCertifyCX": "以{{article}}{{type}}身份加入 CertifyCX，成为 ISO 认证未来的一部分。",
+    "joinCertifyCX": "以{{article}}{{type}}身份加入 Certify.cx™，成为 ISO 认证未来的一部分。",
     "registerAs": "注册为{{type}}",
     "alreadyHaveAccount": "已有账户？立即登录"
   },
@@ -938,14 +941,14 @@
     "shareableLinksDesc": "向相关方分享注册链接。每个链接均包含供自助注册的优势、规则与条例。",
     "whatsApp": "WhatsApp",
     "preview": "预览",
-    "joinCertifyCXMsg": "以{{article}}{{type}}身份加入 CertifyCX！",
+    "joinCertifyCXMsg": "以{{article}}{{type}}身份加入 Certify.cx™！",
     "registerHere": "在此注册：",
-    "invitationSubject": "邀请您加入 CertifyCX —",
+    "invitationSubject": "邀请您加入 Certify.cx™ —",
     "hello": "您好，",
-    "invitationBody": "诚邀您以{{article}}{{type}}身份加入 CertifyCX。",
+    "invitationBody": "诚邀您以{{article}}{{type}}身份加入 Certify.cx™。",
     "learnMore": "您可以在此处注册并进一步了解相关优势、规则与条例：",
     "bestRegards": "此致敬礼，",
-    "certifyCXTeam": "CertifyCX 团队",
+    "certifyCXTeam": "Certify.cx™ 团队",
     "reportsTitle": "报告",
     "reportsSubtitle": "平台审计日志与分析文档",
     "loadingReports": "正在加载报告…",
@@ -1337,9 +1340,9 @@
     "benefit3": "匹配您所在行业的专业审核员",
     "benefit4": "从申请到证书的实时跟踪",
     "flexiblePayment": "灵活付款——全额付款或 12 个月分期计划",
-    "joinISOMsg": "在 CertifyCX 上获得 {{code}} 认证！",
+    "joinISOMsg": "在 Certify.cx™ 上获得 {{code}} 认证！",
     "invitationSubject": "获得认证：",
-    "invitationBody": "我想分享一个在 CertifyCX 上获取 {{code}} 认证的专属链接。",
+    "invitationBody": "我想分享一个在 Certify.cx™ 上获取 {{code}} 认证的专属链接。",
     "publicTagline": "您通往 {{code}} 认证的直接路径"
   },
   "pricing": {
@@ -1763,7 +1766,7 @@
     "certificationBody": {
       "title": "认证机构",
       "singular": "认证机构",
-      "desc": "作为获得认可的认证机构与 CertifyCX 合作，为我们不断增长的客户群体提供 ISO 认证服务。",
+      "desc": "作为获得认可的认证机构与 Certify.cx™ 合作，为我们不断增长的客户群体提供 ISO 认证服务。",
       "benefits": [
         "接触不断增长的 ISO 认证客户群",
         "简化的审核管理与排期工具",
@@ -1775,14 +1778,14 @@
         "必须是获相关认可机构承认的认证机构",
         "遵守 ISO/IEC 17021 对管理体系认证的要求",
         "严格保持公正性与保密标准",
-        "遵循 CertifyCX 平台准则与服务水平协议",
+        "遵循 Certify.cx™ 平台准则与服务水平协议",
         "按时提交审核报告与认证决定"
       ]
     },
     "consultancy": {
       "title": "咨询机构",
       "singular": "咨询机构",
-      "desc": "以咨询合作伙伴身份加入 CertifyCX，以专业指导帮助组织获得 ISO 认证。",
+      "desc": "以咨询合作伙伴身份加入 Certify.cx™，以专业指导帮助组织获得 ISO 认证。",
       "benefits": [
         "对接寻求 ISO 认证指导的企业",
         "使用平台工具管理客户项目",
@@ -1794,14 +1797,14 @@
         "须具备 ISO 管理体系方面的相关行业经验",
         "保持专业操守与职业道德标准",
         "向客户提供准确、诚实的指导",
-        "遵守 CertifyCX 平台条款与条件",
+        "遵守 Certify.cx™ 平台条款与条件",
         "对所有客户信息严格保密"
       ]
     },
     "referral": {
       "title": "推荐",
       "singular": "推荐合作伙伴",
-      "desc": "向 CertifyCX 推荐客户即可赚取 10% 佣金。被推荐的客户首次购买可享 9 折优惠！",
+      "desc": "向 Certify.cx™ 推荐客户即可赚取 10% 佣金。被推荐的客户首次购买可享 9 折优惠！",
       "benefits": [
         "每笔成功推荐赚取 10% 佣金",
         "您推荐的客户购买时享有 10% 折扣",
@@ -1820,7 +1823,7 @@
     "client": {
       "title": "客户",
       "singular": "客户",
-      "desc": "通过 CertifyCX 申请 ISO 认证，让从申请到批准的整个流程更加顺畅。",
+      "desc": "通过 Certify.cx™ 申请 ISO 认证，让从申请到批准的整个流程更加顺畅。",
       "benefits": [
         "简便的 ISO 认证在线申请流程",
         "实时追踪您的认证状态",
@@ -1832,14 +1835,14 @@
         "注册时提供准确的公司与联系信息",
         "在认证过程中配合指派的审核员",
         "持续保持已认证管理体系的合规性",
-        "管理体系如有重大变更须通知 CertifyCX",
+        "管理体系如有重大变更须通知 Certify.cx™",
         "按所选方案及时支付认证费用"
       ]
     },
     "auditor": {
       "title": "审核员",
       "singular": "审核员",
-      "desc": "以认证审核员身份加入 CertifyCX，为全球各地的组织开展 ISO 审核。",
+      "desc": "以认证审核员身份加入 Certify.cx™，为全球各地的组织开展 ISO 审核。",
       "benefits": [
         "获得跨多个地区的审核任务",
         "通过平台管理审核日程与报告",
@@ -1851,14 +1854,14 @@
         "须持有相关审核员资质（如受过 ISO 19011 培训）",
         "在所有审核中保持独立性与客观性",
         "在约定期限内提交审核报告",
-        "遵循 CertifyCX 的审核规程与报告标准",
+        "遵循 Certify.cx™ 的审核规程与报告标准",
         "对所有审核发现与客户信息保密"
       ]
     },
     "investor": {
       "title": "投资者",
       "singular": "投资者",
-      "desc": "探索与 CertifyCX 的投资机会——数字化 ISO 认证管理的未来。",
+      "desc": "探索与 Certify.cx™ 的投资机会——数字化 ISO 认证管理的未来。",
       "benefits": [
         "市场增长——全球 ISO 认证需求持续上升",
         "具备经常性收入模式的可扩展 SaaS 平台",
@@ -1871,7 +1874,7 @@
         "所分享的一切财务信息严格保密",
         "投资条款须经协商并达成双方一致",
         "遵守适用的证券与投资法规",
-        "如需详细方案，请联系 CertifyCX 团队：support@certify.cx"
+        "如需详细方案，请联系 Certify.cx™ 团队：support@certify.cx"
       ]
     }
   },
@@ -1919,9 +1922,9 @@
     "carriesCode": "附带您的折扣码，成交后佣金即归于您。",
     "carriesDoc": "会附上以下标准的简介文件：{{list}}",
     "carriesDocNone": "若您所选标准已有简介文件，将一并附上。",
-    "centrallyWritten": "由 Certify.cx 以公司名义撰写并发送——您无需输入任何内容。",
+    "centrallyWritten": "由 Certify.cx™ 以公司名义撰写并发送——您无需输入任何内容。",
     "inviteTitle": "客户邀请函",
-    "inviteSubject": "诚邀您通过 Certify.cx 取得 ISO 认证",
+    "inviteSubject": "诚邀您通过 Certify.cx™ 取得 ISO 认证",
     "inviteDesc": "简短介绍，附上您的折扣码和直达结账的链接。适合发送给您已经联系过的客户。",
     "inviteCta": "前往客户页面发送",
     "proposalTitle": "标准提案信",
@@ -1931,7 +1934,7 @@
   },
   "refMarketing": {
     "composeTitle": "发送给客户",
-    "composeHint": "选择客户与标准，勾选随信附上的内容，然后发送。所有内容均由 Certify.cx 撰写并发送——您无需输入或附加任何东西。",
+    "composeHint": "选择客户与标准，勾选随信附上的内容，然后发送。所有内容均由 Certify.cx™ 撰写并发送——您无需输入或附加任何东西。",
     "chooseClient": "客户",
     "chooseClientPlaceholder": "选择客户…",
     "noLeads": "您还没有可联系的客户。请先在客户页面添加一位。",
@@ -1976,7 +1979,7 @@
     "sendInviteDesc": "把您的折扣码带给客户的介绍信。",
     "sendInviteStep1": "在客户表格中找到该客户——邀请就在该行发送。",
     "sendInviteStep2": "点击该行的「发送邀请」。",
-    "sendInviteStep3": "信函以 Certify.cx 名义发出，其中已包含您的折扣码，您无需撰写或附加任何内容。",
+    "sendInviteStep3": "信函以 Certify.cx™ 名义发出，其中已包含您的折扣码，您无需撰写或附加任何内容。",
     "sendInviteStep4": "该行会更新为已发送邀请，方便您看出还有谁在等您的消息。",
     "sendProposalTitle": "发送标准提案",
     "sendProposalDesc": "正式的提案信函，并附上公司简介与该标准的简介文件。",
@@ -1984,7 +1987,7 @@
     "sendProposalStep2": "选择本次提案所针对的 ISO 标准。",
     "sendProposalStep3": "勾选要附上公司简介、该标准的简介文件，或两者都附上。",
     "sendProposalStep4": "说明该公司是否已持有认证——信函措辞会据此调整。",
-    "sendProposalStep5": "点击「立即发送」。信函将以 Certify.cx 名义发出，并附有您的折扣码。",
+    "sendProposalStep5": "点击「立即发送」。信函将以 Certify.cx™ 名义发出，并附有您的折扣码。",
     "discountCodeTitle": "您的折扣码与推荐链接",
     "discountCodeDesc": "客户如何与您绑定，以及您的折扣码能为客户带来什么。",
     "discountCodeStep1": "打开「可分享的优惠券」，查看发给您的折扣码与推荐链接。",

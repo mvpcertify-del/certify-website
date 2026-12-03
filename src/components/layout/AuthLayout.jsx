@@ -8,10 +8,13 @@ export default function AuthLayout() {
   const location = useLocation();
   const { t } = useTranslation();
   const isSignUp = location.pathname === '/signup';
-  const hasType = new URLSearchParams(location.search).get('type');
+  const query = new URLSearchParams(location.search);
+  const hasType = query.get('type');
+  // The account-type list shown first on Sign Up needs room for two columns.
+  const isChooser = isSignUp && !hasType && query.get('as') !== 'client' && !query.get('ref');
   // The plain client sign-up is the same size as the login page; only the partner registration
   // wizard (/signup?type=...) and the application form need the wider card.
-  const isWide = (isSignUp && !!hasType) || location.pathname === '/client/apply';
+  const isWide = (isSignUp && !!hasType) || isChooser || location.pathname === '/client/apply';
   const isExtraWide = isSignUp && !!hasType;
 
   return (

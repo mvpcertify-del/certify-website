@@ -213,6 +213,9 @@
     "freeGapAnalysis": "Free Gap Analysis"
   },
   "auth": {
+    "chooseRole": "Choose how you want to join",
+    "chooseConsultant": "Consultant",
+    "chooseOther": "Choose a different account type",
     "sendingResetLink": "Sending…",
     "welcomeBack": "Welcome back",
     "signInSubtitle": "Log in to your Certify.cx™ account",
@@ -271,7 +274,7 @@
     "backToInfo": "Back to Info",
     "registrationSubmitted": "Registration Submitted",
     "thankYouRegister": "Thank you for registering as {{type}}!",
-    "registrationUnderReview": "Your registration is now under review. A CertifyCX administrator will verify your details and approve your account. You will be able to log in once your account has been approved.",
+    "registrationUnderReview": "Your registration is now under review. A Certify.cx™ administrator will verify your details and approve your account. You will be able to log in once your account has been approved.",
     "verifyYourEmail": "Verify Your Email",
     "verificationEmailSent": "We've sent a verification email to {{email}}.",
     "checkInboxMessage": "Please check your inbox and click the confirmation link to activate your account. Once verified, you can log in to your dashboard.",
@@ -311,7 +314,7 @@
     "roleCertBody": "Certification Body",
     "roleCertBodyDesc": "Partner as an accredited body to deliver ISO certification.",
     "roleInvestor": "Investor",
-    "roleInvestorDesc": "Explore investment opportunities with CertifyCX.",
+    "roleInvestorDesc": "Explore investment opportunities with Certify.cx™.",
     "enterYourEmail": "Enter your email",
     "yourName": "Your name",
     "yourNamePlaceholder": "Full name",
@@ -328,7 +331,7 @@
     "continueWithGoogle": "Continue with Google",
     "oauthCodeTitle": "Confirm it's you",
     "oauthCodeSubtitle": "We sent a code to {{email}}. Enter it to continue.",
-    "newToCertify": "New to Certify.cx?",
+    "newToCertify": "New to Certify.cx™?",
     "createAccountLink": "Create an account",
     "alreadyMember": "Already a member?",
     "logInLink": "Log in",
@@ -801,7 +804,7 @@
     "benefits": "Benefits",
     "rulesRegulations": "Rules & Regulations",
     "readyToStart": "Ready to get started?",
-    "joinCertifyCX": "Join CertifyCX as {{article}} {{type}} and be part of the future of ISO certification.",
+    "joinCertifyCX": "Join Certify.cx™ as {{article}} {{type}} and be part of the future of ISO certification.",
     "registerAs": "Register as {{type}}",
     "alreadyHaveAccount": "Already have an account? Sign In"
   },
@@ -968,14 +971,14 @@
     "shareableLinksDesc": "Share registration links with stakeholders. Each link includes benefits, rules & regulations for self-registration.",
     "whatsApp": "WhatsApp",
     "preview": "Preview",
-    "joinCertifyCXMsg": "Join CertifyCX as {{article}} {{type}}!",
+    "joinCertifyCXMsg": "Join Certify.cx™ as {{article}} {{type}}!",
     "registerHere": "Register here:",
-    "invitationSubject": "Invitation to join CertifyCX —",
+    "invitationSubject": "Invitation to join Certify.cx™ —",
     "hello": "Hello,",
-    "invitationBody": "You are invited to join CertifyCX as {{article}} {{type}}.",
+    "invitationBody": "You are invited to join Certify.cx™ as {{article}} {{type}}.",
     "learnMore": "You can register and learn more about the benefits, rules & regulations here:",
     "bestRegards": "Best regards,",
-    "certifyCXTeam": "CertifyCX Team",
+    "certifyCXTeam": "Certify.cx™ Team",
     "reportsTitle": "Reports",
     "reportsSubtitle": "Platform audit logs and analytical documents",
     "loadingReports": "Loading reports...",
@@ -1374,9 +1377,9 @@
     "benefit3": "Expert auditors matched to your industry",
     "benefit4": "Real-time tracking from application to certificate",
     "flexiblePayment": "Flexible payment — full payment or 12-month plan",
-    "joinISOMsg": "Get certified with {{code}} on CertifyCX!",
+    "joinISOMsg": "Get certified with {{code}} on Certify.cx™!",
     "invitationSubject": "Get certified with",
-    "invitationBody": "I'd like to share a direct link for {{code}} certification on CertifyCX.",
+    "invitationBody": "I'd like to share a direct link for {{code}} certification on Certify.cx™.",
     "publicTagline": "Your direct path to {{code}} certification"
   },
   "pricing": {
@@ -1821,7 +1824,7 @@
     "certificationBody": {
       "title": "Certification Bodies",
       "singular": "Certification Body",
-      "desc": "Partner with CertifyCX as an accredited certification body to provide ISO certification services to our growing client base.",
+      "desc": "Partner with Certify.cx™ as an accredited certification body to provide ISO certification services to our growing client base.",
       "benefits": [
         "Access to a growing pool of clients seeking ISO certification",
         "Streamlined audit management and scheduling tools",
@@ -1833,14 +1836,14 @@
         "Must be an accredited certification body recognized by relevant accreditation bodies",
         "Comply with ISO/IEC 17021 requirements for management system certification",
         "Maintain strict impartiality and confidentiality standards",
-        "Follow CertifyCX platform guidelines and service level agreements",
+        "Follow Certify.cx™ platform guidelines and service level agreements",
         "Provide timely audit reports and certification decisions"
       ]
     },
     "consultancy": {
       "title": "Consultancies",
       "singular": "Consultancy",
-      "desc": "Join CertifyCX as a consultancy partner and help organizations achieve ISO certification with expert guidance.",
+      "desc": "Join Certify.cx™ as a consultancy partner and help organizations achieve ISO certification with expert guidance.",
       "benefits": [
         "Connect with businesses seeking ISO certification guidance",
         "Access platform tools for managing client engagements",
@@ -1852,14 +1855,14 @@
         "Must have relevant industry experience in ISO management systems",
         "Maintain professional conduct and ethical standards",
         "Provide accurate and honest guidance to clients",
-        "Comply with CertifyCX platform terms and conditions",
+        "Comply with Certify.cx™ platform terms and conditions",
         "Keep all client information strictly confidential"
       ]
     },
     "referral": {
       "title": "Affiliate",
       "singular": "Affiliate",
-      "desc": "Earn commission by referring clients to Certify.cx. Referred clients get 10% off their first purchase!",
+      "desc": "Earn commission by referring clients to Certify.cx™. Referred clients get 10% off their first purchase!",
       "benefits": [
         "Earn commission on every successful referral",
         "Your referrals get 10% discount on their purchase",
@@ -1878,7 +1881,7 @@
     "client": {
       "title": "Clients",
       "singular": "Client",
-      "desc": "Apply for ISO certification through CertifyCX and streamline your certification journey from application to approval.",
+      "desc": "Apply for ISO certification through Certify.cx™ and streamline your certification journey from application to approval.",
       "benefits": [
         "Simple online application process for ISO certifications",
         "Track your certification status in real-time",
@@ -1890,14 +1893,14 @@
         "Provide accurate company and contact information during registration",
         "Cooperate with assigned auditors during the certification process",
         "Maintain compliance with your certified management systems",
-        "Notify CertifyCX of any significant changes to your management system",
+        "Notify Certify.cx™ of any significant changes to your management system",
         "Timely payment of certification fees as per your chosen plan"
       ]
     },
     "auditor": {
       "title": "Auditors",
       "singular": "Auditor",
-      "desc": "Join CertifyCX as a certified auditor and conduct ISO audits for organizations worldwide.",
+      "desc": "Join Certify.cx™ as a certified auditor and conduct ISO audits for organizations worldwide.",
       "benefits": [
         "Get assigned to audit engagements across multiple regions",
         "Manage audit schedules and reports through the platform",
@@ -1909,14 +1912,14 @@
         "Must hold relevant auditor qualifications (e.g., ISO 19011 trained)",
         "Maintain independence and objectivity during all audits",
         "Submit audit reports within the agreed timelines",
-        "Follow CertifyCX audit protocols and reporting standards",
+        "Follow Certify.cx™ audit protocols and reporting standards",
         "Keep all audit findings and client information confidential"
       ]
     },
     "contractor": {
       "title": "Contractors",
       "singular": "Contractor",
-      "desc": "Join CertifyCX as a contractor — complete assigned tasks, upload evidence of your work, and track your payments from your own dashboard.",
+      "desc": "Join Certify.cx™ as a contractor — complete assigned tasks, upload evidence of your work, and track your payments from your own dashboard.",
       "benefits": [
         "Receive tasks with clear KPIs and deadlines",
         "Upload evidence of completed work directly to your dashboard",
@@ -1934,7 +1937,7 @@
     "investor": {
       "title": "Investors",
       "singular": "Investor",
-      "desc": "Explore investment opportunities with CertifyCX — the future of digital ISO certification management.",
+      "desc": "Explore investment opportunities with Certify.cx™ — the future of digital ISO certification management.",
       "benefits": [
         "Growing market — ISO certification demand is increasing globally",
         "Scalable SaaS platform with recurring revenue model",
@@ -1947,7 +1950,7 @@
         "All financial information shared is strictly confidential",
         "Investment terms are subject to negotiation and mutual agreement",
         "Comply with applicable securities and investment regulations",
-        "Contact the CertifyCX team at support@certify.cx for detailed proposals"
+        "Contact the Certify.cx™ team at support@certify.cx for detailed proposals"
       ]
     }
   },
@@ -1995,9 +1998,9 @@
     "carriesCode": "Carries your discount code, so the sale is credited to you.",
     "carriesDoc": "Attaches the briefing document for: {{list}}",
     "carriesDocNone": "Attaches a briefing document when one exists for the standard you choose.",
-    "centrallyWritten": "Written and sent by Certify.cx under the company name — nothing to type.",
+    "centrallyWritten": "Written and sent by Certify.cx™ under the company name — nothing to type.",
     "inviteTitle": "Client invitation",
-    "inviteSubject": "You are invited to get ISO certified with Certify.cx",
+    "inviteSubject": "You are invited to get ISO certified with Certify.cx™",
     "inviteDesc": "A short introduction with your discount code and a link straight to checkout. Send it to a client you have already spoken to.",
     "inviteCta": "Send from Clients",
     "proposalTitle": "Standard proposal letter",
@@ -2007,7 +2010,7 @@
   },
   "refMarketing": {
     "composeTitle": "Send to a client",
-    "composeHint": "Choose the client and the standard, tick what should go with the letter, and send. Everything is written and sent by Certify.cx — there is nothing to type or attach yourself.",
+    "composeHint": "Choose the client and the standard, tick what should go with the letter, and send. Everything is written and sent by Certify.cx™ — there is nothing to type or attach yourself.",
     "chooseClient": "Client",
     "chooseClientPlaceholder": "Choose a client…",
     "noLeads": "You have no clients to write to yet. Add one on the Clients screen first.",
@@ -2052,7 +2055,7 @@
     "sendInviteDesc": "The introduction letter that carries your discount code to the client.",
     "sendInviteStep1": "Find the client in your Clients table — invites are sent from the row itself.",
     "sendInviteStep2": "Press Send Invite on that row.",
-    "sendInviteStep3": "The letter goes out from Certify.cx with your discount code already inside it, so you write and attach nothing.",
+    "sendInviteStep3": "The letter goes out from Certify.cx™ with your discount code already inside it, so you write and attach nothing.",
     "sendInviteStep4": "The row updates to show the invite was sent, so you can see who is still waiting to hear from you.",
     "sendProposalTitle": "Sending a standard proposal",
     "sendProposalDesc": "The formal proposal letter, with the company profile and the standard’s brochure attached.",
@@ -2060,7 +2063,7 @@
     "sendProposalStep2": "Choose the ISO standard the proposal is about.",
     "sendProposalStep3": "Tick whether to attach the company profile, the standard’s brochure, or both.",
     "sendProposalStep4": "Say whether the company already holds a certification — the letter is worded differently if it does.",
-    "sendProposalStep5": "Press Send now. The letter leaves under the Certify.cx name with your discount code inside it.",
+    "sendProposalStep5": "Press Send now. The letter leaves under the Certify.cx™ name with your discount code inside it.",
     "discountCodeTitle": "Your discount code and referral link",
     "discountCodeDesc": "How a client is tied to you, and what your code gives them.",
     "discountCodeStep1": "Open Coupons to share to see the code and referral link issued to you.",
@@ -2302,12 +2305,12 @@
     "globalTitleB": "for",
     "globalTitleAccent": "Every Business",
     "globalDesc": "Serving Micro Companies, SMEs and Enterprises in 120+ countries.",
-    "globalCta": "Join Certify.cx Today",
+    "globalCta": "Join Certify.cx™ Today",
     "footTag": "Certify.cx™ — Global Compliance Marketplace"
   },
   "odooSync": {
     "title": "Odoo accounting sync",
-    "subtitle": "Verified card payments for certification orders are mirrored into Odoo as a customer, an invoice and a payment. Certify.cx continues to issue the customer-facing invoice.",
+    "subtitle": "Verified card payments for certification orders are mirrored into Odoo as a customer, an invoice and a payment. Certify.cx™ continues to issue the customer-facing invoice.",
     "testConnection": "Test connection",
     "syncNow": "Sync now",
     "retry": "Retry",

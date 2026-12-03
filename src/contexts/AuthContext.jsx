@@ -190,11 +190,11 @@ export function AuthProvider({ children }) {
 
     if (profile?.is_active === false) {
       await supabase.auth.signOut();
-      return { ok: false, error: 'Your account has been deactivated. Please contact a CertifyCX administrator.' };
+      return { ok: false, error: 'Your account has been deactivated. Please contact a Certify.cx™ administrator.' };
     }
     if (profile?.approval_status === 'pending') {
       await supabase.auth.signOut();
-      return { ok: false, error: 'Your registration is pending approval. A CertifyCX administrator will review and verify your account shortly.' };
+      return { ok: false, error: 'Your registration is pending approval. A Certify.cx™ administrator will review and verify your account shortly.' };
     }
     if (profile?.approval_status === 'rejected') {
       await supabase.auth.signOut();

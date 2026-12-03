@@ -87,7 +87,7 @@ export default function ShareableLinks() {
     const copy = getStakeholderCopy(type, t);
     // `article` only means anything in English ("a" vs "an Investor"); the
     // other locales ignore the placeholder in their own phrasing.
-    const article = type.id === 'investor' ? 'an' : 'a';
+    const article = /^[aeiou]/i.test(copy.singularTitle) ? 'an' : 'a';
     const text = `${t('admin.joinCertifyCXMsg', { article, type: copy.singularTitle })}\n\n${copy.description}\n\n${t('admin.registerHere')} ${link}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };

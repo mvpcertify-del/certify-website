@@ -476,8 +476,8 @@ async function setActive(req, res) {
     const who = target?.full_name || target?.email || 'A user';
     const userTitle = isActive ? 'Account reactivated' : 'Account deactivated';
     const userMessage = isActive
-      ? 'Your CertifyCX account has been reactivated. You can log in again.'
-      : 'Your CertifyCX account has been deactivated. Contact a CertifyCX administrator for help.';
+      ? 'Your Certify.cx™ account has been reactivated. You can log in again.'
+      : 'Your Certify.cx™ account has been deactivated. Contact a Certify.cx™ administrator for help.';
 
     await supabaseAdmin
       .from('notifications')

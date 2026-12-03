@@ -74,8 +74,8 @@ export async function approveRegistration(req, res) {
       ? 'Registration Approved'
       : 'Registration Declined';
     const notifMessage = decision === 'approved'
-      ? 'Your CertifyCX registration has been approved! You can now log in and access your dashboard.'
-      : 'Your CertifyCX registration has been declined. Please contact support at support@certify.cx for more information.';
+      ? 'Your Certify.cx™ registration has been approved! You can now log in and access your dashboard.'
+      : 'Your Certify.cx™ registration has been declined. Please contact support at support@certify.cx for more information.';
 
     await supabaseAdmin.from('notifications').insert([{
       user_id: userId,

@@ -198,6 +198,9 @@
     "freeGapAnalysis": "Free Gap Analysis"
   },
   "auth": {
+    "chooseRole": "Wählen Sie, wie Sie beitreten möchten",
+    "chooseConsultant": "Berater",
+    "chooseOther": "Anderen Kontotyp wählen",
     "sendingResetLink": "Wird gesendet…",
     "welcomeBack": "Willkommen zurück",
     "signInSubtitle": "Melden Sie sich bei Ihrem Certify.cx™-Konto an",
@@ -253,7 +256,7 @@
     "backToInfo": "Zurück zu den Daten",
     "registrationSubmitted": "Registrierung übermittelt",
     "thankYouRegister": "Vielen Dank für Ihre Registrierung als {{type}}!",
-    "registrationUnderReview": "Ihre Registrierung wird nun geprüft. Ein CertifyCX-Administrator wird Ihre Angaben verifizieren und Ihr Konto freigeben. Sobald Ihr Konto genehmigt wurde, können Sie sich anmelden.",
+    "registrationUnderReview": "Ihre Registrierung wird nun geprüft. Ein Certify.cx™-Administrator wird Ihre Angaben verifizieren und Ihr Konto freigeben. Sobald Ihr Konto genehmigt wurde, können Sie sich anmelden.",
     "verifyYourEmail": "Bestätigen Sie Ihre E-Mail-Adresse",
     "verificationEmailSent": "Wir haben eine Bestätigungs-E-Mail an {{email}} gesendet.",
     "checkInboxMessage": "Bitte überprüfen Sie Ihren Posteingang und klicken Sie auf den Bestätigungslink, um Ihr Konto zu aktivieren. Nach der Bestätigung können Sie sich bei Ihrem Dashboard anmelden.",
@@ -293,7 +296,7 @@
     "roleCertBody": "Zertifizierungsstelle",
     "roleCertBodyDesc": "Werden Sie Partner als akkreditierte Stelle für ISO-Zertifizierungen.",
     "roleInvestor": "Investor",
-    "roleInvestorDesc": "Entdecken Sie Investitionsmöglichkeiten bei CertifyCX.",
+    "roleInvestorDesc": "Entdecken Sie Investitionsmöglichkeiten bei Certify.cx™.",
     "enterYourEmail": "Geben Sie Ihre E-Mail-Adresse ein",
     "yourName": "Ihr Name",
     "yourNamePlaceholder": "Vollständiger Name",
@@ -310,7 +313,7 @@
     "continueWithGoogle": "Weiter mit Google",
     "oauthCodeTitle": "Bestätigen Sie, dass Sie es sind",
     "oauthCodeSubtitle": "Wir haben einen Code an {{email}} gesendet. Geben Sie ihn ein, um fortzufahren.",
-    "newToCertify": "Neu bei Certify.cx?",
+    "newToCertify": "Neu bei Certify.cx™?",
     "createAccountLink": "Konto erstellen",
     "alreadyMember": "Bereits Mitglied?",
     "logInLink": "Anmelden",
@@ -771,7 +774,7 @@
     "benefits": "Vorteile",
     "rulesRegulations": "Regeln & Bestimmungen",
     "readyToStart": "Bereit loszulegen?",
-    "joinCertifyCX": "Treten Sie CertifyCX als {{article}} {{type}} bei und werden Sie Teil der Zukunft der ISO-Zertifizierung.",
+    "joinCertifyCX": "Treten Sie Certify.cx™ als {{article}} {{type}} bei und werden Sie Teil der Zukunft der ISO-Zertifizierung.",
     "registerAs": "Als {{type}} registrieren",
     "alreadyHaveAccount": "Sie haben bereits ein Konto? Anmelden"
   },
@@ -938,14 +941,14 @@
     "shareableLinksDesc": "Teilen Sie Registrierungslinks mit Stakeholdern. Jeder Link enthält Vorteile sowie Regeln & Bestimmungen für die Selbstregistrierung.",
     "whatsApp": "WhatsApp",
     "preview": "Vorschau",
-    "joinCertifyCXMsg": "Treten Sie CertifyCX als {{article}} {{type}} bei!",
+    "joinCertifyCXMsg": "Treten Sie Certify.cx™ als {{article}} {{type}} bei!",
     "registerHere": "Hier registrieren:",
-    "invitationSubject": "Einladung, CertifyCX beizutreten —",
+    "invitationSubject": "Einladung, Certify.cx™ beizutreten —",
     "hello": "Hallo,",
-    "invitationBody": "Sie sind eingeladen, CertifyCX als {{article}} {{type}} beizutreten.",
+    "invitationBody": "Sie sind eingeladen, Certify.cx™ als {{article}} {{type}} beizutreten.",
     "learnMore": "Hier können Sie sich registrieren und mehr über die Vorteile sowie Regeln & Bestimmungen erfahren:",
     "bestRegards": "Mit freundlichen Grüßen,",
-    "certifyCXTeam": "Das CertifyCX-Team",
+    "certifyCXTeam": "Das Certify.cx™-Team",
     "reportsTitle": "Berichte",
     "reportsSubtitle": "Plattform-Audit-Protokolle und Analysedokumente",
     "loadingReports": "Berichte werden geladen...",
@@ -1337,9 +1340,9 @@
     "benefit3": "Erfahrene Auditoren, passend zu Ihrer Branche",
     "benefit4": "Echtzeit-Nachverfolgung vom Antrag bis zum Zertifikat",
     "flexiblePayment": "Flexible Zahlung – vollständige Zahlung oder 12-Monats-Plan",
-    "joinISOMsg": "Lassen Sie sich mit {{code}} auf CertifyCX zertifizieren!",
+    "joinISOMsg": "Lassen Sie sich mit {{code}} auf Certify.cx™ zertifizieren!",
     "invitationSubject": "Lassen Sie sich zertifizieren mit",
-    "invitationBody": "Ich möchte einen Direktlink für die {{code}}-Zertifizierung auf CertifyCX teilen.",
+    "invitationBody": "Ich möchte einen Direktlink für die {{code}}-Zertifizierung auf Certify.cx™ teilen.",
     "publicTagline": "Ihr direkter Weg zur {{code}}-Zertifizierung"
   },
   "pricing": {
@@ -1763,7 +1766,7 @@
     "certificationBody": {
       "title": "Zertifizierungsstellen",
       "singular": "Zertifizierungsstelle",
-      "desc": "Werden Sie Partner von CertifyCX als akkreditierte Zertifizierungsstelle und bieten Sie ISO-Zertifizierungsleistungen für unseren wachsenden Kundenstamm an.",
+      "desc": "Werden Sie Partner von Certify.cx™ als akkreditierte Zertifizierungsstelle und bieten Sie ISO-Zertifizierungsleistungen für unseren wachsenden Kundenstamm an.",
       "benefits": [
         "Zugang zu einem wachsenden Kreis von Kunden mit ISO-Zertifizierungsbedarf",
         "Schlanke Werkzeuge für Auditverwaltung und Terminplanung",
@@ -1775,14 +1778,14 @@
         "Muss eine von den zuständigen Akkreditierungsstellen anerkannte Zertifizierungsstelle sein",
         "Einhaltung der Anforderungen der ISO/IEC 17021 für Managementsystem-Zertifizierungen",
         "Strikte Wahrung von Unparteilichkeit und Vertraulichkeit",
-        "Einhaltung der CertifyCX-Plattformrichtlinien und Service-Level-Vereinbarungen",
+        "Einhaltung der Certify.cx™-Plattformrichtlinien und Service-Level-Vereinbarungen",
         "Fristgerechte Auditberichte und Zertifizierungsentscheidungen"
       ]
     },
     "consultancy": {
       "title": "Beratungsunternehmen",
       "singular": "Beratungsunternehmen",
-      "desc": "Werden Sie Beratungspartner von CertifyCX und begleiten Sie Organisationen fachkundig zur ISO-Zertifizierung.",
+      "desc": "Werden Sie Beratungspartner von Certify.cx™ und begleiten Sie Organisationen fachkundig zur ISO-Zertifizierung.",
       "benefits": [
         "Kontakt zu Unternehmen, die Beratung zur ISO-Zertifizierung suchen",
         "Zugriff auf Plattform-Werkzeuge zur Betreuung Ihrer Mandate",
@@ -1794,14 +1797,14 @@
         "Einschlägige Berufserfahrung mit ISO-Managementsystemen erforderlich",
         "Professionelles Auftreten und ethische Standards wahren",
         "Kunden sachlich richtig und ehrlich beraten",
-        "Die Geschäftsbedingungen der CertifyCX-Plattform einhalten",
+        "Die Geschäftsbedingungen der Certify.cx™-Plattform einhalten",
         "Sämtliche Kundeninformationen streng vertraulich behandeln"
       ]
     },
     "referral": {
       "title": "Empfehlung",
       "singular": "Empfehlungspartner",
-      "desc": "Verdienen Sie 10 % Provision, indem Sie Kunden an CertifyCX empfehlen. Empfohlene Kunden erhalten 10 % Rabatt auf ihren ersten Einkauf!",
+      "desc": "Verdienen Sie 10 % Provision, indem Sie Kunden an Certify.cx™ empfehlen. Empfohlene Kunden erhalten 10 % Rabatt auf ihren ersten Einkauf!",
       "benefits": [
         "10 % Provision für jede erfolgreiche Empfehlung",
         "Ihre Empfohlenen erhalten 10 % Rabatt auf ihren Einkauf",
@@ -1820,7 +1823,7 @@
     "client": {
       "title": "Kunden",
       "singular": "Kunde",
-      "desc": "Beantragen Sie Ihre ISO-Zertifizierung über CertifyCX und gestalten Sie den Weg vom Antrag bis zur Freigabe reibungslos.",
+      "desc": "Beantragen Sie Ihre ISO-Zertifizierung über Certify.cx™ und gestalten Sie den Weg vom Antrag bis zur Freigabe reibungslos.",
       "benefits": [
         "Einfacher Online-Antragsprozess für ISO-Zertifizierungen",
         "Zertifizierungsstatus in Echtzeit verfolgen",
@@ -1832,14 +1835,14 @@
         "Bei der Registrierung korrekte Unternehmens- und Kontaktdaten angeben",
         "Während des Zertifizierungsprozesses mit den zugewiesenen Auditoren zusammenarbeiten",
         "Die Konformität Ihrer zertifizierten Managementsysteme aufrechterhalten",
-        "CertifyCX über wesentliche Änderungen an Ihrem Managementsystem informieren",
+        "Certify.cx™ über wesentliche Änderungen an Ihrem Managementsystem informieren",
         "Zertifizierungsgebühren gemäß gewähltem Tarif fristgerecht zahlen"
       ]
     },
     "auditor": {
       "title": "Auditoren",
       "singular": "Auditor",
-      "desc": "Werden Sie zertifizierter Auditor bei CertifyCX und führen Sie ISO-Audits für Organisationen weltweit durch.",
+      "desc": "Werden Sie zertifizierter Auditor bei Certify.cx™ und führen Sie ISO-Audits für Organisationen weltweit durch.",
       "benefits": [
         "Auditaufträge in mehreren Regionen erhalten",
         "Auditpläne und Berichte über die Plattform verwalten",
@@ -1851,14 +1854,14 @@
         "Einschlägige Auditorenqualifikation erforderlich (z. B. ISO 19011 geschult)",
         "Unabhängigkeit und Objektivität bei allen Audits wahren",
         "Auditberichte innerhalb der vereinbarten Fristen einreichen",
-        "Auditprotokolle und Berichtsstandards von CertifyCX befolgen",
+        "Auditprotokolle und Berichtsstandards von Certify.cx™ befolgen",
         "Alle Auditfeststellungen und Kundendaten vertraulich behandeln"
       ]
     },
     "investor": {
       "title": "Investoren",
       "singular": "Investor",
-      "desc": "Entdecken Sie Investitionsmöglichkeiten bei CertifyCX — der Zukunft des digitalen ISO-Zertifizierungsmanagements.",
+      "desc": "Entdecken Sie Investitionsmöglichkeiten bei Certify.cx™ — der Zukunft des digitalen ISO-Zertifizierungsmanagements.",
       "benefits": [
         "Wachsender Markt — die Nachfrage nach ISO-Zertifizierung steigt weltweit",
         "Skalierbare SaaS-Plattform mit wiederkehrenden Erlösen",
@@ -1919,9 +1922,9 @@
     "carriesCode": "Enthält Ihren Rabattcode, damit der Verkauf Ihnen gutgeschrieben wird.",
     "carriesDoc": "Hängt die Informationsunterlage an für: {{list}}",
     "carriesDocNone": "Hängt eine Informationsunterlage an, sofern es für die gewählte Norm eine gibt.",
-    "centrallyWritten": "Von Certify.cx im Namen des Unternehmens verfasst und versendet — Sie müssen nichts schreiben.",
+    "centrallyWritten": "Von Certify.cx™ im Namen des Unternehmens verfasst und versendet — Sie müssen nichts schreiben.",
     "inviteTitle": "Kundeneinladung",
-    "inviteSubject": "Sie sind eingeladen, sich mit Certify.cx ISO-zertifizieren zu lassen",
+    "inviteSubject": "Sie sind eingeladen, sich mit Certify.cx™ ISO-zertifizieren zu lassen",
     "inviteDesc": "Eine kurze Vorstellung mit Ihrem Rabattcode und einem Link direkt zur Kasse. Für Kunden, mit denen Sie bereits gesprochen haben.",
     "inviteCta": "Aus „Kunden“ senden",
     "proposalTitle": "Angebotsschreiben zur Norm",
@@ -1931,7 +1934,7 @@
   },
   "refMarketing": {
     "composeTitle": "An einen Kunden senden",
-    "composeHint": "Wählen Sie Kunde und Norm, kreuzen Sie an, was dem Schreiben beiliegen soll, und senden Sie. Alles wird von Certify.cx verfasst und versendet — Sie müssen nichts tippen und nichts anhängen.",
+    "composeHint": "Wählen Sie Kunde und Norm, kreuzen Sie an, was dem Schreiben beiliegen soll, und senden Sie. Alles wird von Certify.cx™ verfasst und versendet — Sie müssen nichts tippen und nichts anhängen.",
     "chooseClient": "Kunde",
     "chooseClientPlaceholder": "Kunde wählen…",
     "noLeads": "Sie haben noch keine Kunden, an die Sie schreiben können. Legen Sie zuerst einen im Bereich „Kunden“ an.",
@@ -1976,7 +1979,7 @@
     "sendInviteDesc": "Das Vorstellungsschreiben, das Ihren Rabattcode zum Kunden bringt.",
     "sendInviteStep1": "Suchen Sie den Kunden in Ihrer Kundentabelle — Einladungen werden direkt aus der Zeile versendet.",
     "sendInviteStep2": "Klicken Sie in dieser Zeile auf „Einladung senden“.",
-    "sendInviteStep3": "Das Schreiben geht unter dem Namen Certify.cx hinaus, Ihr Rabattcode bereits darin — Sie schreiben und hängen nichts an.",
+    "sendInviteStep3": "Das Schreiben geht unter dem Namen Certify.cx™ hinaus, Ihr Rabattcode bereits darin — Sie schreiben und hängen nichts an.",
     "sendInviteStep4": "Die Zeile zeigt danach, dass die Einladung versendet wurde, sodass Sie sehen, wer noch auf Nachricht wartet.",
     "sendProposalTitle": "Ein Angebot zu einer Norm senden",
     "sendProposalDesc": "Das förmliche Angebotsschreiben, mit Unternehmensprofil und Informationsunterlage zur Norm im Anhang.",
@@ -1984,7 +1987,7 @@
     "sendProposalStep2": "Wählen Sie die ISO-Norm, um die es im Angebot geht.",
     "sendProposalStep3": "Kreuzen Sie an, ob das Unternehmensprofil, die Informationsunterlage zur Norm oder beides angehängt werden soll.",
     "sendProposalStep4": "Geben Sie an, ob das Unternehmen bereits zertifiziert ist — das Schreiben ist dann anders formuliert.",
-    "sendProposalStep5": "Klicken Sie auf „Jetzt senden“. Das Schreiben geht unter dem Namen Certify.cx hinaus, mit Ihrem Rabattcode darin.",
+    "sendProposalStep5": "Klicken Sie auf „Jetzt senden“. Das Schreiben geht unter dem Namen Certify.cx™ hinaus, mit Ihrem Rabattcode darin.",
     "discountCodeTitle": "Ihr Rabattcode und Ihr Empfehlungslink",
     "discountCodeDesc": "Wie ein Kunde Ihnen zugeordnet wird und was Ihr Code ihm bringt.",
     "discountCodeStep1": "Öffnen Sie „Gutscheine zum Teilen“, um den Code und den Empfehlungslink zu sehen, die Ihnen zugewiesen wurden.",

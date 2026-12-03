@@ -96,7 +96,7 @@ export default function RegisterLanding() {
         <div className="reg-landing__cta">
           <h3 className="reg-landing__cta-title">{t('register.readyToStart')}</h3>
           <p className="reg-landing__cta-desc">
-            {t('register.joinCertifyCX', { article: config.id === 'investor' ? 'an' : 'a', type: copy.singularTitle })}
+            {t('register.joinCertifyCX', { article: /^[aeiou]/i.test(copy.singularTitle) ? 'an' : 'a', type: copy.singularTitle })}
           </p>
           <div className="reg-landing__cta-actions">
             <button

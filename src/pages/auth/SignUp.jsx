@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import SocialButtons from '../../components/auth/SocialButtons';
 import AuthSwitch from '../../components/auth/AuthSwitch';
+import SignUpChooser from './SignUpChooser';
 import SignupCodeStep from '../../components/auth/SignupCodeStep';
-import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useSearchParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { LOGIN_OTP_ENABLED, SIGNUP_CODE_ENABLED, randomPassword } from '../../config/loginMode';
@@ -100,19 +101,28 @@ const fetchGeoapifyOptions = async (text, type) => {
 // contact someone" the client asked for.
 export default function SignUp() {
   const [searchParams] = useSearchParams();
+  const { user, loading: authLoading, getRoleDashboard } = useAuth();
   const registrationType = searchParams.get('type') || '';
   const stakeholderConfig = getStakeholderType(registrationType);
 
-  // A valid ?type= in the URL (from the invite-only /register/:type landing
-  // pages or a shared link) goes to that stakeholder wizard.
+  // Registration is a first-time step (boss, 3 Dec 2026): someone who is ALREADY signed in when they open this page goes
+  // straight to their own dashboard. It is decided once, on arrival, because the code sign-up itself signs the person in
+  // half way through creating the account and must not be interrupted.
+  const [arrival, setArrival] = useState(null); // null = still checking, 'new', 'member'
+  if (arrival === null && !authLoading) setArrival(user ? 'member' : 'new');
+  if (arrival === null) return null;
+  if (arrival === 'member' && user) return <Navigate to={getRoleDashboard(user.role)} replace />;
+
+  // A valid ?type= (from the chooser, a /register/:type page or a shared link) opens that account type's form.
   if (registrationType && stakeholderConfig) {
     return <StakeholderSignUpWizard stakeholderConfig={stakeholderConfig} registrationType={registrationType} />;
   }
 
-  // Public sign up is for CLIENTS only (client request). Auditors, CBs,
-  // consultancies and referrals/affiliates are invite-only — they reach their
-  // wizard through a shared /register/:type link, never the public /signup.
-  return <SimpleClientSignUp />;
+  // The short client form: picked in the chooser, or arrived through a partner's referral link (?ref=), which is a
+  // client invitation and should not ask them what they are.
+  if (searchParams.get('as') === 'client' || searchParams.get('ref')) return <SimpleClientSignUp />;
+
+  return <SignUpChooser />;
 }
 
 function SimpleClientSignUp() {
@@ -352,6 +362,9 @@ function SimpleClientSignUp() {
       </form>
 
       <AuthSwitch to="/login" prompt={t('auth.alreadyMember')} label={t('auth.logInLink')} />
+      {!referralCode && (
+        <p className="auth-form__footer-text"><Link to="/signup" className="auth-form__link">{t('auth.chooseOther')}</Link></p>
+      )}
     </div>
   );
 }
@@ -1226,6 +1239,7 @@ function StakeholderSignUpWizard({ stakeholderConfig, registrationType }) {
       </form>
 
       <AuthSwitch to="/login" prompt={t('auth.alreadyMember')} label={t('auth.logInLink')} />
+      <p className="auth-form__footer-text"><Link to="/signup" className="auth-form__link">{t('auth.chooseOther')}</Link></p>
       {registrationType && (
         <p className="auth-form__footer-text">
           <Link to={`/register/${registrationType}`} className="auth-form__link">{t('auth.backToInfo')}</Link>

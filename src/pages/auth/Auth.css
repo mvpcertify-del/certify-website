@@ -652,3 +652,14 @@
 /* Forgot / reset password: the login look without the tall minimum, so the card fits its content. */
 .auth-form--login.auth-form--compact { min-height: 0; }
 .auth-form--compact .auth-form__success-icon { align-self: center; }
+
+/* Sign Up: choose the account type */
+.auth-choose__grid { list-style: none; margin: 18px 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.auth-choose__card { display: flex; align-items: center; gap: 12px; height: 100%; padding: 14px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg-surface); color: var(--color-text-primary); text-decoration: none; transition: border-color .15s, transform .15s; }
+.auth-choose__card:hover, .auth-choose__card:focus-visible { border-color: var(--choose, var(--color-accent)); transform: translateY(-1px); }
+.auth-choose__icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--choose) 15%, transparent); color: var(--choose); }
+.auth-choose__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; text-align: start; }
+.auth-choose__text small { color: var(--color-text-secondary); font-size: 12.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.auth-choose__go { flex: none; color: var(--color-text-tertiary); }
+[dir="rtl"] .auth-choose__go { transform: scaleX(-1); }
+@media (max-width: 640px) { .auth-choose__grid { grid-template-columns: 1fr; } }
