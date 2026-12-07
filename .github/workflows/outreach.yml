@@ -1,15 +1,20 @@
 name: Outreach hourly job
 
-# Vercel's own cron runs once a day on this plan, which is too coarse for sending in each country's business hours.
-# This free scheduler calls the two outreach jobs every hour. They send nothing unless the Outreach page is set to
-# Live (after a test email and an approval), so a run while it is off or in dry run is harmless.
-
-# Resumed 7 Dec 2026 (boss), from midhat@certify.wiki with answers going to support.certify@gmail.com: one email every
-# 20 minutes. The job runs every 10 minutes and the engine keeps the 20-minute gap itself, so a late scheduler cannot
-# bunch two emails together. To pause: set the Outreach page to Off (immediate), or comment the schedule out.
+# University campaign, resumed 7 Dec 2026 (boss): from midhat@certify.wiki, answers to support.certify@gmail.com, one
+# email every 20 minutes.
+#
+# GitHub's scheduler is far too irregular for that (an hourly cron here ran only every 8 to 12 hours), so ONE run stays
+# alive and calls the job every 10 minutes for 5 hours 40 minutes; the engine keeps the 20-minute gap itself. The schedule
+# only queues the next run behind the current one. Changing this file starts a run at once.
+#
+# To pause: set the Outreach page to Off (immediate, sends nothing). To stop the runs too, delete the `schedule` and `push`
+# triggers. TURN THIS OFF when the campaign is over: a long-running job uses many Actions minutes if the repo is private.
 on:
   schedule:
     - cron: '*/10 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/outreach.yml']
   workflow_dispatch: {}
 
 concurrency:
@@ -19,14 +24,24 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     env:
       OUTREACH_CRON_SECRET: ${{ secrets.OUTREACH_CRON_SECRET }}
     steps:
-      - name: Send what is due
+      - name: Send what is due, every 10 minutes
         run: |
-          if [ -z "$OUTREACH_CRON_SECRET" ]; then echo 'OUTREACH_CRON_SECRET is not set in GitHub (Settings, Secrets and variables, Actions)'; exit 1; fi
-          curl --fail-with-body -sS -m 90 -H "Authorization: Bearer $OUTREACH_CRON_SECRET" "https://certify.cx/api/notify-event?job=outreach-send"
-      - name: Read replies
-        run: |
-          curl --fail-with-body -sS -m 90 -H "Authorization: Bearer $OUTREACH_CRON_SECRET" "https://certify.cx/api/notify-event?job=outreach-replies"
+          if [ -z "$OUTREACH_CRON_SECRET" ]; then echo '::error::OUTREACH_CRON_SECRET is not set in GitHub (Settings, Secrets and variables, Actions)'; exit 1; fi
+          call() {
+            # Counts only. The log of a public repository is public, so the dry-run list of institution names is dropped.
+            curl -sS -m 90 -H "Authorization: Bearer $OUTREACH_CRON_SECRET" "https://certify.cx/api/notify-event?job=$1" \
+              | jq -c 'del(.wouldSend)' 2>/dev/null || echo '{"ok":false,"error":"no answer"}'
+          }
+          for round in $(seq 1 34); do
+            sent=$(call outreach-send)
+            echo "round $round send: $sent"
+            # The first rounds and every email sent are also noted on the run page, so progress can be seen without the log.
+            if [ "$round" -le 3 ] || echo "$sent" | grep -q '"sent":1\|"failed":[1-9]'; then echo "::notice title=send $round::$sent"; fi
+            replies=$(call outreach-replies)
+            echo "round $round replies: $replies"
+            if [ "$round" -lt 34 ]; then sleep 600; fi
+          done
