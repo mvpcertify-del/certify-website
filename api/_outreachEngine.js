@@ -182,7 +182,7 @@ export async function sendStep({ supabase, mail, settings, lead, schedule, now =
       inReplyTo: ids.length ? ids[ids.length - 1] : undefined,
       references: ids.length ? ids.join(' ') : undefined,
       headers: {
-        'List-Unsubscribe': `<${ctx.oneClickUrl}>, <mailto:${mail.user}?subject=unsubscribe>`,
+        'List-Unsubscribe': `<${ctx.oneClickUrl}>, <mailto:${mail.replyTo || mail.user}?subject=unsubscribe>`,
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
       },
     });

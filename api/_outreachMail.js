@@ -27,6 +27,8 @@ export function outreachMailConfig(env = process.env) {
     user,
     pass,
     fromName: env.OUTREACH_FROM_NAME || 'Midhat Abu-Ghazaleh',
+    // Where answers should go when it is not the sending mailbox (7 Dec 2026: certify.wiki cannot receive since its DNS moved).
+    replyTo: env.OUTREACH_REPLY_TO || '',
     imapHost: env.OUTREACH_IMAP_HOST || (gmail ? 'imap.gmail.com' : host),
     imapPort: Number(env.OUTREACH_IMAP_PORT) || 993,
     configured: Boolean(host && user && pass),
@@ -46,6 +48,7 @@ export function createMailer(cfg = outreachMailConfig()) {
     configured: cfg.configured,
     from: `"${cfg.fromName}" <${cfg.user}>`,
     user: cfg.user,
+    replyTo: cfg.replyTo,
 
     async send({ to, subject, html, text, messageId, inReplyTo, references, headers }) {
       if (!cfg.configured) throw Object.assign(new Error('The outreach mailbox is not configured'), { code: 'ENOCONFIG' });
@@ -61,6 +64,7 @@ export function createMailer(cfg = outreachMailConfig()) {
       const info = await transporter.sendMail({
         from: `"${cfg.fromName}" <${cfg.user}>`, to, subject, html, text,
         messageId, inReplyTo, references, headers,
+        ...(cfg.replyTo ? { replyTo: cfg.replyTo } : {}),
       });
       return { messageId: info.messageId || messageId, accepted: info.accepted || [] };
     },

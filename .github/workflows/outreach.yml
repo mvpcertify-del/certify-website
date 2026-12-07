@@ -4,12 +4,12 @@ name: Outreach hourly job
 # This free scheduler calls the two outreach jobs every hour. They send nothing unless the Outreach page is set to
 # Live (after a test email and an approval), so a run while it is off or in dry run is harmless.
 
-# 7 Dec 2026 (boss): resume from support.certify@gmail.com, one email every 20 minutes. The schedule stays OFF until the
-# Gmail app password is in Vercel (OUTREACH_SMTP_PASS). Then uncomment it: the job runs every 10 minutes and the engine
-# keeps the 20-minute gap itself, so a late scheduler cannot bunch two emails together.
+# Resumed 7 Dec 2026 (boss), from midhat@certify.wiki with answers going to support.certify@gmail.com: one email every
+# 20 minutes. The job runs every 10 minutes and the engine keeps the 20-minute gap itself, so a late scheduler cannot
+# bunch two emails together. To pause: set the Outreach page to Off (immediate), or comment the schedule out.
 on:
-  # schedule:
-  #   - cron: '*/10 * * * *'
+  schedule:
+    - cron: '*/10 * * * *'
   workflow_dispatch: {}
 
 concurrency:

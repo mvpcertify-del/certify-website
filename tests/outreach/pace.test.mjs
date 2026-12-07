@@ -69,3 +69,9 @@ test('two runs close together never send twice', async () => {
   assert.equal(again.skipped, 'gap');
   assert.equal(w.sent.length, 1);
 });
+
+test('answers can be sent to another address than the sending mailbox', () => {
+  const cfg = outreachMailConfig({ OUTREACH_SMTP_HOST: 'h', OUTREACH_SMTP_USER: 'midhat@certify.wiki', OUTREACH_SMTP_PASS: 'x', OUTREACH_REPLY_TO: 'support.certify@gmail.com' });
+  assert.equal(cfg.replyTo, 'support.certify@gmail.com');
+  assert.equal(outreachMailConfig({}).replyTo, '');
+});
