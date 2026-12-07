@@ -207,12 +207,20 @@ export async function sendStep({ supabase, mail, settings, lead, schedule, now =
 }
 
 /**
+ * The pace of the current university campaign (boss, 7 Dec 2026): one email every 20 minutes, the first email at any
+ * hour so about 30 institutions are reached in about 10 hours. Follow-ups (day 4 and day 9) stay in the recipient's
+ * business hours. The 20-minute gap is the throttle, so the new-mailbox warm-up limit is not applied (daily_cap still is).
+ * The scheduled job passes this; leave it out to get the earlier business-hours behaviour.
+ */
+export const CAMPAIGN_PACE = { minGapMinutes: 20, anyHourFirst: true, skipWarmup: true };
+
+/**
  * Sends what is due. Returns counts per outcome.
  *   mode off   nothing
  *   mode dry / test   works out who would be emailed, sends nothing
  *   mode live  sends (only when liveBlockers() is empty)
  */
-export async function runOutreachSend({ supabase, mail, now = new Date(), deadlineMs = 8000, sleepBetweenMs = 0 } = {}) {
+export async function runOutreachSend({ supabase, mail, now = new Date(), deadlineMs = 8000, sleepBetweenMs = 0, minGapMinutes = 0, anyHourFirst = false, skipWarmup = false } = {}) {
   const started = Date.now();
   const { migrated, settings } = await getSettings(supabase);
   if (!migrated) return { ok: false, skipped: 'not_migrated', message: 'Run supabase/phase48_outreach.sql first.' };
@@ -223,13 +231,20 @@ export async function runOutreachSend({ supabase, mail, now = new Date(), deadli
   if (live && blockers.length) return { ok: true, skipped: 'not_ready', blockers };
 
   const summary = { ok: true, mode: settings.mode, sent: 0, failed: 0, wouldSend: [], outsideHours: 0, needsTimezone: 0, deferred: 0, suppressed: 0, capReached: false };
-  const dailyCap = effectiveDailyCap(settings, now);
-  const hourlyCap = Number(settings.hourly_cap) || 6;
+  const dailyCap = skipWarmup ? Number(settings.daily_cap) || 40 : effectiveDailyCap(settings, now);
+  // With a gap between emails, one run sends at most one.
+  const hourlyCap = minGapMinutes ? 1 : Number(settings.hourly_cap) || 6;
 
-  const { data: recent } = await supabase.from('outreach_events').select('id').eq('type', 'sent').gte('created_at', new Date(now.getTime() - DAY).toISOString());
+  const { data: recent } = await supabase.from('outreach_events').select('id, created_at').eq('type', 'sent').gte('created_at', new Date(now.getTime() - DAY).toISOString());
   const sentLast24h = (recent || []).length;
   summary.dailyCap = dailyCap;
   summary.sentLast24h = sentLast24h;
+
+  // Too soon after the previous email? Half a minute of slack so a scheduler that fires a few seconds early still counts.
+  if (minGapMinutes) {
+    const last = Math.max(0, ...(recent || []).map((r) => Date.parse(r.created_at) || 0));
+    if (last && now.getTime() - last < minGapMinutes * 60000 - 30000) return { ...summary, skipped: 'gap' };
+  }
 
   const [{ data: due }, { data: fresh }] = await Promise.all([
     supabase.from('outreach_leads').select('*').eq('status', 'in_sequence').lte('next_send_at', now.toISOString()).order('next_send_at').limit(100),
@@ -255,7 +270,7 @@ export async function runOutreachSend({ supabase, mail, now = new Date(), deadli
       if (live) await supabase.from('outreach_leads').update({ status: 'needs_timezone', updated_at: now.toISOString() }).eq('id', lead.id);
       continue;
     }
-    if (!isBusinessMoment(now, schedule)) { summary.outsideHours += 1; continue; }
+    if (!(anyHourFirst && lead.step === 0) && !isBusinessMoment(now, schedule)) { summary.outsideHours += 1; continue; }
     if (sentLast24h + sentThisRun >= dailyCap) { summary.capReached = true; summary.deferred += 1; continue; }
     if (sentThisRun >= hourlyCap) { summary.deferred += 1; continue; }
 

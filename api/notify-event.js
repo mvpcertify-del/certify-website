@@ -38,7 +38,7 @@ import { handleMicroOfferAction } from './_microOffer.js';
 import { handleCoaAction } from './_financeCoa.js';
 import { handleGlAction } from './_financeGl.js';
 import { handleQmsAction } from './_qms.js';
-import { runOutreachSend, runOutreachReplies, unsubscribeByToken } from './_outreachEngine.js';
+import { runOutreachSend, runOutreachReplies, unsubscribeByToken, CAMPAIGN_PACE } from './_outreachEngine.js';
 import { createMailer } from './_outreachMail.js';
 
 const supabaseAdmin = createClient(
@@ -98,7 +98,7 @@ export default async function handler(req, res) {
       try {
         const mail = createMailer();
         const out = job === 'outreach-send'
-          ? await runOutreachSend({ supabase: supabaseAdmin, mail, sleepBetweenMs: 500 })
+          ? await runOutreachSend({ supabase: supabaseAdmin, mail, ...CAMPAIGN_PACE })
           : await runOutreachReplies({ supabase: supabaseAdmin, mail });
         return res.status(200).json(out);
       } catch (e) {

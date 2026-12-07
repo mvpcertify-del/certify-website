@@ -1,5 +1,6 @@
-// The outreach mailbox: sending (SMTP) and reading replies (IMAP), for midhat@certify.wiki on the Namecheap
-// cPanel hosting. Kept apart from the Resend sender on purpose: cold outreach must not run through the
+// The outreach mailbox: sending (SMTP) and reading replies (IMAP). From 7 Dec 2026 (boss) it is a Gmail address:
+// OUTREACH_SMTP_HOST=smtp.gmail.com, OUTREACH_SMTP_USER=support.certify@gmail.com, OUTREACH_SMTP_PASS=a Google app
+// password (IMAP is then imap.gmail.com by itself). Before that it was midhat@certify.wiki on the Namecheap hosting. Kept apart from the Resend sender on purpose: cold outreach must not run through the
 // transactional service (its policy forbids unsolicited mail) and must not touch certify.cx's reputation.
 //
 // Settings come from environment variables; the password is never in the repository or in chat:
@@ -17,14 +18,16 @@ import crypto from 'node:crypto';
 export function outreachMailConfig(env = process.env) {
   const host = env.OUTREACH_SMTP_HOST || '';
   const user = env.OUTREACH_SMTP_USER || '';
-  const pass = env.OUTREACH_SMTP_PASS || '';
+  const gmail = /(^|\.)gmail\.com$/i.test(host);
+  // Google shows an app password in four groups of letters; the spaces are not part of it.
+  const pass = gmail ? String(env.OUTREACH_SMTP_PASS || '').replace(/\s+/g, '') : env.OUTREACH_SMTP_PASS || '';
   return {
     host,
     port: Number(env.OUTREACH_SMTP_PORT) || 465,
     user,
     pass,
     fromName: env.OUTREACH_FROM_NAME || 'Midhat Abu-Ghazaleh',
-    imapHost: env.OUTREACH_IMAP_HOST || host,
+    imapHost: env.OUTREACH_IMAP_HOST || (gmail ? 'imap.gmail.com' : host),
     imapPort: Number(env.OUTREACH_IMAP_PORT) || 993,
     configured: Boolean(host && user && pass),
   };
