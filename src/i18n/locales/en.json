@@ -2134,6 +2134,7 @@
   "investorCampaigns": {
     "colLastEdited": "Last edited",
     "colApproved": "Approved & sent",
+    "personNotRecorded": "person not recorded (before tracking started)",
     "notEdited": "Not edited",
     "notApproved": "Not approved yet",
     "byName": "by {{name}}",

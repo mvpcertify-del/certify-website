@@ -134,13 +134,13 @@ export default function InvestorCampaigns() {
 
   // One cell = when + who. A person's name where there is one; "AI draft"
   // where the weekly job wrote it and nobody has touched it since.
-  const whenWho = (when, name, aiFallback = false) => {
+  const whenWho = (when, name, aiFallback = false, unknownText = '—') => {
     if (!when) return <Plain />;
     return (
       <div style={{ display: 'grid', gap: 2, fontSize: '0.82rem' }}>
         <span>{formatDate(when)}</span>
         <span style={{ color: 'var(--color-text-secondary)' }}>
-          {name ? t('investorCampaigns.byName', { name }) : (aiFallback ? t('investorCampaigns.byAi') : '—')}
+          {name ? t('investorCampaigns.byName', { name }) : (aiFallback ? t('investorCampaigns.byAi') : unknownText)}
         </span>
       </div>
     );
@@ -186,7 +186,7 @@ export default function InvestorCampaigns() {
       label: t('investorCampaigns.colLastEdited'),
       // From the history log: who last changed the text, and when.
       render: (v, row) => (row.last_edited_action === 'edited'
-        ? whenWho(v, row.last_edited_by_name)
+        ? whenWho(v, row.last_edited_by_name, false, t('investorCampaigns.personNotRecorded'))
         : <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.82rem' }}>{t('investorCampaigns.notEdited')}</span>),
     },
     {

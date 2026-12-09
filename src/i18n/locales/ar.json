@@ -2123,6 +2123,7 @@
   "investorCampaigns": {
     "colLastEdited": "آخر تعديل",
     "colApproved": "اعتُمدت وأُرسلت",
+    "personNotRecorded": "الشخص غير مسجَّل (قبل بدء التتبع)",
     "notEdited": "لم تُعدَّل",
     "notApproved": "لم تُعتمد بعد",
     "byName": "بواسطة {{name}}",

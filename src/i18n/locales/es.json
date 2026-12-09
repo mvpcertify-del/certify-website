@@ -2122,6 +2122,7 @@
   "investorCampaigns": {
     "colLastEdited": "Última edición",
     "colApproved": "Aprobada y enviada",
+    "personNotRecorded": "persona no registrada (antes del seguimiento)",
     "notEdited": "Sin editar",
     "notApproved": "Aún sin aprobar",
     "byName": "por {{name}}",

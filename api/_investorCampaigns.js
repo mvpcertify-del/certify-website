@@ -118,15 +118,27 @@ export async function listInvestorCampaigns(req, res, supabaseAdmin) {
   const lastEdit = new Map();
   for (const r of revs || []) if (!lastEdit.has(r.campaign_id)) lastEdit.set(r.campaign_id, r);
 
-  const names = await nameMap(supabaseAdmin, (campaigns || []).flatMap((c) => [c.created_by, c.approved_by, lastEdit.get(c.id)?.changed_by]));
+  // A draft that was edited BEFORE phase58 has no history row, but the database
+  // already kept its updated_at (a trigger since phase39). Show that date, and
+  // say plainly that the person was not recorded, rather than hiding the edit.
+  const lastEditOf = (c) => {
+    const le = lastEdit.get(c.id);
+    if (le && le.action === 'edited') return { at: le.changed_at, by: le.changed_by, action: 'edited', legacy: false };
+    const gap = c.updated_at && c.created_at ? new Date(c.updated_at) - new Date(c.created_at) : 0;
+    if (!c.sent_at && gap > 60000) return { at: c.updated_at, by: c.updated_by || null, action: 'edited', legacy: !c.updated_by };
+    return { at: le?.changed_at || c.created_at, by: le?.changed_by || c.created_by, action: 'created', legacy: false };
+  };
+
+  const names = await nameMap(supabaseAdmin, (campaigns || []).flatMap((c) => [c.created_by, c.approved_by, lastEditOf(c).by]));
 
   return res.status(200).json({
     campaigns: (campaigns || []).map((c) => ({
       ...c,
       created_by_name: names.get(c.created_by) || null,
-      last_edited_at: lastEdit.get(c.id)?.changed_at || c.created_at,
-      last_edited_action: lastEdit.get(c.id)?.action || 'created',
-      last_edited_by_name: names.get(lastEdit.get(c.id)?.changed_by) || null,
+      last_edited_at: lastEditOf(c).at,
+      last_edited_action: lastEditOf(c).action,
+      last_edited_by_name: names.get(lastEditOf(c).by) || null,
+      last_edited_person_unknown: lastEditOf(c).action === 'edited' && !names.get(lastEditOf(c).by),
       approved_by_name: names.get(c.approved_by) || null,
       stats: summarize(byCampaign.get(c.id) || []),
     })),
