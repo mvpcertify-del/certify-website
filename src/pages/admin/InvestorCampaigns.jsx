@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, Send, AlertCircle, CheckCircle, Sparkles, X } from 'lucide-react';
+import { Plus, Send, AlertCircle, CheckCircle, Sparkles, X, History } from 'lucide-react';
 import { apiPost } from '../../lib/apiClient';
 import { Button, Input, Textarea } from '../../components/ui/FormElements';
 import Modal from '../../components/ui/Modal';
@@ -30,6 +30,11 @@ export default function InvestorCampaigns() {
 
   const [detail, setDetail] = useState(null); // { campaign, stats, recipients }
   const [detailLoading, setDetailLoading] = useState(false);
+
+  // Traceability (phase58): full change history of one campaign.
+  const [history, setHistory] = useState(null); // { campaign, revisions }
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [openRevision, setOpenRevision] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -111,7 +116,35 @@ export default function InvestorCampaigns() {
     setDetailLoading(false);
   };
 
+  const openHistory = async (campaign) => {
+    setHistory({ campaign, revisions: [] });
+    setOpenRevision(null);
+    setHistoryLoading(true);
+    try {
+      const data = await apiPost('/api/referrals', { action: 'get-investor-campaign', campaignId: campaign.id });
+      setHistory({ campaign: data.campaign || campaign, revisions: data.revisions || [] });
+    } catch (err) {
+      setError(err.message);
+      setHistory(null);
+    }
+    setHistoryLoading(false);
+  };
+
   const formatDate = (v) => v ? new Date(v).toLocaleString() : '—';
+
+  // One cell = when + who. A person's name where there is one; "AI draft"
+  // where the weekly job wrote it and nobody has touched it since.
+  const whenWho = (when, name, aiFallback = false) => {
+    if (!when) return <Plain />;
+    return (
+      <div style={{ display: 'grid', gap: 2, fontSize: '0.82rem' }}>
+        <span>{formatDate(when)}</span>
+        <span style={{ color: 'var(--color-text-secondary)' }}>
+          {name ? t('investorCampaigns.byName', { name }) : (aiFallback ? t('investorCampaigns.byAi') : '—')}
+        </span>
+      </div>
+    );
+  };
 
   const columns = [
     {
@@ -147,7 +180,22 @@ export default function InvestorCampaigns() {
         </span>
       ) : <Plain />,
     },
-    { key: 'created_at', label: t('investorCampaigns.colCreated'), render: formatDate },
+    { key: 'created_at', label: t('investorCampaigns.colCreated'), render: (v, row) => whenWho(v, row.created_by_name, row.ai_generated) },
+    {
+      key: 'last_edited_at',
+      label: t('investorCampaigns.colLastEdited'),
+      // From the history log: who last changed the text, and when.
+      render: (v, row) => (row.last_edited_action === 'edited'
+        ? whenWho(v, row.last_edited_by_name)
+        : <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.82rem' }}>{t('investorCampaigns.notEdited')}</span>),
+    },
+    {
+      key: 'approved_at',
+      label: t('investorCampaigns.colApproved'),
+      render: (v, row) => v
+        ? whenWho(v, row.approved_by_name)
+        : <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.82rem' }}>{t('investorCampaigns.notApproved')}</span>,
+    },
     {
       key: 'actions',
       label: t('dashboard.action'),
@@ -155,6 +203,9 @@ export default function InvestorCampaigns() {
         <div style={{ display: 'flex', gap: 6 }}>
           <Button variant="ghost" size="sm" onClick={() => row.sent_at ? openDetail(row) : openCompose(row)}>
             {row.sent_at ? t('common.view') : t('common.edit')}
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => openHistory(row)} title={t('investorCampaigns.history')}>
+            <History size={14} /> {t('investorCampaigns.history')}
           </Button>
           {!row.sent_at && (
             <Button variant="primary" size="sm" loading={sendingId === row.id} onClick={() => sendCampaign(row)}>
@@ -228,11 +279,57 @@ export default function InvestorCampaigns() {
           <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>
             {t('investorCampaigns.bodyHint')}
           </p>
+          {form.campaignId && (() => {
+            const current = campaigns.find((c) => c.id === form.campaignId);
+            const who = current?.last_edited_by_name || current?.created_by_name;
+            return current ? (
+              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>
+                {t('investorCampaigns.lastTouched', {
+                  date: formatDate(current.last_edited_at),
+                  name: who || t('investorCampaigns.byAi'),
+                })}
+              </p>
+            ) : null;
+          })()}
           <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginBlockStart: 8 }}>
             <Button type="button" variant="ghost" onClick={() => setShowCompose(false)}>{t('common.cancel')}</Button>
             <Button type="submit" variant="primary" loading={saving}>{t('investorCampaigns.saveDraft')}</Button>
           </div>
         </form>
+      </Modal>
+
+      {/* Traceability: every creation, edit and approval, with who and when */}
+      <Modal isOpen={!!history} onClose={() => setHistory(null)} title={`${t('investorCampaigns.historyTitle')}: ${history?.campaign?.subject || ''}`} size="lg">
+        {historyLoading ? (
+          <p>{t('investorCampaigns.loading')}</p>
+        ) : history ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {history.revisions.length === 0 && <p style={{ margin: 0 }}>{t('investorCampaigns.historyEmpty')}</p>}
+            {history.revisions.map((r) => (
+              <div key={r.id} style={{ border: '1px solid var(--color-border)', borderRadius: 8, padding: '10px 12px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', fontSize: '0.85rem' }}>
+                  <strong>{t(`investorCampaigns.action.${r.action}`, r.action)}</strong>
+                  <span style={{ color: 'var(--color-text-secondary)' }}>
+                    {formatDate(r.changed_at)} · {r.changed_by_name ? t('investorCampaigns.byName', { name: r.changed_by_name }) : t('investorCampaigns.byAi')}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenRevision(openRevision === r.id ? null : r.id)}
+                  style={{ marginBlockStart: 6, padding: 0, border: 0, background: 'none', color: 'var(--color-accent)', cursor: 'pointer', fontSize: '0.8rem' }}
+                >
+                  {openRevision === r.id ? t('investorCampaigns.hideText') : t('investorCampaigns.showText')}
+                </button>
+                {openRevision === r.id && (
+                  <div style={{ marginBlockStart: 8, fontSize: '0.82rem', whiteSpace: 'pre-wrap', color: 'var(--color-text-secondary)' }}>
+                    <strong style={{ color: 'inherit' }}>{r.subject}</strong>
+                    {'\n\n'}{r.body}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : null}
       </Modal>
 
       {/* Sent-campaign detail: per-recipient breakdown */}
@@ -241,6 +338,14 @@ export default function InvestorCampaigns() {
           <p>{t('investorCampaigns.loading')}</p>
         ) : detail ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {detail.campaign?.approved_at && (
+              <div style={{ fontSize: '0.85rem' }}>
+                {t('investorCampaigns.approvedLine', {
+                  date: formatDate(detail.campaign.approved_at),
+                  name: (campaigns.find((c) => c.id === detail.campaign.id)?.approved_by_name) || '—',
+                })}
+              </div>
+            )}
             <div style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)' }}>
               {t('investorCampaigns.statsLine', {
                 sent: detail.stats.sent, delivered: detail.stats.delivered, opened: detail.stats.opened,

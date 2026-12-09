@@ -2132,6 +2132,24 @@
     "showAll": "All"
   },
   "investorCampaigns": {
+    "colLastEdited": "Last edited",
+    "colApproved": "Approved & sent",
+    "notEdited": "Not edited",
+    "notApproved": "Not approved yet",
+    "byName": "by {{name}}",
+    "byAi": "AI draft (system)",
+    "history": "History",
+    "historyTitle": "Change history",
+    "historyEmpty": "No history recorded for this campaign yet.",
+    "showText": "Show text at that time",
+    "hideText": "Hide text",
+    "lastTouched": "Last changed {{date}} by {{name}}.",
+    "approvedLine": "Approved and sent on {{date}} by {{name}}.",
+    "action": {
+      "created": "Created",
+      "edited": "Edited",
+      "approved_sent": "Approved and sent"
+    },
     "tabLabel": "Campaigns",
     "pageDesc": "Send a round of content to every active, subscribed investor on the register, and see what happened to it — who it delivered to, who opened or clicked, who bounced or complained, and who replied.",
     "newCampaign": "New Campaign",

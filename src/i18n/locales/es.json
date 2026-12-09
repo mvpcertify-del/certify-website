@@ -2120,6 +2120,24 @@
     "showAll": "Todos"
   },
   "investorCampaigns": {
+    "colLastEdited": "Última edición",
+    "colApproved": "Aprobada y enviada",
+    "notEdited": "Sin editar",
+    "notApproved": "Aún sin aprobar",
+    "byName": "por {{name}}",
+    "byAi": "Borrador de IA (sistema)",
+    "history": "Historial",
+    "historyTitle": "Historial de cambios",
+    "historyEmpty": "Aún no hay historial registrado para esta campaña.",
+    "showText": "Mostrar el texto de ese momento",
+    "hideText": "Ocultar texto",
+    "lastTouched": "Último cambio {{date}} por {{name}}.",
+    "approvedLine": "Aprobada y enviada el {{date}} por {{name}}.",
+    "action": {
+      "created": "Creada",
+      "edited": "Editada",
+      "approved_sent": "Aprobada y enviada"
+    },
     "tabLabel": "Campañas",
     "pageDesc": "Envíe una ronda de contenido a todos los inversores activos y suscritos del registro, y vea qué ocurrió: a quién se entregó, quién abrió o hizo clic, quién rebotó o se quejó, y quién respondió.",
     "newCampaign": "Nueva campaña",

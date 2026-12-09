@@ -52,6 +52,27 @@ async function requireSuperAdmin(req, res) {
   return auth.caller;
 }
 
+// ---- Traceability (phase58): who did what, and when ------------------------
+// Names are looked up here rather than stored, so a renamed user shows their
+// current name; the id stays on the row either way.
+async function nameMap(supabaseAdmin, ids) {
+  const unique = [...new Set((ids || []).filter(Boolean))];
+  const map = new Map();
+  if (!unique.length) return map;
+  const { data } = await supabaseAdmin.from('profiles').select('id, name, email').in('id', unique);
+  for (const p of data || []) map.set(p.id, p.name || p.email || null);
+  return map;
+}
+
+// Append-only history row. Best effort: a failed log write must not block the
+// edit or the send itself, but it is reported to the server log.
+async function logRevision(supabaseAdmin, { campaignId, action, subject, body, changedBy }) {
+  const { error } = await supabaseAdmin.from('investor_campaign_revisions').insert({
+    campaign_id: campaignId, action, subject, body, changed_by: changedBy || null,
+  });
+  if (error) console.error('investor_campaign_revisions insert failed:', error.message);
+}
+
 // ---- Aggregate one campaign's recipient rows into counts -------------------
 function summarize(recipients) {
   const s = {
@@ -87,9 +108,26 @@ export async function listInvestorCampaigns(req, res, supabaseAdmin) {
     byCampaign.get(r.campaign_id).push(r);
   }
 
+  // "Last edited" comes from the history log, not updated_at: updated_at also
+  // moves when the campaign is sent, which is not an edit of its content.
+  const { data: revs } = await supabaseAdmin
+    .from('investor_campaign_revisions')
+    .select('campaign_id, action, changed_by, changed_at')
+    .in('action', ['created', 'edited'])
+    .order('changed_at', { ascending: false });
+  const lastEdit = new Map();
+  for (const r of revs || []) if (!lastEdit.has(r.campaign_id)) lastEdit.set(r.campaign_id, r);
+
+  const names = await nameMap(supabaseAdmin, (campaigns || []).flatMap((c) => [c.created_by, c.approved_by, lastEdit.get(c.id)?.changed_by]));
+
   return res.status(200).json({
     campaigns: (campaigns || []).map((c) => ({
       ...c,
+      created_by_name: names.get(c.created_by) || null,
+      last_edited_at: lastEdit.get(c.id)?.changed_at || c.created_at,
+      last_edited_action: lastEdit.get(c.id)?.action || 'created',
+      last_edited_by_name: names.get(lastEdit.get(c.id)?.changed_by) || null,
+      approved_by_name: names.get(c.approved_by) || null,
       stats: summarize(byCampaign.get(c.id) || []),
     })),
   });
@@ -115,10 +153,18 @@ export async function getInvestorCampaign(req, res, supabaseAdmin) {
     .eq('campaign_id', campaignId)
     .order('created_at', { ascending: true });
 
+  const { data: revisions } = await supabaseAdmin
+    .from('investor_campaign_revisions')
+    .select('id, action, subject, body, changed_by, changed_at')
+    .eq('campaign_id', campaignId)
+    .order('changed_at', { ascending: false });
+  const names = await nameMap(supabaseAdmin, (revisions || []).map((r) => r.changed_by));
+
   return res.status(200).json({
     campaign,
     stats: summarize(recipients || []),
     recipients: recipients || [],
+    revisions: (revisions || []).map((r) => ({ ...r, changed_by_name: names.get(r.changed_by) || null })),
   });
 }
 
@@ -138,29 +184,36 @@ export async function saveInvestorCampaign(req, res, supabaseAdmin) {
     // a readable error instead of a raw Postgres exception reaching the UI.
     const { data: existing } = await supabaseAdmin
       .from('investor_campaigns')
-      .select('sent_at')
+      .select('*')
       .eq('id', campaignId)
       .maybeSingle();
     if (!existing) return res.status(404).json({ error: 'Campaign not found' });
     if (existing.sent_at) {
       return res.status(409).json({ error: 'This campaign has already been sent and can no longer be edited' });
     }
+    // Saving without changing anything is not an edit: it must not move the
+    // "last edited by" record or add a history row.
+    if (existing.subject === subject && existing.body === body) {
+      return res.status(200).json({ campaign: existing });
+    }
     const { data, error } = await supabaseAdmin
       .from('investor_campaigns')
-      .update({ subject, body })
+      .update({ subject, body, updated_by: caller.id })
       .eq('id', campaignId)
       .select('*')
       .single();
     if (error) return res.status(500).json({ error: error.message });
+    await logRevision(supabaseAdmin, { campaignId, action: 'edited', subject, body, changedBy: caller.id });
     return res.status(200).json({ campaign: data });
   }
 
   const { data, error } = await supabaseAdmin
     .from('investor_campaigns')
-    .insert({ subject, body, created_by: caller.id })
+    .insert({ subject, body, created_by: caller.id, updated_by: caller.id })
     .select('*')
     .single();
   if (error) return res.status(500).json({ error: error.message });
+  await logRevision(supabaseAdmin, { campaignId: data.id, action: 'created', subject, body, changedBy: caller.id });
   return res.status(200).json({ campaign: data });
 }
 
@@ -291,10 +344,14 @@ export async function sendInvestorCampaign(req, res, supabaseAdmin) {
 
   const sentCount = results.filter((r) => r.ok).length;
 
+  // Sending is the approval: the Super Admin confirmed it, so it is recorded
+  // under their name with the exact text that went out (phase58).
+  const approvedAt = new Date().toISOString();
   await supabaseAdmin
     .from('investor_campaigns')
-    .update({ sent_at: new Date().toISOString() })
+    .update({ sent_at: approvedAt, approved_by: caller.id, approved_at: approvedAt })
     .eq('id', campaignId);
+  await logRevision(supabaseAdmin, { campaignId, action: 'approved_sent', subject: campaign.subject, body: campaign.body, changedBy: caller.id });
 
   return res.status(200).json({
     ok: true,
@@ -378,5 +435,7 @@ export async function draftWeeklyInvestorCampaign(supabaseAdmin) {
     console.error('draftWeeklyInvestorCampaign: save failed', error.message);
     return null;
   }
+  // changedBy null = written by the weekly AI job, not by a person.
+  await logRevision(supabaseAdmin, { campaignId: campaign.id, action: 'created', subject, body, changedBy: null });
   return campaign;
 }
