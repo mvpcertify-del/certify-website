@@ -73,7 +73,7 @@ export default function ForgotPassword() {
           type="email"
           id="forgot-email"
           autoComplete="email"
-          placeholder="you@company.com"
+          placeholder={t('auth.enterYourEmail')}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required

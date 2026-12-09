@@ -215,7 +215,7 @@ export default function Login() {
               type="email"
               id="login-email"
               autoComplete="email"
-              placeholder="you@company.com"
+              placeholder={t('auth.enterYourEmail')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -291,7 +291,7 @@ export default function Login() {
           label={t('auth.email')}
           type="email"
           id="login-email"
-          placeholder="you@company.com"
+          placeholder={t('auth.enterYourEmail')}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required

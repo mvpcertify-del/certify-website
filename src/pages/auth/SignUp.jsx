@@ -843,7 +843,7 @@ function StakeholderSignUpWizard({ stakeholderConfig, registrationType }) {
 
             <Input label={t('auth.emailRequired')} type="email" id="signup-email" name="email"
               autoComplete="username"
-              placeholder="you@example.com"
+              placeholder={t('auth.enterYourEmail')}
               value={formData.email}
               onChange={handleChange} required />
 
@@ -999,7 +999,7 @@ function StakeholderSignUpWizard({ stakeholderConfig, registrationType }) {
 
             <Input label={t('auth.emailRequired')} type="email" id="signup-email" name="email"
               autoComplete="username"
-              placeholder={isPureIndividual ? 'you@example.com' : 'you@company.com'}
+              placeholder={t('auth.enterYourEmail')}
               value={formData.email}
               onChange={handleChange} required />
 
