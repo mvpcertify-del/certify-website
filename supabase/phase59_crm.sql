@@ -140,7 +140,7 @@ CREATE OR REPLACE FUNCTION public.crm_stamp() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE who text;
 BEGIN
-  SELECT coalesce(name, email) INTO who FROM public.profiles WHERE id = auth.uid();
+  SELECT coalesce(nullif(btrim(full_name), ''), email) INTO who FROM public.profiles WHERE id = auth.uid();
   IF who IS NULL THEN who := 'System (automatic capture)'; END IF;
   IF TG_OP = 'INSERT' THEN
     NEW.created_at := now(); NEW.created_by := auth.uid(); NEW.created_by_name := who;
@@ -162,7 +162,7 @@ BEGIN
       RAISE EXCEPTION 'Only the Super Admin can approve or reject a provider';
     END IF;
     NEW.approved_by := auth.uid(); NEW.approved_at := now();
-    SELECT coalesce(name, email) INTO NEW.approved_by_name FROM public.profiles WHERE id = auth.uid();
+    SELECT coalesce(nullif(btrim(full_name), ''), email) INTO NEW.approved_by_name FROM public.profiles WHERE id = auth.uid();
   ELSE
     NEW.approved_by := OLD.approved_by; NEW.approved_by_name := OLD.approved_by_name; NEW.approved_at := OLD.approved_at;
   END IF;
@@ -253,7 +253,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 BEGIN
   IF NEW.role = 'client' AND coalesce(btrim(NEW.email),'') <> '' THEN
     INSERT INTO public.crm_leads (name, company, email, country, source)
-    VALUES (coalesce(nullif(btrim(NEW.name),''), NEW.email), NEW.company_name, NEW.email, NEW.country, 'Website registration')
+    VALUES (coalesce(nullif(btrim(NEW.full_name),''), NEW.email), NEW.company_name, NEW.email, NEW.country, 'Website registration')
     ON CONFLICT DO NOTHING;
   END IF;
   RETURN NEW;
@@ -284,7 +284,7 @@ CREATE TRIGGER crm_capture_sara_trg AFTER INSERT ON public.sara_leads
 
 -- Existing clients and chat leads, once.
 INSERT INTO public.crm_leads (name, company, email, country, source)
-SELECT coalesce(nullif(btrim(p.name),''), p.email), p.company_name, p.email, p.country, 'Website registration'
+SELECT coalesce(nullif(btrim(p.full_name),''), p.email), p.company_name, p.email, p.country, 'Website registration'
   FROM public.profiles p WHERE p.role = 'client' AND coalesce(btrim(p.email),'') <> ''
 ON CONFLICT DO NOTHING;
 INSERT INTO public.crm_leads (name, email, source, notes)
