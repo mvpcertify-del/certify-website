@@ -10,6 +10,7 @@ import ReferralPromo from './components/promo/ReferralPromo';
 import GoogleOneTap from './components/auth/GoogleOneTap';
 import { GOOGLE_ONE_TAP_ENABLED } from './config/loginMode';
 import { ROLES, PERMISSIONS } from './utils/roles';
+import Crm from './pages/crm/Crm';
 import { comingSoonItems, MODULE_MENU_ROLES } from './config/sidebarModules';
 
 // Wrap React.lazy so a failed dynamic import (a stale chunk after a redeploy —
@@ -272,6 +273,15 @@ function AppRoutes() {
                 <DepartmentPage />
               </ProtectedRoute>
             } />
+
+            {/* CRM (phase59): Super Admin and CRM interns. RLS is the real guard. */}
+            {['/crm', '/crm/:section'].map((path) => (
+              <Route key={path} path={path} element={
+                <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.CRM_INTERN]}>
+                  <Crm />
+                </ProtectedRoute>
+              } />
+            ))}
 
             {/* Admin — Sales / revenue overview (Super Admin) */}
             <Route path="/admin/sales" element={

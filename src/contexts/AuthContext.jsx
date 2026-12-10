@@ -444,6 +444,7 @@ export function AuthProvider({ children }) {
       // click away via the sidebar.
       [ROLES.CONTRACTOR]: '/contractor/dashboard',
       [ROLES.FINANCE]: '/finance/payments',
+      [ROLES.CRM_INTERN]: '/crm',
     };
     return map[role] || '/dashboard';
   };

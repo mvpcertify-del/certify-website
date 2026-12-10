@@ -363,6 +363,50 @@ export const ZONES = [
       },
     ],
   },
+  // Client (11 Dec): CRM is the priority; what already exists is grouped under
+  // Sales CRM and Operations CRM. The pages also stay in their departments.
+  {
+    id: 'crm',
+    label: 'CRM',
+    modules: [
+      {
+        id: 'sales_crm',
+        label: 'Sales CRM',
+        icon: Briefcase,
+        items: [
+          { id: 'scrm_dashboard', label: 'CRM Dashboard', path: '/crm' },
+          { id: 'scrm_leads', label: 'Leads', path: '/crm/leads' },
+          { id: 'scrm_accounts', label: 'Companies / Accounts', path: '/crm/accounts' },
+          { id: 'scrm_contacts', label: 'Contacts', path: '/crm/contacts' },
+          { id: 'scrm_pipeline', label: 'Sales Pipeline', path: '/crm/opportunities' },
+          { id: 'scrm_activities', label: 'Tasks & Follow-ups', path: '/crm/activities' },
+          { id: 'scrm_clients', label: 'Registered Clients', path: '/admin/companies' },
+          { id: 'scrm_outreach', label: 'Email Outreach', path: '/admin/outreach' },
+          { id: 'scrm_messages', label: 'Messages', path: '/messages' },
+          { id: 'scrm_micro', label: 'Micro Offer Requests', path: '/admin/micro-offers' },
+          { id: 'scrm_affiliates', label: 'Affiliates', path: '/admin/referral-partners' },
+          { id: 'scrm_links', label: 'Shareable Links', path: '/admin/shareable-links' },
+          { id: 'scrm_revenue', label: 'Sales Revenue', path: '/admin/sales' },
+        ],
+      },
+      {
+        id: 'operations_crm',
+        label: 'Operations CRM',
+        icon: Shield,
+        items: [
+          { id: 'ocrm_providers', label: 'Provider CRM', path: '/crm/providers' },
+          { id: 'ocrm_registrations', label: 'Registrations', path: '/admin/registrations' },
+          { id: 'ocrm_auditors', label: 'Auditors', path: '/admin/auditors' },
+          { id: 'ocrm_cb', label: 'CB Accounts', path: '/admin/cert-bodies' },
+          { id: 'ocrm_registry', label: 'CB Registry', path: '/admin/cb-registry' },
+          { id: 'ocrm_accreditation', label: 'Accreditation Bodies', path: '/admin/accreditation-bodies' },
+          { id: 'ocrm_consultancies', label: 'Consultancies', path: '/admin/consultancies' },
+          { id: 'ocrm_contractors', label: 'Contractors', path: '/admin/contractors' },
+          { id: 'ocrm_applications', label: 'Applications', path: '/admin/applications' },
+        ],
+      },
+    ],
+  },
   {
     id: 'departments',
     label: 'SIX MAIN DEPARTMENTS',

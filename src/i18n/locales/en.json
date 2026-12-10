@@ -85,6 +85,8 @@
     "messageHi": "Would you like to view this site in Hindi?"
   },
   "nav": {
+    "salesCrm": "Sales CRM",
+    "operationsCrm": "Operations CRM",
     "howItWorks": "How It Works",
     "standards": "Standards",
     "benefits": "Benefits",

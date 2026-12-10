@@ -33,6 +33,9 @@ export const ROLES = {
   // and Finance approval as separate steps."). Admin-created via the normal
   // Create User flow, like auditor/regional_admin — not self-registered.
   FINANCE: 'finance',
+  // CRM intern (phase59): adds and updates CRM records only. Created by the
+  // Super Admin; no delete, no approval, nothing else on the platform.
+  CRM_INTERN: 'crm_intern',
 };
 
 export const ROLE_LABELS = {
@@ -49,6 +52,7 @@ export const ROLE_LABELS = {
   [ROLES.CONSULTANCY]: 'Consultancy',
   [ROLES.CONTRACTOR]: 'Contractor',
   [ROLES.FINANCE]: 'Finance',
+  [ROLES.CRM_INTERN]: 'CRM Intern',
 };
 
 /** Ordered by privilege level (highest first) */
@@ -62,6 +66,7 @@ export const ROLE_HIERARCHY = [
   ROLES.REFERRAL,
   ROLES.CONTRACTOR,
   ROLES.FINANCE,
+  ROLES.CRM_INTERN,
 ];
 
 // ---------------------------------------------------
@@ -370,6 +375,9 @@ export const PERMISSIONS = {
   // Contractor payments — Finance's own approval queue (phase44)
   APPROVE_CONTRACTOR_PAYMENTS: 'approve_contractor_payments',
 
+  // CRM (phase59)
+  VIEW_CRM: 'view_crm',
+
   // Users & Settings
   MANAGE_USERS: 'manage_users',
   MANAGE_SETTINGS: 'manage_settings',
@@ -409,6 +417,7 @@ const ROLE_PERMISSIONS = {
     PERMISSIONS.CREATE_ADMINS,
     PERMISSIONS.VIEW_REFERRALS,
     PERMISSIONS.APPROVE_CONTRACTOR_PAYMENTS,
+    PERMISSIONS.VIEW_CRM,
   ],
 
   // ---- Regional Admin ----
@@ -492,6 +501,13 @@ const ROLE_PERMISSIONS = {
   // ---- Contractor (external service provider) ----
   [ROLES.CONTRACTOR]: [
     PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.MANAGE_SETTINGS,
+  ],
+
+  // ---- CRM Intern ----
+  [ROLES.CRM_INTERN]: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.VIEW_CRM,
     PERMISSIONS.MANAGE_SETTINGS,
   ],
 
@@ -642,7 +658,7 @@ export function getCreatableRoles(role) {
     // approved contractor with no documents on file, silently defeating the
     // pending-approval gate (security review, 28 Oct). Contractors must go
     // through the self-registration wizard at /register/contractor.
-    [ROLES.SUPER_ADMIN]: [ROLES.REGIONAL_ADMIN, ROLES.AUDITOR, ROLES.CERTIFICATION_BODY, ROLES.CLIENT, ROLES.CONSULTANCY, ROLES.REFERRAL, ROLES.FINANCE],
+    [ROLES.SUPER_ADMIN]: [ROLES.REGIONAL_ADMIN, ROLES.AUDITOR, ROLES.CERTIFICATION_BODY, ROLES.CLIENT, ROLES.CONSULTANCY, ROLES.REFERRAL, ROLES.FINANCE, ROLES.CRM_INTERN],
     [ROLES.REGIONAL_ADMIN]: [ROLES.AUDITOR, ROLES.CERTIFICATION_BODY],
   };
   return map[role] || [];

@@ -125,7 +125,11 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
     { path: '/finance/payments', labelKey: 'nav.financePayments', icon: Receipt, kind: KIND_VIEW, permissions: [PERMISSIONS.APPROVE_CONTRACTOR_PAYMENTS] },
     // Only the client's dashboard takes input (document upload); every other
     // role's branch of this same page is a read-only list.
-    { path: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, kind: (r) => (r === ROLES.CLIENT ? KIND_CREATE : KIND_VIEW), permissions: [PERMISSIONS.VIEW_DASHBOARD], excludeRoles: [ROLES.REFERRAL, ROLES.CONSULTANCY, ROLES.CONTRACTOR] },
+    { path: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, kind: (r) => (r === ROLES.CLIENT ? KIND_CREATE : KIND_VIEW), permissions: [PERMISSIONS.VIEW_DASHBOARD], excludeRoles: [ROLES.REFERRAL, ROLES.CONSULTANCY, ROLES.CONTRACTOR, ROLES.CRM_INTERN] },
+    // CRM interns see these two and their own profile (phase59). The Super Admin
+    // reaches the same screens from the CRM group of the module menu.
+    { path: '/crm', labelKey: 'nav.salesCrm', icon: Briefcase, kind: KIND_CREATE, permissions: [PERMISSIONS.VIEW_CRM], allowedRoles: [ROLES.CRM_INTERN] },
+    { path: '/crm/providers', labelKey: 'nav.operationsCrm', icon: ShieldCheck, kind: KIND_CREATE, permissions: [PERMISSIONS.VIEW_CRM], allowedRoles: [ROLES.CRM_INTERN] },
     { path: '/client/apply', labelKey: 'nav.newApplication', icon: PlusCircle, kind: KIND_CREATE, permissions: [PERMISSIONS.CREATE_CERTIFICATION] },
     { path: '/client/certificates', labelKey: 'nav.myCertificates', icon: Award, kind: KIND_VIEW, allowedRoles: [ROLES.CLIENT], permissions: [PERMISSIONS.VIEW_DASHBOARD] },
     { path: '/client/internal-audits', labelKey: 'nav.internalAudits', icon: ClipboardCheck, kind: KIND_CREATE, allowedRoles: [ROLES.CLIENT], permissions: [PERMISSIONS.VIEW_DASHBOARD] },
@@ -260,7 +264,7 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
                 key={item.path}
                 to={item.path}
                 // /referrals is the prefix of the other affiliate pages (contacts, marketing, training): match it exactly.
-                end={item.path === '/referrals'}
+                end={item.path === '/referrals' || item.path === '/crm'}
                 className={({ isActive }) =>
                   `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`
                 }
@@ -294,7 +298,7 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
               collapsed={collapsed}
               onExpand={onToggleCollapse}
               onNavigate={onClose}
-              zoneIds={['core', 'departments', 'suite']}
+              zoneIds={['core', 'crm', 'departments', 'suite']}
             />
           )}
         </nav>
