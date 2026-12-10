@@ -1,7 +1,6 @@
-.crm header h1 { margin: 0 0 4px; }
-.crm header p { margin: 0; color: var(--color-text-secondary); }
+.crm { min-width: 0; }
 .crm h2 { font-size: 1rem; margin: var(--spacing-lg) 0 10px; }
-.crm__tabs { display: flex; gap: 4px; overflow-x: auto; margin: var(--spacing-md) 0 var(--spacing-lg); border-block-end: 1px solid var(--color-border); }
+.crm__tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: var(--spacing-md) 0 var(--spacing-lg); border-block-end: 1px solid var(--color-border); }
 .crm__tabs a { padding: 9px 14px; white-space: nowrap; font-size: 0.88rem; font-weight: 600; color: var(--color-text-secondary); text-decoration: none; border-block-end: 2px solid transparent; }
 .crm__tabs a.active { color: var(--color-text-primary); border-block-end-color: var(--color-accent); }
 .crm__tabs .crm__ops { margin-inline-start: auto; }
@@ -26,9 +25,28 @@
 .crm__stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .crm__stages b { font-size: 1.2rem; }
 .crm__log, .crm__history { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.86rem; }
-.crm__log li { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; border-block-end: 1px solid var(--color-border); }
+.crm__log li { display: flex; flex-wrap: wrap; gap: 6px; overflow-wrap: anywhere; padding: 8px 0; border-block-end: 1px solid var(--color-border); }
 .crm__log span { margin-inline-start: auto; color: var(--color-text-secondary); }
 .crm__history li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 8px; overflow-wrap: anywhere; }
 .crm__history p { margin: 0; }
 .crm__history small { color: var(--color-text-secondary); }
-@media (max-width: 640px) { .crm__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .crm__form { grid-template-columns: minmax(0, 1fr); } .crm__tabs .crm__ops { margin-inline-start: 0; } }
+@media (max-width: 1280px) { .crm__tabs { gap: 0; } .crm__tabs a { padding: 9px 8px; font-size: 0.8rem; } .crm__stages { grid-template-columns: repeat(3, minmax(0, 1fr)); } .crm__tabs .crm__ops { margin-inline-start: 0; } }
+@media (max-width: 900px) { .crm__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .crm__stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .crm__form { grid-template-columns: minmax(0, 1fr); }
+  .crm__tabs { gap: 8px; border: 0; }
+  .crm__tabs a, .crm__tabs a.active { padding: 7px 12px; border: 1px solid var(--color-border); border-radius: 999px; }
+  .crm__tabs a.active { border-color: var(--color-accent); color: var(--color-accent); }
+  .crm__tiles a, .crm__stages div { padding: 12px; }
+  .crm__bar input, .crm__bar select { flex: 1 1 100%; max-width: none; width: 100%; }
+  .crm__log span { margin-inline-start: 0; width: 100%; }
+  .crm__actions { flex-wrap: wrap; }
+}
+
+/* Phone cards: keep each label apart from its value. */
+@media (max-width: 768px) {
+  .crm .data-table__td { display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: end; overflow-wrap: anywhere; }
+  .crm .data-table__td::before { margin: 0; flex-shrink: 0; text-align: start; }
+  .crm .crm__who { justify-items: end; }
+}

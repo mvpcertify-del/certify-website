@@ -32,10 +32,10 @@ export default function Crm() {
   const ops = SECTIONS[key]?.ops;
 
   return (
-    <div className="crm">
+    <div className="page-container crm">
       <header>
-        <h1>{ops ? 'Operations CRM' : 'Sales CRM'}</h1>
-        <p>{ops ? 'Certification Bodies, auditors and other providers. Kept apart from the customer pipeline.' : 'From website visitor to lead, opportunity and customer.'}</p>
+        <h1 className="page-title">{ops ? 'Operations CRM' : 'Sales CRM'}</h1>
+        <p className="page-subtitle">{ops ? 'Certification Bodies, auditors and other providers. Kept apart from the customer pipeline.' : 'From website visitor to lead, opportunity and customer.'}</p>
       </header>
       <nav className="crm__tabs" aria-label="CRM sections">
         <NavLink to="/crm" end>Dashboard</NavLink>
