@@ -12,6 +12,10 @@
 .crm__who { display: grid; font-size: 0.8rem; white-space: nowrap; }
 .crm__who small, .crm__meta { color: var(--color-text-secondary); }
 .crm__meta { font-size: 0.78rem; margin: 12px 0 0; }
+.crm__preview { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; border: 1px solid var(--color-border); border-radius: 10px; }
+.crm__state { font-style: normal; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--color-border); }
+.crm__state--achieved { color: var(--color-accent); border-color: var(--color-accent); }
+.crm__state--not { color: #ef4444; border-color: #ef4444; }
 .crm__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
 .crm__wide { grid-column: 1 / -1; }
 .crm__form .form-input, .crm__form .form-select, .crm__form .form-textarea { width: 100%; box-sizing: border-box; }
@@ -50,3 +54,4 @@
   .crm .data-table__td::before { margin: 0; flex-shrink: 0; text-align: start; }
   .crm .crm__who { justify-items: end; }
 }
+.crm__log + .crm__tiles { margin-block-start: var(--spacing-lg); }

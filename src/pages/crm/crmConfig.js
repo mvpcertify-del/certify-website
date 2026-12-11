@@ -10,13 +10,16 @@ const LEAD_STATUS = ['new', 'contacted', 'qualified', 'unqualified', 'converted'
 const STAGES = ['qualification', 'needs_analysis', 'proposal', 'negotiation', 'won', 'lost'];
 const PROVIDER_TYPES = ['certification_body', 'auditor', 'consultant', 'trainer', 'inspector'];
 
+export const CATEGORIES = ['client', 'certification_body', 'auditor', 'consultant', 'affiliate', 'investor'];
+const CHANNELS = ['email', 'whatsapp', 'linkedin'];
+
 export const SECTIONS = {
   leads: {
     table: 'crm_leads', title: 'Leads', one: 'Lead', req: ['name'],
     filter: ['status', LEAD_STATUS],
-    cols: ['name', 'company', 'email', 'country', 'source', 'status', 'next_follow_up'],
+    cols: ['name', 'category', 'company', 'email', 'country', 'status', 'next_follow_up'],
     fields: [
-      ['name', 'Contact name'], ['company', 'Company'], ['email', 'Email', 'email'], ['phone', 'Phone / WhatsApp'],
+      ['category', 'Lead type', 'select', CATEGORIES], ['name', 'Contact name'], ['company', 'Company'], ['email', 'Email', 'email'], ['phone', 'Phone / WhatsApp'],
       ['country', 'Country'], ['standards', 'Standards of interest'], ['source', 'Source'],
       ['status', 'Status', 'select', LEAD_STATUS], ['next_follow_up', 'Next follow-up', 'date'], ['notes', 'Notes', 'area'],
     ],
@@ -71,9 +74,26 @@ export const SECTIONS = {
       ['source', 'Where found'], ['notes', 'Notes', 'area'],
     ],
   },
+  templates: {
+    table: 'crm_templates', title: 'Message Templates', one: 'Template', req: ['name', 'body'], adminWrites: true,
+    filter: ['channel', CHANNELS],
+    cols: ['name', 'channel', 'subject', 'status'],
+    fields: [
+      ['name', 'Template name'], ['channel', 'Channel', 'select', CHANNELS], ['status', 'Approval', 'select', ['draft', 'approved']],
+      ['subject', 'Email subject'], ['body', 'Message. Use {name}, {company}, {my_name}', 'area'],
+    ],
+  },
+  targets: {
+    table: 'crm_kpi_targets', title: 'KPI Targets', one: 'Target', req: ['user_id', 'category', 'target', 'start_date', 'due_date'], adminWrites: true, adminOnly: true,
+    cols: ['user_id', 'category', 'target', 'start_date', 'due_date'],
+    fields: [
+      ['user_id', 'Assigned to', 'user'], ['category', 'Lead type', 'select', CATEGORIES], ['target', 'Number to add', 'number'],
+      ['start_date', 'Start date', 'date'], ['due_date', 'Due date', 'date'], ['notes', 'Notes', 'area'],
+    ],
+  },
 };
 
-export const SALES_TABS = ['leads', 'accounts', 'contacts', 'opportunities', 'activities'];
+export const SALES_TABS = ['leads', 'accounts', 'contacts', 'opportunities', 'activities', 'templates', 'targets'];
 
-const WORDS = { certification_body: 'Certification Body', needs_analysis: 'Needs analysis', verification_status: 'Approval' };
+const WORDS = { whatsapp: 'WhatsApp', linkedin: 'LinkedIn', certification_body: 'Certification Body', needs_analysis: 'Needs analysis', verification_status: 'Approval' };
 export const pretty = (v) => (v == null || v === '' ? '' : WORDS[v] || String(v).replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase()));

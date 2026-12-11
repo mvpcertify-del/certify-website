@@ -380,6 +380,8 @@ export const ZONES = [
           { id: 'scrm_contacts', label: 'Contacts', path: '/crm/contacts' },
           { id: 'scrm_pipeline', label: 'Sales Pipeline', path: '/crm/opportunities' },
           { id: 'scrm_activities', label: 'Tasks & Follow-ups', path: '/crm/activities' },
+          { id: 'scrm_templates', label: 'Message Templates', path: '/crm/templates' },
+          { id: 'scrm_targets', label: 'KPI Targets', path: '/crm/targets' },
           { id: 'scrm_clients', label: 'Registered Clients', path: '/admin/companies' },
           { id: 'scrm_outreach', label: 'Email Outreach', path: '/admin/outreach' },
           { id: 'scrm_messages', label: 'Messages', path: '/messages' },

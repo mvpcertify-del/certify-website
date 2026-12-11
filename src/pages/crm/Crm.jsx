@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { NavLink, useParams, Navigate } from 'react-router-dom';
-import { Plus, History, Download, Check, X, ArrowRightLeft } from 'lucide-react';
+import { Plus, History, Download, Check, X, ArrowRightLeft, Send } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { ROLES } from '../../utils/roles';
 import { Button, Input, Select, Textarea } from '../../components/ui/FormElements';
 import Modal from '../../components/ui/Modal';
 import DataTable from '../../components/ui/DataTable';
-import { SECTIONS, SALES_TABS, pretty } from './crmConfig';
+import { SECTIONS, SALES_TABS, CATEGORIES, pretty } from './crmConfig';
+import { AreaCard, GaugeCard, BarsCard, RankCard } from './Insights';
 import './Crm.css';
 
 // Certify.cx CRM (phase59). Reads and writes go straight to Supabase: row level
@@ -28,7 +29,7 @@ export default function Crm() {
   const { section } = useParams();
   const { user } = useAuth();
   const key = section || 'dashboard';
-  if (key !== 'dashboard' && !SECTIONS[key]) return <Navigate to="/crm" replace />;
+  if (key !== 'dashboard' && (!SECTIONS[key] || (SECTIONS[key].adminOnly && user && user.role !== ROLES.SUPER_ADMIN))) return <Navigate to="/crm" replace />;
   const ops = SECTIONS[key]?.ops;
 
   return (
@@ -39,33 +40,107 @@ export default function Crm() {
       </header>
       <nav className="crm__tabs" aria-label="CRM sections">
         <NavLink to="/crm" end>Dashboard</NavLink>
-        {SALES_TABS.map((k) => <NavLink key={k} to={`/crm/${k}`}>{SECTIONS[k].title}</NavLink>)}
+        {SALES_TABS.filter((k) => !SECTIONS[k].adminOnly || user?.role === ROLES.SUPER_ADMIN).map((k) => <NavLink key={k} to={`/crm/${k}`}>{SECTIONS[k].title}</NavLink>)}
         <NavLink to="/crm/providers" className="crm__ops">Operations CRM</NavLink>
       </nav>
-      {key === 'dashboard' ? <CrmDashboard /> : <CrmList key={key} name={key} cfg={SECTIONS[key]} user={user} />}
+      {key === 'dashboard' ? <CrmDashboard user={user} /> : <CrmList key={key} name={key} cfg={SECTIONS[key]} user={user} />}
     </div>
   );
 }
 
-function CrmDashboard() {
+// What each person added, counted from the records themselves. CBs, auditors and
+// consultants count whether they were entered as a lead or as a provider.
+function added(data, userId, category, from, to) {
+  const inRange = (r) => r.created_by === userId && r.created_at.slice(0, 10) >= from && r.created_at.slice(0, 10) <= to;
+  return data.leads.filter((l) => (l.category || 'client') === category && inRange(l)).length
+    + data.providers.filter((p) => p.type === category && inRange(p)).length;
+}
+
+function CrmInsights({ data, user }) {
+  const isAdmin = user?.role === ROLES.SUPER_ADMIN;
+  const mine = (rows) => (isAdmin ? rows : rows.filter((r) => r.created_by === user?.id));
+  const leads = mine(data.leads);
+  const records = [...leads, ...mine(data.providers)];
+
+  const day = (offset) => { const d = new Date(`${data.today}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + offset); return d; };
+  const months = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(`${data.today.slice(0, 7)}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - (5 - i));
+    return [d.toLocaleString('en', { month: 'short', timeZone: 'UTC' }), leads.filter((l) => l.created_at.slice(0, 7) === d.toISOString().slice(0, 7)).length];
+  });
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = day(i - 6);
+    return [d.toLocaleString('en', { weekday: 'short', timeZone: 'UTC' }), records.filter((r) => r.created_at.slice(0, 10) === d.toISOString().slice(0, 10)).length];
+  });
+  const rank = (values) => Object.entries(values.reduce((m, v) => ({ ...m, [v]: (m[v] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
+  const types = CATEGORIES.map((c) => [pretty(c), leads.filter((l) => (l.category || 'client') === c).length + mine(data.providers).filter((p) => p.type === c).length]);
+
+  const tasks = data.targets.map((t) => {
+    const done = added(data, t.user_id, t.category, t.start_date, t.due_date);
+    const state = done >= t.target ? 'Achieved' : t.due_date < data.today ? 'Not achieved' : 'In progress';
+    return { ...t, done, state, who: data.people.get(t.user_id) || 'Me' };
+  });
+  const assigned = tasks.reduce((s, t) => s + t.target, 0);
+  const achieved = tasks.reduce((s, t) => s + Math.min(t.done, t.target), 0);
+
+  return (
+    <>
+      <div className="ins">
+        <AreaCard title="New leads, last 6 months" points={months} />
+        {tasks.length > 0 ? (
+          <GaugeCard title="KPI achieved" value={achieved} total={assigned} caption={`${achieved} of ${assigned} done, ${assigned - achieved} to go`}
+            details={tasks.map((t) => [`${t.who}: ${pretty(t.category)}, due ${t.due_date}`, `${t.done} / ${t.target}`])} />
+        ) : (
+          <GaugeCard title="Leads converted" value={leads.filter((l) => l.status === 'converted').length} total={leads.length} caption="of all leads"
+            details={[['Converted', leads.filter((l) => l.status === 'converted').length], ['All leads', leads.length]]} />
+        )}
+        <BarsCard title="Records added, last 7 days" points={week} />
+        <RankCard title="By type" rows={types.filter((t) => t[1] > 0)} />
+        <RankCard title="By country" rows={rank(records.map((r) => r.country || 'Not set'))} />
+        <RankCard title="By lead status" rows={rank(leads.map((l) => pretty(l.status)))} />
+      </div>
+      {tasks.length > 0 && (
+        <>
+          <h2>{isAdmin ? 'KPI tasks by person' : 'My KPI tasks'}</h2>
+          <ul className="crm__log">
+            {tasks.map((t) => (
+              <li key={t.id}>
+                <strong>{t.who}</strong> {pretty(t.category)}: {t.done} of {t.target}
+                <em className={`crm__state crm__state--${t.state.split(' ')[0].toLowerCase()}`}>{t.state}</em>
+                <span>{t.start_date} to {t.due_date}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
+function CrmDashboard({ user }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     let live = true;
     (async () => {
-      const [leads, accounts, opps, acts, providers, audit] = await Promise.all([
-        supabase.from('crm_leads').select('status'),
+      const [leads, accounts, opps, acts, providers, audit, targets, people] = await Promise.all([
+        supabase.from('crm_leads').select('*'),
         supabase.from('crm_accounts').select('status'),
         supabase.from('crm_opportunities').select('stage, value'),
         supabase.from('crm_activities').select('status, due_date'),
-        supabase.from('crm_providers').select('type, verification_status'),
+        supabase.from('crm_providers').select('type, verification_status, country, created_at, created_by'),
         supabase.from('crm_audit').select('id, table_name, action, changed_by_name, changed_at').order('changed_at', { ascending: false }).limit(12),
+        // Optional until phase60 is run: an error here just means no targets yet.
+        supabase.from('crm_kpi_targets').select('*').order('due_date'),
+        supabase.rpc('crm_people'),
       ]);
       if (!live) return;
       const failed = [leads, accounts, opps, acts, providers, audit].find((r) => r.error);
       if (failed) { setError(friendly(failed.error)); return; }
-      setData({ leads: leads.data, accounts: accounts.data, opps: opps.data, acts: acts.data, providers: providers.data, audit: audit.data });
+      setData({
+        leads: leads.data, accounts: accounts.data, opps: opps.data, acts: acts.data, providers: providers.data, audit: audit.data,
+        targets: targets.data || [], people: new Map((people.data || []).map((p) => [p.id, p.name])), today: new Date().toISOString().slice(0, 10),
+      });
     })();
     return () => { live = false; };
   }, []);
@@ -73,7 +148,7 @@ function CrmDashboard() {
   if (error) return <p className="crm__error">{error}</p>;
   if (!data) return <p>Loading…</p>;
 
-  const today = new Date().toISOString().slice(0, 10);
+  const { today } = data;
   const open = data.opps.filter((o) => !['won', 'lost'].includes(o.stage));
   const tiles = [
     ['New leads', data.leads.filter((l) => l.status === 'new').length, '/crm/leads'],
@@ -89,6 +164,7 @@ function CrmDashboard() {
 
   return (
     <>
+      <CrmInsights data={data} user={user} />
       <div className="crm__tiles">
         {tiles.map(([label, value, to]) => <NavLink key={label} to={to}><b>{value}</b><span>{label}</span></NavLink>)}
       </div>
@@ -116,6 +192,9 @@ function CrmList({ name, cfg, user }) {
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
   const [history, setHistory] = useState(null);
+  const [people, setPeople] = useState([]);
+  const [message, setMessage] = useState(null);
+  const canWrite = !cfg.adminWrites || isAdmin;
 
   const load = useCallback(async () => {
     const [list, accs] = await Promise.all([
@@ -126,6 +205,7 @@ function CrmList({ name, cfg, user }) {
     setRows(list.data || []);
     setAccounts(accs.data || []);
     setLoading(false);
+    if (cfg.table === 'crm_kpi_targets') setPeople((await supabase.rpc('crm_people')).data || []);
   }, [cfg.table]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -135,6 +215,7 @@ function CrmList({ name, cfg, user }) {
   const label = (k) => cfg.fields.find((f) => f[0] === k)?.[1] || pretty(k);
   const show = (row, k) => {
     if (k === 'account_id') return accountName.get(row[k]) || '—';
+    if (k === 'user_id') return people.find((p) => p.id === row[k])?.name || '—';
     const type = cfg.fields.find((f) => f[0] === k)?.[2];
     if (type === 'select' || k === 'verification_status') return pretty(row[k]) || '—';
     return row[k] ?? '—';
@@ -152,7 +233,8 @@ function CrmList({ name, cfg, user }) {
     for (const [k] of cfg.fields) {
       const v = typeof form[k] === 'string' ? form[k].trim() : form[k];
       // Empty means "not set": leave database defaults alone on a new record.
-      if (v === '' || v === undefined) { if (form.id) values[k] = null; } else values[k] = v;
+      const isChoice = cfg.fields.find((f) => f[0] === k)[2] === 'select';
+      if (v === '' || v === undefined) { if (form.id && !isChoice) values[k] = null; } else values[k] = v;
     }
     setSaving(true);
     const query = form.id ? supabase.from(cfg.table).update(values).eq('id', form.id) : supabase.from(cfg.table).insert(values);
@@ -177,6 +259,41 @@ function CrmList({ name, cfg, user }) {
     setHistory({ row, items: data || [] });
   };
 
+  const openMessage = async (lead) => {
+    setError('');
+    const { data, error: err } = await supabase.from('crm_templates').select('*').eq('status', 'approved').order('name');
+    if (err) { setError(friendly(err)); return; }
+    setMessage({ lead, templates: data || [], id: data?.[0]?.id || '' });
+  };
+
+  const template = message?.templates.find((x) => x.id === message.id);
+  const fill = (text) => String(text || '')
+    .replaceAll('{name}', message.lead.name || '')
+    .replaceAll('{company}', message.lead.company || message.lead.name || '')
+    .replaceAll('{my_name}', user?.full_name || '');
+  const phone = (message?.lead.phone || '').replace(/\D/g, '');
+  const missing = !template ? '' : template.channel === 'email' && !message.lead.email ? 'This lead has no email address.'
+    : template.channel === 'whatsapp' && !phone ? 'This lead has no phone number.' : '';
+
+  // Opens the person's own email / WhatsApp / LinkedIn: nothing is sent by the platform.
+  const sendMessage = async () => {
+    const body = fill(template.body);
+    if (template.channel === 'email') {
+      window.location.assign(`mailto:${message.lead.email}?subject=${encodeURIComponent(fill(template.subject))}&body=${encodeURIComponent(body)}`);
+    } else if (template.channel === 'whatsapp') {
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+    } else {
+      navigator.clipboard?.writeText(body);
+      window.open('https://www.linkedin.com/messaging/', '_blank', 'noopener');
+    }
+    const type = template.channel === 'linkedin' ? 'note' : template.channel;
+    setMessage(null);
+    const { error: err } = await supabase.from('crm_activities').insert({
+      subject: `Opened ${pretty(template.channel)} message: ${template.name}`, type, status: 'done', lead_id: message.lead.id, due_date: new Date().toISOString().slice(0, 10),
+    });
+    if (err) setError(friendly(err));
+  };
+
   const exportCsv = () => {
     const keys = [...cfg.fields.map((f) => f[0]), ...(cfg.ops ? ['verification_status'] : []), 'created_by_name', 'created_at', 'updated_by_name', 'updated_at'];
     const lines = [keys.map((k) => csvCell(label(k))).join(','), ...visible.map((r) => keys.map((k) => csvCell(k === 'account_id' ? accountName.get(r[k]) : r[k])).join(','))];
@@ -196,7 +313,11 @@ function CrmList({ name, cfg, user }) {
       key: 'actions', label: 'Actions',
       render: (_, row) => (
         <div className="crm__actions">
-          <Button variant="ghost" size="sm" onClick={() => { setError(''); setForm({ ...row }); }}>Edit</Button>
+          {canWrite && <Button variant="ghost" size="sm" onClick={() => { setError(''); setForm({ ...row }); }}>Edit</Button>}
+          {/* Only your own leads, and only with an approved template (client, 11 Dec). */}
+          {name === 'leads' && (isAdmin || row.created_by === user?.id) && (
+            <Button variant="ghost" size="sm" title="Send a message" onClick={() => openMessage(row)}><Send size={14} /></Button>
+          )}
           <Button variant="ghost" size="sm" onClick={() => openHistory(row)} title="Change history"><History size={14} /></Button>
           {name === 'leads' && row.status !== 'converted' && (
             <Button variant="ghost" size="sm" title="Convert to company, contact and opportunity"
@@ -220,6 +341,7 @@ function CrmList({ name, cfg, user }) {
     const props = { id: `crm-${k}`, label: cfg.req.includes(k) ? `${text} *` : text, value: form[k] ?? '', onChange: set(k) };
     if (type === 'area') return <div className="crm__wide" key={k}><Textarea {...props} rows={3} /></div>;
     if (type === 'select') return <Select key={k} {...props}><option value="">—</option>{options.map((o) => <option key={o} value={o}>{pretty(o)}</option>)}</Select>;
+    if (type === 'user') return <Select key={k} {...props}><option value="">—</option>{people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</Select>;
     if (type === 'account') return <Select key={k} {...props}><option value="">—</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select>;
     return <Input key={k} {...props} type={type} />;
   };
@@ -236,7 +358,7 @@ function CrmList({ name, cfg, user }) {
         )}
         <span className="crm__count">{visible.length} shown</span>
         {isAdmin && <Button variant="ghost" size="md" onClick={exportCsv}><Download size={16} /> Export</Button>}
-        <Button variant="primary" size="md" onClick={() => { setError(''); setForm({}); }}><Plus size={16} /> New {cfg.one.toLowerCase()}</Button>
+        {canWrite && <Button variant="primary" size="md" onClick={() => { setError(''); setForm({}); }}><Plus size={16} /> New {cfg.one.toLowerCase()}</Button>}
       </div>
 
       {error && !form && <p className="crm__error">{error}</p>}
@@ -255,6 +377,24 @@ function CrmList({ name, cfg, user }) {
             </div>
           </form>
         )}
+      </Modal>
+
+      <Modal isOpen={!!message} onClose={() => setMessage(null)} title={`Message ${message?.lead.name || ''}`} size="lg">
+        {message && (message.templates.length === 0 ? <p>No approved template yet. The Super Admin adds and approves them under Message Templates.</p> : (
+          <>
+            <Select id="crm-template" label="Approved template" value={message.id} onChange={(e) => setMessage((m) => ({ ...m, id: e.target.value }))}>
+              {message.templates.map((x) => <option key={x.id} value={x.id}>{pretty(x.channel)}: {x.name}</option>)}
+            </Select>
+            {template?.subject && <p><strong>{fill(template.subject)}</strong></p>}
+            <p className="crm__preview">{fill(template?.body)}</p>
+            {missing && <p className="crm__error">{missing}</p>}
+            {template?.channel === 'linkedin' && <p className="crm__meta">The text is copied; paste it into LinkedIn.</p>}
+            <div className="crm__submit">
+              <Button variant="ghost" onClick={() => setMessage(null)}>Cancel</Button>
+              <Button variant="primary" disabled={!!missing} onClick={sendMessage}>Open in {pretty(template?.channel)}</Button>
+            </div>
+          </>
+        ))}
       </Modal>
 
       <Modal isOpen={!!history} onClose={() => setHistory(null)} title="Change history" size="lg">
