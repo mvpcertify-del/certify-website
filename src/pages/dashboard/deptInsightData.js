@@ -2,6 +2,8 @@
 // records that already exist; nothing is entered twice. Each tile, card and row carries a
 // `to`, so pressing an indicator opens the page that holds the records behind it.
 //
+import { getRequiredDocsForISO } from '../../utils/requiredDocs';
+
 // A department is: the tables it reads, and a builder that turns those rows into
 // tiles + cards. Adding a department is adding one entry here.
 
@@ -35,6 +37,40 @@ function rankBy(rows, field, to, label = pretty) {
   return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([v, n]) => [label(v), n, typeof to === 'function' ? to(v) : to]);
 }
 
+// One row per service (application) a client has added, with where it stands and what is
+// still missing. A new service the client adds appears here on its own. Documents are counted
+// by number (uploaded against the standard's required list), because uploads are not tagged
+// to a named document.
+const STAGES = {
+  awaiting_registration: ['Registration', 0],
+  pending: ['Submitted', 1], awaiting_payment: ['Submitted', 1], payment_received: ['Submitted', 1],
+  in_review: ['Under review', 2], audit_scheduled: ['Audit scheduled', 3], approved: ['Certified', 4],
+  rejected: ['Closed', 0],
+};
+
+function clientServices(apps, docs) {
+  return apps.map((a) => {
+    const [stage, step] = STAGES[a.status] || ['Submitted', 1];
+    const missing = [];
+    const notes = [];
+    const closed = a.status === 'approved' || a.status === 'rejected';
+    const paid = ['paid', 'verified'].includes(a.payment_status);
+    const waiting = a.payment_status === 'awaiting_verification';
+    const paymentDue = !closed && !paid && !waiting && (a.status === 'awaiting_payment' || ['pending', 'unpaid'].includes(a.payment_status));
+
+    if (a.status === 'awaiting_registration') missing.push({ kind: 'Registration', text: 'Complete company registration', to: `/client/apply/${a.id}` });
+    if (paymentDue) missing.push({ kind: 'Payment', text: 'Payment due', to: `/client/checkout/${a.id}` });
+    if (waiting && !closed) notes.push(a.payment_method === 'subscription_12m' ? 'Awaiting management approval of the 12-month plan' : 'Awaiting payment confirmation');
+
+    const required = getRequiredDocsForISO(a.recommended_iso).length;
+    if (!closed && !paymentDue && a.status !== 'awaiting_registration' && required) {
+      const left = Math.max(0, required - docs.filter((d) => d.application_id === a.id).length);
+      if (left) missing.push({ kind: 'Documents', text: `${left} of ${required} documents still to upload`, to: '/client/dashboard' });
+    }
+    return { id: a.id, name: a.recommended_iso || 'Application', stage, step, missing, notes };
+  });
+}
+
 const ratio = (title, value, total, caption, to) => ({ title, value, total, caption, to, details: [['Done', value], ['All', total]] });
 
 export const DEPARTMENT_INSIGHTS = {
@@ -43,27 +79,32 @@ export const DEPARTMENT_INSIGHTS = {
   // so each client sees only their own records.
   client: {
     sources: {
-      apps: ['applications', 'status,created_at,certification_status', null, null, 'client_id'],
+      apps: ['applications', 'id,status,created_at,certification_status,recommended_iso,payment_status,payment_method', null, null, 'client_id'],
       certs: ['certificates', 'status,created_at', null, null, 'client_id'],
-      docs: ['documents', 'status', null, null, 'client_id'],
+      docs: ['documents', 'status,application_id', null, null, 'client_id'],
       notes: ['notifications', 'type,created_at,read', null, null, 'user_id'],
     },
-    build: (d, today) => ({
-      tiles: [
-        { label: 'My applications', value: d.apps.length, to: '/client/apply', tone: 'a' },
-        { label: 'My certificates', value: d.certs.filter((c) => c.status === 'active').length, to: '/client/certificates', tone: 'b' },
-        { label: 'Documents uploaded', value: d.docs.length, to: '/client/dashboard', tone: 'c' },
-        { label: 'Unread notifications', value: d.notes.filter((n) => !n.read).length, to: '/notifications', tone: 'd' },
-      ],
-      area: { title: 'My applications, last 6 months', points: perMonth(d.apps, today), to: '/client/apply' },
-      gauge: ratio('Certifications approved', d.apps.filter((a) => a.certification_status === 'approved').length, d.apps.length, 'of my applications', '/client/certificates'),
-      bars: { title: 'Notifications, last 7 days', points: perDay(d.notes, today), to: '/notifications' },
-      ranks: [
-        { title: 'Applications by status', rows: rankBy(d.apps, 'status', '/client/apply'), to: '/client/apply' },
-        { title: 'Documents by status', rows: rankBy(d.docs, 'status', '/client/dashboard'), to: '/client/dashboard' },
-        { title: 'Certificates by status', rows: rankBy(d.certs, 'status', '/client/certificates'), to: '/client/certificates' },
-      ],
-    }),
+    build: (d, today) => {
+      const services = clientServices(d.apps, d.docs);
+      const missing = services.reduce((n, s) => n + s.missing.length, 0);
+      return {
+        services,
+        tiles: [
+          { label: 'My services', value: services.length, hint: 'every service you have added', to: '/client/apply', tone: 'a' },
+          { label: 'Missing items', value: missing, hint: 'payments, registration, documents', to: '#services', tone: 'c' },
+          { label: 'Certified', value: services.filter((s) => s.step === 4).length, to: '/client/certificates', tone: 'b' },
+          { label: 'Unread notifications', value: d.notes.filter((n) => !n.read).length, to: '/notifications', tone: 'd' },
+        ],
+        area: { title: 'My services added, last 6 months', points: perMonth(d.apps, today), to: '/client/apply' },
+        gauge: ratio('Services certified', services.filter((s) => s.step === 4).length, services.length, 'of my services', '/client/certificates'),
+        bars: { title: 'Notifications, last 7 days', points: perDay(d.notes, today), to: '/notifications' },
+        ranks: [
+          { title: 'Services by stage', rows: rankBy(services, 'stage', '/client/dashboard', (v) => v), to: '/client/dashboard' },
+          { title: 'Missing items by type', rows: rankBy(services.flatMap((s) => s.missing), 'kind', '/client/dashboard', (v) => v), to: '/client/dashboard' },
+          { title: 'Certificates by status', rows: rankBy(d.certs, 'status', '/client/certificates'), to: '/client/certificates' },
+        ],
+      };
+    },
   },
 
   marketing: {

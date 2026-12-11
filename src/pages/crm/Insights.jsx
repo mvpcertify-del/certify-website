@@ -54,6 +54,17 @@ export function Tiles({ tiles }) {
             {t.to && <ArrowUpRight size={15} className="ins__go" aria-hidden="true" />}
           </>
         );
+        // A link starting with # scrolls to that spot on this page instead of changing page.
+        if (t.to && t.to.startsWith('#')) {
+          return (
+            <a
+              key={t.label}
+              href={t.to}
+              className={`ins__tile ins__tile--${t.tone || 'a'}`}
+              onClick={(e) => { e.preventDefault(); document.getElementById(t.to.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+            >{body}</a>
+          );
+        }
         return t.to
           ? <Link key={t.label} to={t.to} className={`ins__tile ins__tile--${t.tone || 'a'}`}>{body}</Link>
           : <div key={t.label} className={`ins__tile ins__tile--${t.tone || 'a'}`}>{body}</div>;

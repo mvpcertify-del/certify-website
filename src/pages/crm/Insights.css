@@ -53,3 +53,17 @@ a.ins__tile:hover .ins__go, a.ins__tile:focus-visible .ins__go { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ins__card, .ins__tile { transition: none; } .ins__card--link:hover, a.ins__tile:hover { transform: none; } }
 @media (max-width: 1100px) { .ins { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ins__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .ins { grid-template-columns: minmax(0, 1fr); } .ins__tile b { font-size: 1.5rem; } }
+
+/* Client dashboard: services and missing items */
+.svc { margin-block-end: 16px; scroll-margin-block-start: 80px; }
+.svc__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.svc__row { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--color-border); border-radius: 14px; }
+.svc__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.svc__stage { font-size: 0.74rem; font-weight: 650; padding: 3px 10px; border-radius: 999px; color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+.svc__bar { height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--color-border) 70%, transparent); overflow: hidden; }
+.svc__bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 45%, transparent)); transition: width 0.4s ease; }
+.svc__ok, .svc__note { margin: 0; font-size: 0.82rem; color: var(--color-text-secondary); }
+.svc__missing { display: flex; flex-wrap: wrap; gap: 8px; }
+.svc__chip { font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; text-decoration: none; color: #b45309; background: color-mix(in srgb, #f59e0b 16%, transparent); border: 1px solid color-mix(in srgb, #f59e0b 45%, transparent); transition: transform 0.15s, box-shadow 0.15s; }
+.svc__chip:hover, .svc__chip:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 18px -10px #f59e0b; outline: none; }
+@media (prefers-reduced-motion: reduce) { .svc__bar i, .svc__chip { transition: none; } }
