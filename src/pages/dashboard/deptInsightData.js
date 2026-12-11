@@ -38,6 +38,34 @@ function rankBy(rows, field, to, label = pretty) {
 const ratio = (title, value, total, caption, to) => ({ title, value, total, caption, to, details: [['Done', value], ['All', total]] });
 
 export const DEPARTMENT_INSIGHTS = {
+  // The client's own dashboard (client, 12 Dec: "every client should have the new dashboard
+  // activated"). A fifth source value names the column that holds the signed-in client's id,
+  // so each client sees only their own records.
+  client: {
+    sources: {
+      apps: ['applications', 'status,created_at,certification_status', null, null, 'client_id'],
+      certs: ['certificates', 'status,created_at', null, null, 'client_id'],
+      docs: ['documents', 'status', null, null, 'client_id'],
+      notes: ['notifications', 'type,created_at,read', null, null, 'user_id'],
+    },
+    build: (d, today) => ({
+      tiles: [
+        { label: 'My applications', value: d.apps.length, to: '/client/apply', tone: 'a' },
+        { label: 'My certificates', value: d.certs.filter((c) => c.status === 'active').length, to: '/client/certificates', tone: 'b' },
+        { label: 'Documents uploaded', value: d.docs.length, to: '/client/dashboard', tone: 'c' },
+        { label: 'Unread notifications', value: d.notes.filter((n) => !n.read).length, to: '/notifications', tone: 'd' },
+      ],
+      area: { title: 'My applications, last 6 months', points: perMonth(d.apps, today), to: '/client/apply' },
+      gauge: ratio('Certifications approved', d.apps.filter((a) => a.certification_status === 'approved').length, d.apps.length, 'of my applications', '/client/certificates'),
+      bars: { title: 'Notifications, last 7 days', points: perDay(d.notes, today), to: '/notifications' },
+      ranks: [
+        { title: 'Applications by status', rows: rankBy(d.apps, 'status', '/client/apply'), to: '/client/apply' },
+        { title: 'Documents by status', rows: rankBy(d.docs, 'status', '/client/dashboard'), to: '/client/dashboard' },
+        { title: 'Certificates by status', rows: rankBy(d.certs, 'status', '/client/certificates'), to: '/client/certificates' },
+      ],
+    }),
+  },
+
   marketing: {
     sources: {
       outreach: ['outreach_leads', 'status,created_at,country'],

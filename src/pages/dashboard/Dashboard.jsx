@@ -3,6 +3,7 @@ import { useNavigate, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Building2, FileCheck2, Clock, UserCheck, Percent, PlusCircle, CheckCircle2, ChevronRight, Upload, FileText, AlertCircle, MessageSquare, Download, Trash2, Eye, XCircle, Award, Bell } from 'lucide-react';
 import DashboardBoxes from '../../components/ui/DashboardBoxes';
+import DepartmentInsights from './DepartmentInsights';
 import DataTable from '../../components/ui/DataTable';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { Button } from '../../components/ui/FormElements';
@@ -461,6 +462,8 @@ export default function Dashboard() {
               { key: 'notifications', icon: Bell, color: '#f59e0b', value: clientUnread, label: t('nav.notifications'), path: '/notifications' },
             ]}
           />
+          {/* The new visual dashboard, on for every client (client, 12 Dec). */}
+          <DepartmentInsights slug="client" ownerId={user.id} />
           {!fetchingApps && registeredApplications.length === 0 && seeksCertification ? (
             <div className="dashboard__empty-state" style={{ textAlign: 'center', padding: '40px', background: 'var(--surface-color)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)' }}>
               {gapScore == null ? (

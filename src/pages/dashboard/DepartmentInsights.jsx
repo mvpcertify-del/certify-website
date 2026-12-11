@@ -5,18 +5,22 @@ import { DEPARTMENT_INSIGHTS } from './deptInsightData';
 
 // The "easy to see" dashboard at the top of a department page. Everything that was on the
 // page before is still below it. Reads straight from Supabase under the Super Admin's access.
-export default function DepartmentInsights({ slug }) {
+export default function DepartmentInsights({ slug, ownerId }) {
   const config = DEPARTMENT_INSIGHTS[slug];
   const [view, setView] = useState(null);
 
   useEffect(() => {
     if (!config) return undefined;
+    // Own-records dashboards wait for the signed-in id rather than querying with nothing.
+    if (Object.values(config.sources).some((s) => s[4]) && !ownerId) return undefined;
     let live = true;
     (async () => {
       const names = Object.keys(config.sources);
       const results = await Promise.all(names.map((name) => {
-        const [table, cols, eq, anyOf] = config.sources[name];
+        const [table, cols, eq, anyOf, ownerColumn] = config.sources[name];
         let q = supabase.from(table).select(cols).limit(5000);
+        // A client's own dashboard reads only their own rows.
+        if (ownerColumn) q = q.eq(ownerColumn, ownerId);
         if (eq) Object.entries(eq).forEach(([k, v]) => { q = q.eq(k, v); });
         if (anyOf) q = q.in(cols.split(',')[0], anyOf);
         return q;
@@ -28,7 +32,7 @@ export default function DepartmentInsights({ slug }) {
       setView({ ...config.build(data, new Date().toISOString().slice(0, 10)), failed });
     })();
     return () => { live = false; };
-  }, [config]);
+  }, [config, ownerId]);
 
   if (!config) return null;
   if (!view) return <p>Loading dashboard…</p>;
