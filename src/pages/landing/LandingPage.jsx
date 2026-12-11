@@ -116,9 +116,6 @@ export default function LandingPage() {
                 <Link to={gapPath} className="home__btn home__btn--primary">
                   {t('nav.startGapAnalysis')} <ArrowRight size={18} />
                 </Link>
-                <a href="https://certify.wiki" className="home__btn home__btn--ghost">
-                  {t('nav.knowledgeHub', 'Knowledge Hub')} <ArrowRight size={18} />
-                </a>
               </div>
             </div>
 

@@ -1946,6 +1946,8 @@
     }
   },
   "refDash": {
+    "knowledge": "مركز المعرفة",
+    "knowledgeDesc": "أدلة ومعايير وإجابات على Certify.wiki",
     "title": "لوحة برنامج الشركاء المسوقين",
     "welcome": "مرحبًا بعودتك، {{name}}",
     "notifications": "الإشعارات",
@@ -2190,8 +2192,8 @@
     "segSmeSub": "بسّط. التزم. احصل على الشهادة.",
     "segEnt": "المؤسسات الكبرى",
     "segEntSub": "تحكّم. ادمج. توسّع.",
-    "heroTitleA": "سوق عالمي",
-    "heroTitleB": "موحّد",
+    "heroTitleA": "سوق",
+    "heroTitleB": "عالمي",
     "heroTitleAccent": "للامتثال",
     "heroTaglineA": "بسّط الامتثال.",
     "heroTaglineB": "استعد للحصول على الشهادة.",

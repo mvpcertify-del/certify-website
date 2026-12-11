@@ -5,7 +5,7 @@ import { supabase } from '../../lib/supabase';
 import { apiPost } from '../../lib/apiClient';
 import { TRAINING_TOPICS } from './trainingTopics';
 import {
-  Bell, Users, CircleDollarSign, TrendingUp, Megaphone, Send, GraduationCap,
+  Bell, Users, CircleDollarSign, TrendingUp, Megaphone, Send, GraduationCap, BookOpen,
 } from 'lucide-react';
 import DashboardBoxes from '../../components/ui/DashboardBoxes';
 import DataTable from '../../components/ui/DataTable';
@@ -38,6 +38,8 @@ const BOXES = [
   // referral list — which is the opposite of "take the SA to that particular
   // section to check the detailed data" (client, 13 Sep).
   { key: 'training',      icon: GraduationCap,    path: '/referrals/training',    color: '#8b5cf6' },
+  // Moved here from the home page (client, 11 Dec): the Knowledge Hub is for affiliates now.
+  { key: 'knowledge',     icon: BookOpen,         external: 'https://certify.wiki', color: '#0ea5e9', noValue: true },
   { key: 'clients',       icon: Users,            path: '/referrals', adminPath: '/admin/referral-partners',             color: '#3ECF8E' },
   // Sales and Credit are two different numbers — what the partner's clients
   // paid, and what the partner earned from it — but one subject, so both open
@@ -317,8 +319,9 @@ export default function ReferralProgramDashboard() {
           ...box,
           path: isAdmin ? (box.adminPath || box.path) : box.path,
           value: formatValue(box),
-          label: t(`refDash.${box.key}`),
-          desc: t(`refDash.${box.key}Desc`),
+          label: t(`refDash.${box.key}`, box.key === 'knowledge' ? 'Knowledge Hub' : undefined),
+          desc: t(`refDash.${box.key}Desc`, box.key === 'knowledge' ? 'Guides, standards and answers on Certify.wiki' : undefined),
+          ...(box.external ? { onClick: () => window.open(box.external, '_blank', 'noopener') } : {}),
         }))}
       />
 

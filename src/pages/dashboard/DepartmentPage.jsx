@@ -2,6 +2,7 @@ import { useParams, Navigate, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { DEPARTMENTS, departmentSlug } from '../../config/sidebarModules';
 import DashboardBoxes from '../../components/ui/DashboardBoxes';
+import DepartmentInsights from './DepartmentInsights';
 import './MainDashboard.css';
 
 // One department's landing page (client, 18 Nov): clicking a department in the menu opens this page and
@@ -42,6 +43,8 @@ export default function DepartmentPage() {
           <ArrowLeft size={14} /> Main Dashboard
         </Link>
       </div>
+
+      <DepartmentInsights slug={slug} />
 
       {sections.map((s) => (
         <section key={s.id} style={{ marginTop: 24 }}>

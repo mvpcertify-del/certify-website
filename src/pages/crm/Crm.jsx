@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { NavLink, useParams, Navigate } from 'react-router-dom';
+import { NavLink, Link, useParams, useSearchParams, Navigate } from 'react-router-dom';
 import { Plus, History, Download, Check, X, ArrowRightLeft, Send } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
@@ -9,6 +9,8 @@ import Modal from '../../components/ui/Modal';
 import DataTable from '../../components/ui/DataTable';
 import { SECTIONS, SALES_TABS, CATEGORIES, pretty } from './crmConfig';
 import { AreaCard, GaugeCard, BarsCard, RankCard } from './Insights';
+
+const PROVIDER_TYPES = ['certification_body', 'auditor', 'consultant'];
 import './Crm.css';
 
 // Certify.cx CRM (phase59). Reads and writes go straight to Supabase: row level
@@ -71,8 +73,11 @@ function CrmInsights({ data, user }) {
     const d = day(i - 6);
     return [d.toLocaleString('en', { weekday: 'short', timeZone: 'UTC' }), records.filter((r) => r.created_at.slice(0, 10) === d.toISOString().slice(0, 10)).length];
   });
-  const rank = (values) => Object.entries(values.reduce((m, v) => ({ ...m, [v]: (m[v] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1]);
-  const types = CATEGORIES.map((c) => [pretty(c), leads.filter((l) => (l.category || 'client') === c).length + mine(data.providers).filter((p) => p.type === c).length]);
+  // [label, count, link]: pressing a row opens the list filtered to it.
+  const rank = (values, field, list, label = (v) => v) => Object.entries(values.reduce((m, v) => ({ ...m, [v]: (m[v] || 0) + 1 }), {}))
+    .sort((a, b) => b[1] - a[1]).map(([v, n]) => [label(v), n, `/crm/${list}?${field}=${encodeURIComponent(v === 'Not set' ? '' : v)}`]);
+  const types = CATEGORIES.map((c) => [pretty(c), leads.filter((l) => (l.category || 'client') === c).length + mine(data.providers).filter((p) => p.type === c).length,
+    PROVIDER_TYPES.includes(c) ? `/crm/providers?type=${c}` : `/crm/leads?category=${c}`]);
 
   const tasks = data.targets.map((t) => {
     const done = added(data, t.user_id, t.category, t.start_date, t.due_date);
@@ -85,18 +90,18 @@ function CrmInsights({ data, user }) {
   return (
     <>
       <div className="ins">
-        <AreaCard title="New leads, last 6 months" points={months} />
+        <AreaCard title="New leads, last 6 months" points={months} to="/crm/leads" />
         {tasks.length > 0 ? (
           <GaugeCard title="KPI achieved" value={achieved} total={assigned} caption={`${achieved} of ${assigned} done, ${assigned - achieved} to go`}
-            details={tasks.map((t) => [`${t.who}: ${pretty(t.category)}, due ${t.due_date}`, `${t.done} / ${t.target}`])} />
+            to={isAdmin ? '/crm/targets' : '/crm/leads'} details={tasks.map((t) => [`${t.who}: ${pretty(t.category)}, due ${t.due_date}`, `${t.done} / ${t.target}`])} />
         ) : (
-          <GaugeCard title="Leads converted" value={leads.filter((l) => l.status === 'converted').length} total={leads.length} caption="of all leads"
+          <GaugeCard title="Leads converted" value={leads.filter((l) => l.status === 'converted').length} total={leads.length} caption="of all leads" to="/crm/leads?status=converted"
             details={[['Converted', leads.filter((l) => l.status === 'converted').length], ['All leads', leads.length]]} />
         )}
-        <BarsCard title="Records added, last 7 days" points={week} />
-        <RankCard title="By type" rows={types.filter((t) => t[1] > 0)} />
-        <RankCard title="By country" rows={rank(records.map((r) => r.country || 'Not set'))} />
-        <RankCard title="By lead status" rows={rank(leads.map((l) => pretty(l.status)))} />
+        <BarsCard title="Records added, last 7 days" points={week} to="/crm/leads" />
+        <RankCard title="By type" rows={types.filter((t) => t[1] > 0)} to="/crm/leads" />
+        <RankCard title="By country" rows={rank(records.map((r) => r.country || 'Not set'), 'country', 'leads')} to="/crm/leads" />
+        <RankCard title="By lead status" rows={rank(leads.map((l) => l.status), 'status', 'leads', pretty)} to="/crm/leads" />
       </div>
       {tasks.length > 0 && (
         <>
@@ -104,7 +109,7 @@ function CrmInsights({ data, user }) {
           <ul className="crm__log">
             {tasks.map((t) => (
               <li key={t.id}>
-                <strong>{t.who}</strong> {pretty(t.category)}: {t.done} of {t.target}
+                <Link to={PROVIDER_TYPES.includes(t.category) ? `/crm/providers?type=${t.category}` : `/crm/leads?category=${t.category}`}><strong>{t.who}</strong> {pretty(t.category)}: {t.done} of {t.target}</Link>
                 <em className={`crm__state crm__state--${t.state.split(' ')[0].toLowerCase()}`}>{t.state}</em>
                 <span>{t.start_date} to {t.due_date}</span>
               </li>
@@ -170,7 +175,7 @@ function CrmDashboard({ user }) {
       </div>
       <h2>Pipeline by stage</h2>
       <div className="crm__stages">
-        {stages.map((s) => <div key={s}><b>{data.opps.filter((o) => o.stage === s).length}</b><span>{pretty(s)}</span></div>)}
+        {stages.map((s) => <Link key={s} to={`/crm/opportunities?stage=${s}`}><b>{data.opps.filter((o) => o.stage === s).length}</b><span>{pretty(s)}</span></Link>)}
       </div>
       <h2>Latest changes</h2>
       <ul className="crm__log">
@@ -193,6 +198,8 @@ function CrmList({ name, cfg, user }) {
   const [saving, setSaving] = useState(false);
   const [history, setHistory] = useState(null);
   const [people, setPeople] = useState([]);
+  const [params, setParams] = useSearchParams();
+  const urlFilters = [...params.entries()];
   const [message, setMessage] = useState(null);
   const canWrite = !cfg.adminWrites || isAdmin;
 
@@ -221,7 +228,8 @@ function CrmList({ name, cfg, user }) {
     return row[k] ?? '—';
   };
 
-  const visible = rows.filter((r) => (!filter || r[cfg.filter[0]] === filter)
+  const visible = rows.filter((r) => urlFilters.every(([k, v]) => String(r[k] ?? '') === v)
+    && (!filter || r[cfg.filter[0]] === filter)
     && (!search || cfg.fields.some(([k]) => String(r[k] ?? '').toLowerCase().includes(search.toLowerCase()))));
 
   const save = async (e) => {
@@ -361,6 +369,12 @@ function CrmList({ name, cfg, user }) {
         {canWrite && <Button variant="primary" size="md" onClick={() => { setError(''); setForm({}); }}><Plus size={16} /> New {cfg.one.toLowerCase()}</Button>}
       </div>
 
+      {urlFilters.length > 0 && (
+        <p className="crm__chips">
+          {urlFilters.map(([k, v]) => <span key={k}>{label(k)}: {pretty(v) || 'Not set'}</span>)}
+          <button type="button" onClick={() => setParams({})}>Clear filter</button>
+        </p>
+      )}
       {error && !form && <p className="crm__error">{error}</p>}
       {loading ? <p>Loading…</p> : <DataTable columns={columns} data={visible} emptyMessage="Nothing here yet." />}
 

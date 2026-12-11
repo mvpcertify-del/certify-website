@@ -1957,6 +1957,8 @@
     }
   },
   "refDash": {
+    "knowledge": "Knowledge Hub",
+    "knowledgeDesc": "Guides, standards and answers on Certify.wiki",
     "title": "Affiliate Program Dashboard",
     "welcome": "Welcome back, {{name}}",
     "notifications": "Notifications",
@@ -2284,7 +2286,7 @@
     "segSmeSub": "Simplify. Comply. Get Certified.",
     "segEnt": "ENTERPRISE",
     "segEntSub": "Control. Integrate. Scale.",
-    "heroTitleA": "One Global",
+    "heroTitleA": "Global",
     "heroTitleB": "Compliance",
     "heroTitleAccent": "Marketplace",
     "heroTaglineA": "Simplify Compliance.",

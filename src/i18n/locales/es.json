@@ -1945,6 +1945,8 @@
     }
   },
   "refDash": {
+    "knowledge": "Centro de conocimiento",
+    "knowledgeDesc": "Guías, normas y respuestas en Certify.wiki",
     "title": "Panel del Programa de Afiliados",
     "welcome": "Bienvenido de nuevo, {{name}}",
     "notifications": "Notificaciones",
