@@ -19,14 +19,16 @@ import {
   isOfflineMethod,
   BANK_TRANSFER_DETAILS,
   CASH_DETAILS,
+  isSubscriptionMethod,
+  SUBSCRIPTION_MONTHS,
 } from '../../config/paymentMethods';
 import {
   Lock, Shield, CreditCard, Banknote, Landmark, CheckCircle2,
-  Sparkles, Tag, Plus, Minus, Users, MapPin, Copy, ArrowRight,
+  Sparkles, Tag, Plus, Minus, Users, MapPin, Copy, ArrowRight, CalendarClock,
 } from 'lucide-react';
 
 // Maps the icon name stored in paymentMethods config to a lucide component.
-const METHOD_ICONS = { CreditCard, Banknote, Landmark };
+const METHOD_ICONS = { CreditCard, Banknote, Landmark, CalendarClock };
 
 export default function PaymentPlaceholder() {
   const { applicationId } = useParams();
@@ -332,7 +334,8 @@ export default function PaymentPlaceholder() {
   // a button to continue to the post-payment registration form.
   if (offlineOrder) {
     const isBank = offlineOrder.method === 'bank_transfer';
-    const rows = isBank
+    const isSubscription = isSubscriptionMethod(offlineOrder.method);
+    const rows = isSubscription ? [] : isBank
       ? [
           { label: t('payment.bankBeneficiary'), value: BANK_TRANSFER_DETAILS.beneficiary },
           { label: t('payment.bankName'), value: BANK_TRANSFER_DETAILS.bankName },
@@ -352,22 +355,24 @@ export default function PaymentPlaceholder() {
               <div style={{ display: 'inline-flex', width: '56px', height: '56px', borderRadius: '16px', background: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center', marginBottom: '12px' }}>
                 <CheckCircle2 size={28} color="white" />
               </div>
-              <h1 style={{ margin: '0 0 6px 0', fontSize: '1.5rem', fontWeight: 800, color: 'white' }}>{t('payment.orderRecorded')}</h1>
-              <p style={{ margin: 0, color: 'rgba(255,255,255,0.85)', fontSize: '0.95rem' }}>{t('payment.transferInstructionsDesc')}</p>
+              <h1 style={{ margin: '0 0 6px 0', fontSize: '1.5rem', fontWeight: 800, color: 'white' }}>{isSubscription ? t('payment.subscriptionReceivedTitle') : t('payment.orderRecorded')}</h1>
+              <p style={{ margin: 0, color: 'rgba(255,255,255,0.85)', fontSize: '0.95rem' }}>{isSubscription ? t('payment.subscriptionReceivedDesc') : t('payment.transferInstructionsDesc')}</p>
             </div>
 
             <div style={{ padding: '28px' }}>
               {/* Amount + reference */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 18px', background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '12px', marginBottom: '16px' }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#065f46' }}>{t('payment.amountToTransfer')}</span>
+                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#065f46' }}>{isSubscription
+                  ? t('payment.subscriptionPerMonth', { amount: `$${(Math.ceil((offlineOrder.amount / SUBSCRIPTION_MONTHS) * 100) / 100).toLocaleString()}`, months: SUBSCRIPTION_MONTHS })
+                  : t('payment.amountToTransfer')}</span>
                 <span style={{ fontSize: '1.4rem', fontWeight: 800, color: '#065f46' }}>${offlineOrder.amount.toLocaleString()}</span>
               </div>
 
-              <h3 style={{ fontSize: '0.8rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 12px 0' }}>
+              {!isSubscription && <h3 style={{ fontSize: '0.8rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 12px 0' }}>
                 {t('payment.transferInstructionsTitle')}
-              </h3>
+              </h3>}
 
-              <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', marginBottom: '16px' }}>
+              {!isSubscription && <div style={{ border: '1px solid #e2e8f0', borderRadius: '12px', overflow: 'hidden', marginBottom: '16px' }}>
                 {rows.map((row, i) => (
                   <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '12px 16px', borderTop: i === 0 ? 'none' : '1px solid #f1f5f9' }}>
                     <span style={{ fontSize: '0.82rem', color: '#64748b', flexShrink: 0 }}>{row.label}</span>
@@ -391,10 +396,10 @@ export default function PaymentPlaceholder() {
                     </button>
                   </span>
                 </div>
-              </div>
+              </div>}
 
               <div style={{ padding: '12px 14px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', marginBottom: '20px', fontSize: '0.82rem', color: '#92400e', lineHeight: 1.5 }}>
-                {t('payment.awaitingVerificationNote')}
+                {isSubscription ? t('payment.subscriptionConditions') : t('payment.awaitingVerificationNote')}
               </div>
 
               <button
@@ -648,7 +653,9 @@ export default function PaymentPlaceholder() {
             {/* OFFLINE NOTE */}
             {offlineSelected && (
               <div style={{ padding: '12px 14px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', marginBottom: '20px', fontSize: '0.82rem', color: '#1e40af', lineHeight: 1.5 }}>
-                {t('payment.offlineNote')}
+                {isSubscriptionMethod(paymentMethod)
+                  ? `${t('payment.subscriptionNote')} ${t('payment.subscriptionConditions')}`
+                  : t('payment.offlineNote')}
               </div>
             )}
 

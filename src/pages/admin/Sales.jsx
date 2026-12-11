@@ -18,6 +18,7 @@ const METHOD_LABEL_KEYS = {
   card: 'payment.methodCard',
   cash: 'payment.methodCash',
   bank_transfer: 'payment.methodBankTransfer',
+  subscription_12m: 'payment.methodSubscription',
   paypal: 'payment.methodPaypal',
   moneygram: 'payment.methodMoneygram',
 };

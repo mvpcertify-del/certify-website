@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Linkedin, Twitter, Youtube, Mail } from 'lucide-react';
+import { Linkedin, Facebook, Youtube, Mail } from 'lucide-react';
 import BrandLogo from '../../components/ui/BrandLogo';
 import './MicroLanding.css';
 
@@ -44,8 +44,8 @@ export default function MicroFooter() {
               <h4>{t('micro.footFollow')}</h4>
               <div className="micro-social">
                 <a href="https://www.linkedin.com/company/certifycx" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><Linkedin size={16} /></a>
-                <a href="https://twitter.com/certifycx" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><Twitter size={16} /></a>
                 <a href="https://www.youtube.com/@certifycx" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><Youtube size={16} /></a>
+                <a href="https://www.facebook.com/certifycx" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Facebook size={16} /></a>
                 <a href="mailto:support@certify.cx" aria-label="Email"><Mail size={16} /></a>
               </div>
             </div>

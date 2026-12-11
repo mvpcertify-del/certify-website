@@ -28,15 +28,6 @@ import './LandingPage.css';
 
 const openSara = () => window.dispatchEvent(new Event('certify:open-sara'));
 
-// The X (Twitter) mark — lucide only ships the old bird.
-function XMark({ size = 16 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
 export default function LandingPage() {
   const { t } = useTranslation();
   const { user, loading, getRoleDashboard } = useAuth();
@@ -263,7 +254,6 @@ export default function LandingPage() {
             <div className="home__social">
               <a href="https://www.linkedin.com/company/certifycx" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><Linkedin size={18} /></a>
               <a href="https://www.youtube.com/@certifycx" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><Youtube size={18} /></a>
-              <a href="https://twitter.com/certifycx" aria-label="X" target="_blank" rel="noopener noreferrer"><XMark size={17} /></a>
               <a href="https://www.facebook.com/certifycx" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Facebook size={18} /></a>
             </div>
           </div>

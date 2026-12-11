@@ -42,7 +42,26 @@ export const PAYMENT_METHODS = [
     labelKey: 'payment.methodBankTransfer',
     descKey: 'payment.methodBankTransferDesc',
   },
+  // 12-month subscription (client, 12 Dec 2026): pay the same total in 12 equal
+  // monthly instalments, all standards, with no credit or debit card. Conditions
+  // apply and it is subject to Certify.cx management approval, so it is an
+  // offline order: it is recorded as awaiting_verification (= awaiting
+  // approval) and no bank details or card page are shown.
+  {
+    id: 'subscription_12m',
+    type: 'offline',
+    icon: 'CalendarClock',
+    labelKey: 'payment.methodSubscription',
+    descKey: 'payment.methodSubscriptionDesc',
+  },
 ];
+
+// Number of monthly instalments in the subscription option.
+export const SUBSCRIPTION_MONTHS = 12;
+
+export function isSubscriptionMethod(id) {
+  return id === 'subscription_12m';
+}
 
 // Canonical list of accepted method ids — used by api/checkout.js to reject
 // anything unrecognized before it reaches the DB or Whop.

@@ -1394,7 +1394,7 @@ async function listBillingDocumentsHandler(req, res) {
 // outside these sets must be rejected here — Postgres would otherwise reject it
 // as an opaque 23514 the admin cannot act on.
 const PAYMENT_STATUS_VALUES = ['pending', 'awaiting_verification', 'verified', 'paid', 'unpaid'];
-const PAYMENT_METHOD_VALUES = ['card', 'cash', 'bank_transfer', 'paypal', 'moneygram'];
+const PAYMENT_METHOD_VALUES = ['card', 'cash', 'bank_transfer', 'paypal', 'moneygram', 'subscription_12m'];
 // 'verified' is the legacy offline-verified value; both mean "money arrived".
 const PAID_PAYMENT_STATUSES = ['verified', 'paid'];
 

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import {
   CreditCard, Banknote, Landmark, Lock, CheckCircle2, Copy,
   ArrowRight, Mail, AlertCircle, MailCheck, Ticket, X, ChevronDown,
-  Users, MapPin, Minus, Plus, Pencil,
+  Users, MapPin, Minus, Plus, Pencil, CalendarClock,
 } from 'lucide-react';
 import {
   computeTotal, applyCoupon, PACKAGE_LABEL, getPriceForStandard,
@@ -18,6 +18,7 @@ import {
 } from '../../utils/complianceServices';
 import {
   PAYMENT_METHODS, isOfflineMethod, BANK_TRANSFER_DETAILS, CASH_DETAILS,
+  isSubscriptionMethod, SUBSCRIPTION_MONTHS,
 } from '../../config/paymentMethods';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import BrandLogo from '../../components/ui/BrandLogo';
@@ -25,7 +26,7 @@ import BackButton from '../../components/ui/BackButton';
 import { useNameParts } from '../../components/ui/NameFields';
 import './Checkout.css';
 
-const METHOD_ICONS = { CreditCard, Banknote, Landmark };
+const METHOD_ICONS = { CreditCard, Banknote, Landmark, CalendarClock };
 
 // Clamp a free-typed value to a non-negative integer with a floor.
 function clampInt(value, min) {
@@ -262,6 +263,8 @@ function CheckoutForm() {
   };
 
   const offlineSelected = isOfflineMethod(paymentMethod);
+  const subscriptionSelected = isSubscriptionMethod(paymentMethod);
+  const monthlyOf = (n) => Math.ceil((n / SUBSCRIPTION_MONTHS) * 100) / 100;
   const setField = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   // First Name / Last Name over the single stored `name` (client, 6 Sep).
@@ -289,7 +292,8 @@ function CheckoutForm() {
   const [detailsFor, setDetailsFor] = useState(null);
   const selectMethod = (id) => {
     setPaymentMethod(id);
-    if (isOfflineMethod(id)) setDetailsFor(id);
+    // The subscription has no bank details to show: it is a request, not a transfer.
+    if (isOfflineMethod(id) && !isSubscriptionMethod(id)) setDetailsFor(id);
     else setDetailsFor(null);
   };
 
@@ -359,6 +363,27 @@ function CheckoutForm() {
   // -------- OFFLINE INSTRUCTIONS (order received, access after admin verify) --------
   if (offlineOrder) {
     const isBank = offlineOrder.method === 'bank_transfer';
+    if (isSubscriptionMethod(offlineOrder.method)) {
+      return (
+        <div className="checkout">
+          <div className="checkout__panel checkout__panel--narrow">
+            <div className="checkout__result-head checkout__result-head--info">
+              <div className="checkout__result-icon"><CalendarClock size={30} /></div>
+              <h1>{t('payment.subscriptionReceivedTitle')}</h1>
+              <p>{t('payment.subscriptionReceivedDesc')}</p>
+            </div>
+            <div className="checkout__result-body">
+              <div className="checkout__amount-row">
+                <span>{t('payment.subscriptionPerMonth', { amount: `$${money(monthlyOf(offlineOrder.amount))}`, months: SUBSCRIPTION_MONTHS })}</span>
+                <strong>${offlineOrder.amount.toLocaleString()}</strong>
+              </div>
+              <p className="checkout__note">{t('payment.subscriptionConditions')}</p>
+              <Link to="/" className="checkout__ghost-btn">{t('checkout.backHome')}</Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
     const rows = offlineRows(offlineOrder.method);
 
     return (
@@ -708,7 +733,17 @@ function CheckoutForm() {
             })}
           </div>
 
-          {offlineSelected && (
+          {subscriptionSelected && (
+            <div className="checkout__alert checkout__alert--info">
+              <CalendarClock size={16} />
+              <span>
+                <strong>{t('payment.subscriptionPerMonth', { amount: `$${money(monthlyOf(finalTotal))}`, months: SUBSCRIPTION_MONTHS })}</strong>
+                {' '}{t('payment.subscriptionNote')} {t('payment.subscriptionConditions')}
+              </span>
+            </div>
+          )}
+
+          {offlineSelected && !subscriptionSelected && (
             <div className="checkout__alert checkout__alert--info">
               <AlertCircle size={16} />
               <span>
@@ -734,7 +769,7 @@ function CheckoutForm() {
             {processing ? (
               <><span className="checkout__spinner" /> {t('common.processing')}</>
             ) : (
-              <><Lock size={17} /> {offlineSelected ? t('checkout.placeOrderButton') : t('checkout.payButton')} · ${money(finalTotal)}</>
+              <><Lock size={17} /> {subscriptionSelected ? t('payment.subscriptionRequestButton') : offlineSelected ? t('checkout.placeOrderButton') : t('checkout.payButton')} · ${money(finalTotal)}</>
             )}
           </button>
 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   Award, GraduationCap, ClipboardCheck, ShieldCheck, FileCheck2, Compass, Leaf, Lock, Wheat, TriangleAlert, Handshake,
-  Clock, CalendarDays, Linkedin, Youtube, Twitter, Facebook,
+  Clock, CalendarDays, Linkedin, Youtube, Facebook,
 } from 'lucide-react';
 import BrandLogo from '../../components/ui/BrandLogo';
 import { CATEGORIES, formatDate } from '../../content/blog/posts';
@@ -68,7 +68,6 @@ export function PostCard({ post }) {
 const SOCIAL = [
   { href: 'https://www.linkedin.com/company/certifycx', label: 'LinkedIn', Icon: Linkedin },
   { href: 'https://www.youtube.com/@certifycx', label: 'YouTube', Icon: Youtube },
-  { href: 'https://twitter.com/certifycx', label: 'X', Icon: Twitter },
   { href: 'https://www.facebook.com/certifycx', label: 'Facebook', Icon: Facebook },
 ];
 
