@@ -56,7 +56,7 @@ export default function AdminMicroOffers() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Micro Offer Requests</h1>
-          <p className="page-subtitle">Requests from the &quot;What&apos;s your budget?&quot; page: ISO 9001 for companies with 1 to 9 employees and 1 location, $500 to $1,500. Reply within 3 hours. Approve or decline, and the company is told by email.</p>
+          <p className="page-subtitle">Requests from the &quot;What&apos;s your budget?&quot; page: ISO 9001 for companies with 1 to 9 employees and 1 location, $494 to $994. Reply within 3 hours. Approve or decline, and the company is told by email.</p>
         </div>
         <div className="ntf__actions">
           <a className="ntf__btn" href="/micro/budget" target="_blank" rel="noopener noreferrer"><ExternalLink size={15} /> Open the offer page</a>

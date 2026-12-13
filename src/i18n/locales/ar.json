@@ -85,6 +85,7 @@
     "messageHi": "هل ترغب في عرض هذا الموقع بالهندية؟"
   },
   "nav": {
+    "ismsWorkspace": "مساحة تطوير ISMS",
     "salesCrm": "إدارة علاقات المبيعات",
     "operationsCrm": "إدارة علاقات العمليات",
     "knowledgeHub": "مركز المعرفة",

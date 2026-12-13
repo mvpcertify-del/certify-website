@@ -115,6 +115,12 @@ export default function DashboardLayout() {
     }
   }
 
+  // The contracted ISMS developer can open their workspace and own profile only (13 Dec).
+  // Database row security is the real guard; this keeps every other screen out of reach.
+  if (user?.role === ROLES.ISMS_DEVELOPER && !['/isms-workspace', '/profile'].includes(location.pathname)) {
+    return <Navigate to="/isms-workspace" replace />;
+  }
+
   return (
     <div className={`dashboard-layout ${collapsed ? 'dashboard-layout--collapsed' : ''}`}>
       <Sidebar

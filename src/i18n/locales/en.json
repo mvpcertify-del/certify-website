@@ -85,6 +85,7 @@
     "messageHi": "Would you like to view this site in Hindi?"
   },
   "nav": {
+    "ismsWorkspace": "ISMS Build Workspace",
     "salesCrm": "Sales CRM",
     "operationsCrm": "Operations CRM",
     "howItWorks": "How It Works",

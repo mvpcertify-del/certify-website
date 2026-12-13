@@ -98,7 +98,7 @@ export default function MicroLanding() {
   const navigate = useNavigate();
   const [busyStage, setBusyStage] = useState(null);
   const [payError, setPayError] = useState('');
-  const [budget, setBudget] = useState(900); // the "What's your budget?" slider, $500 to $1,500
+  const [budget, setBudget] = useState(744); // the "What's your budget?" slider, $494 to $994
 
   // Signed-in visitors must never be sent to /signup (it is the account-creation
   // wizard and has no "you are already signed in" state). Clients get the
@@ -198,7 +198,7 @@ export default function MicroLanding() {
               </a>
             </div>
             <Link to="/micro/budget" className="micro-newlink">
-              <span>NEW</span> What&apos;s your budget? ISO 9001 from $500 to $1,500 <ArrowRight size={14} />
+              <span>NEW</span> What&apos;s your budget? ISO 9001 from $494 to $994 <ArrowRight size={14} />
             </Link>
           </div>
 
@@ -282,14 +282,14 @@ export default function MicroLanding() {
             <aside className="micro-cert micro-offer">
               <p className="micro-offer__head"><span className="micro-offer__new"><Sparkles size={12} aria-hidden="true" /> NEW</span> <span>Limited time offer</span></p>
               <h3 className="micro-offer__title">What&apos;s your budget?</h3>
-              <p>ISO 9001 for MICRO companies (1 to 9 employees, 1 location). Pick a price from $500 to $1,500.</p>
+              <p>ISO 9001 for MICRO companies (1 to 9 employees, 1 location). Pick a price from $494 to $994.</p>
               <div className="micro-offer__price" aria-live="polite">${budget.toLocaleString('en-US')}</div>
               <input
-                className="micro-offer__range" type="range" min={500} max={1500} step={50} value={budget}
+                className="micro-offer__range" type="range" min={494} max={994} step={50} value={budget}
                 style={{ '--fill': `${((budget - 500) / 1000) * 100}%` }}
                 onChange={(e) => setBudget(Number(e.target.value))} aria-label="Budget in US dollars"
               />
-              <div className="micro-offer__ends"><span>$500</span><span>$1,500</span></div>
+              <div className="micro-offer__ends"><span>$494</span><span>$994</span></div>
               <p className="micro-offer__incl">Includes all 3 stages and a certificate valid for 1 year.</p>
               <Link to={`/micro/budget?budget=${budget}`} className="micro-btn micro-btn--block micro-btn--primary">
                 Request this offer <ArrowRight size={16} />

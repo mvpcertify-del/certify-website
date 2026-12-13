@@ -128,6 +128,7 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
     { path: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, kind: (r) => (r === ROLES.CLIENT ? KIND_CREATE : KIND_VIEW), permissions: [PERMISSIONS.VIEW_DASHBOARD], excludeRoles: [ROLES.REFERRAL, ROLES.CONSULTANCY, ROLES.CONTRACTOR, ROLES.CRM_INTERN] },
     // CRM interns see these two and their own profile (phase59). The Super Admin
     // reaches the same screens from the CRM group of the module menu.
+    { path: '/isms-workspace', labelKey: 'nav.ismsWorkspace', icon: ShieldCheck, kind: KIND_CREATE, permissions: [PERMISSIONS.MANAGE_SETTINGS], allowedRoles: [ROLES.ISMS_DEVELOPER] },
     { path: '/crm', labelKey: 'nav.salesCrm', icon: Briefcase, kind: KIND_CREATE, permissions: [PERMISSIONS.VIEW_CRM], allowedRoles: [ROLES.CRM_INTERN] },
     { path: '/crm/providers', labelKey: 'nav.operationsCrm', icon: ShieldCheck, kind: KIND_CREATE, permissions: [PERMISSIONS.VIEW_CRM], allowedRoles: [ROLES.CRM_INTERN] },
     { path: '/client/apply', labelKey: 'nav.newApplication', icon: PlusCircle, kind: KIND_CREATE, permissions: [PERMISSIONS.CREATE_CERTIFICATION] },
@@ -221,6 +222,8 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
   const showSuite = MODULE_MENU_ROLES.includes(user?.role);
 
   const filteredNav = showSuite ? [] : navItems.filter(item =>
+    // The ISMS developer sees the build workspace and their own profile, nothing else.
+    (user?.role !== ROLES.ISMS_DEVELOPER || ['/isms-workspace', '/profile'].includes(item.path)) &&
     hasAnyPermission(user?.role, item.permissions) &&
     !(item.excludeRoles && item.excludeRoles.includes(user?.role)) &&
     (!item.allowedRoles || item.allowedRoles.includes(user?.role))

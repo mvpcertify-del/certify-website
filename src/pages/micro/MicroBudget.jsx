@@ -13,12 +13,12 @@ import './MicroBudget.css';
 // Certify.cx — "What's your budget?" (/micro/budget)
 // ============================================
 // A special offer for MICRO companies (client, 18 Nov): ISO 9001 only, 1 to 9 employees, 1 location. The company
-// moves the slider to a price from $500 to $1,500 inside its budget, sends its details and hears back by email
+// moves the slider to a price from $494 to $994 inside its budget, sends its details and hears back by email
 // within 3 hours if approved. The price covers all three stages and a certificate valid for one year.
 // Valid up to 31.12.2026. Requests are decided in Super Admin > Sales > Micro Offer Requests.
 
-const MIN = 500;
-const MAX = 1500;
+const MIN = 494;
+const MAX = 994;
 const STEP = 50;
 const STAGES = [
   { title: 'Free gap assessment', text: 'A clear picture of where your company stands against ISO 9001.' },
@@ -28,14 +28,14 @@ const STAGES = [
 const EMPTY = { company_name: '', website: '', contact_name: '', job_title: '', phone: '', email: '', main_activity: '', employees: '', message: '', one_location: false, fax: '' };
 
 const usd = (n) => `$${Number(n).toLocaleString('en-US')}`;
-const clamp = (n) => Math.min(MAX, Math.max(MIN, Math.round(Number(n) / STEP) * STEP || MIN));
+const clamp = (n) => Math.min(MAX, Math.max(MIN, MIN + Math.round(((Number(n) || MIN) - MIN) / STEP) * STEP));
 
 export default function MicroBudget() {
-  usePageMeta("What's your budget? ISO 9001 for MICRO companies | Certify.cx™ — Global Compliance Marketplace", 'A limited-time offer for MICRO companies with 1 to 9 employees: ISO 9001 from $500 to $1,500, all three stages and a certificate valid for one year.');
+  usePageMeta("What's your budget? ISO 9001 for MICRO companies | Certify.cx™ — Global Compliance Marketplace", 'A limited-time offer for MICRO companies with 1 to 9 employees: ISO 9001 from $494 to $994, all three stages and a certificate valid for one year.');
 
   const [params] = useSearchParams();
-  const [budget, setBudget] = useState(() => clamp(params.get('budget') || 900));
-  const [typed, setTyped] = useState(String(clamp(params.get('budget') || 900)));
+  const [budget, setBudget] = useState(() => clamp(params.get('budget') || 744));
+  const [typed, setTyped] = useState(String(clamp(params.get('budget') || 744)));
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle'); // idle | sending | done | duplicate

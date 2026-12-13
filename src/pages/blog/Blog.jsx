@@ -179,7 +179,7 @@ export default function Blog() {
             <section className="blog-box blog-box--offer">
               <span className="blog-pill blog-pill--outline">New &middot; Limited time offer</span>
               <h3>What&apos;s your budget?</h3>
-              <p>ISO 9001 for MICRO companies, from $500 to $1,500. Valid up to 31.12.2026.</p>
+              <p>ISO 9001 for MICRO companies, from $494 to $994. Valid up to 31.12.2026.</p>
               <Link to="/micro/budget" className="blog-btn">See the offer <ArrowRight size={16} /></Link>
             </section>
 

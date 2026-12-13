@@ -87,6 +87,9 @@ const DEPARTMENTS_RAW = [
       heading('mkt_h_head', 'DEPARTMENT HEAD'),
       head('marketing', 'AI Marketing Department Head', 'Monthly marketing strategy, agent task allocation, campaign supervision, budget monitoring and weekly and monthly reports.'),
       heading('mkt_h_agents', 'AI AGENTS'),
+      { id: 'mkt_a_lora', label: 'Lora: Lead Generation Agent', path: '/agents/lora' },
+      { id: 'mkt_a_monica', label: 'Monica: Marketing Agent', path: '/agents/monica' },
+      { id: 'mkt_isms_build', label: 'ISMS Build Progress', path: '/isms-workspace' },
       ...agents('marketing', 'Marketing', [
         ['digital', 'Digital Marketing Agent'],
         ['social', 'Social Media Agent'],

@@ -85,6 +85,7 @@
     "messageHi": "¿Le gustaría ver este sitio en hindi?"
   },
   "nav": {
+    "ismsWorkspace": "Espacio de desarrollo ISMS",
     "salesCrm": "CRM de ventas",
     "operationsCrm": "CRM de operaciones",
     "howItWorks": "Cómo funciona",

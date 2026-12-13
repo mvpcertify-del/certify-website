@@ -36,6 +36,8 @@ export const ROLES = {
   // CRM intern (phase59): adds and updates CRM records only. Created by the
   // Super Admin; no delete, no approval, nothing else on the platform.
   CRM_INTERN: 'crm_intern',
+  // Contracted developer of the ISMS internal audit system (13 Dec). Sees one workspace only.
+  ISMS_DEVELOPER: 'isms_developer',
 };
 
 export const ROLE_LABELS = {
@@ -53,6 +55,7 @@ export const ROLE_LABELS = {
   [ROLES.CONTRACTOR]: 'Contractor',
   [ROLES.FINANCE]: 'Finance',
   [ROLES.CRM_INTERN]: 'CRM Intern',
+  [ROLES.ISMS_DEVELOPER]: 'ISMS Developer',
 };
 
 /** Ordered by privilege level (highest first) */
@@ -67,6 +70,7 @@ export const ROLE_HIERARCHY = [
   ROLES.CONTRACTOR,
   ROLES.FINANCE,
   ROLES.CRM_INTERN,
+  ROLES.ISMS_DEVELOPER,
 ];
 
 // ---------------------------------------------------
@@ -504,6 +508,11 @@ const ROLE_PERMISSIONS = {
     PERMISSIONS.MANAGE_SETTINGS,
   ],
 
+  // ---- ISMS Developer (build workspace and own profile only) ----
+  [ROLES.ISMS_DEVELOPER]: [
+    PERMISSIONS.MANAGE_SETTINGS,
+  ],
+
   // ---- CRM Intern ----
   [ROLES.CRM_INTERN]: [
     PERMISSIONS.VIEW_DASHBOARD,
@@ -658,7 +667,7 @@ export function getCreatableRoles(role) {
     // approved contractor with no documents on file, silently defeating the
     // pending-approval gate (security review, 28 Oct). Contractors must go
     // through the self-registration wizard at /register/contractor.
-    [ROLES.SUPER_ADMIN]: [ROLES.REGIONAL_ADMIN, ROLES.AUDITOR, ROLES.CERTIFICATION_BODY, ROLES.CLIENT, ROLES.CONSULTANCY, ROLES.REFERRAL, ROLES.FINANCE, ROLES.CRM_INTERN],
+    [ROLES.SUPER_ADMIN]: [ROLES.REGIONAL_ADMIN, ROLES.AUDITOR, ROLES.CERTIFICATION_BODY, ROLES.CLIENT, ROLES.CONSULTANCY, ROLES.REFERRAL, ROLES.FINANCE, ROLES.CRM_INTERN, ROLES.ISMS_DEVELOPER],
     [ROLES.REGIONAL_ADMIN]: [ROLES.AUDITOR, ROLES.CERTIFICATION_BODY],
   };
   return map[role] || [];

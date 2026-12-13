@@ -445,6 +445,7 @@ export function AuthProvider({ children }) {
       [ROLES.CONTRACTOR]: '/contractor/dashboard',
       [ROLES.FINANCE]: '/finance/payments',
       [ROLES.CRM_INTERN]: '/crm',
+      [ROLES.ISMS_DEVELOPER]: '/isms-workspace',
     };
     return map[role] || '/dashboard';
   };

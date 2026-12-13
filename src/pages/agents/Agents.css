@@ -1,0 +1,14 @@
+.agents__card { padding: 16px; margin-block-end: 14px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-bg-surface); }
+.agents__card h3 { margin: 0 0 8px; font-size: 0.95rem; }
+.agents__card ul { margin: 0; padding-inline-start: 18px; }
+.agents__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.agents__row small { display: block; color: var(--color-text-secondary); }
+.agents__form { display: grid; gap: 10px; }
+.agents__form input, .agents__form textarea, .agents__form select { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-primary); color: var(--color-text-primary); font: inherit; }
+.agents__actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.agents__actions input { flex: 1 1 220px; width: auto; }
+.agents__chip { font-size: 0.74rem; font-weight: 650; padding: 3px 10px; border-radius: 999px; color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+.agents__body { margin: 0; white-space: pre-wrap; }
+.agents__muted { color: var(--color-text-secondary); font-size: 0.85rem; }
+.agents__error { color: var(--color-error, #dc2626); font-size: 0.85rem; }
+.agents__flow { font-size: 0.85rem; color: var(--color-text-secondary); }

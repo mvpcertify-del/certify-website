@@ -35,6 +35,8 @@ function lazy(factory) {
 // Layouts and pages are code-split with React.lazy so the initial download is
 // just the shell + the one route the visitor actually landed on. Without this,
 // every admin/client page ships in the first bundle and blocks first paint.
+const AgentPage = lazy(() => import('./pages/agents/Agents'));
+const IsmsWorkspace = lazy(() => import('./pages/isms/IsmsWorkspace'));
 const DashboardLayout = lazy(() => import('./components/layout/DashboardLayout'));
 const AuthLayout = lazy(() => import('./components/layout/AuthLayout'));
 
@@ -271,6 +273,22 @@ function AppRoutes() {
             <Route path="/department/:slug" element={
               <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
                 <DepartmentPage />
+              </ProtectedRoute>
+            } />
+
+            {/* Lora and Monica agent screens (13 Dec). */}
+            {['lora', 'monica'].map((agent) => (
+              <Route key={agent} path={`/agents/${agent}`} element={
+                <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
+                  <AgentPage key={agent} agent={agent} />
+                </ProtectedRoute>
+              } />
+            ))}
+
+            {/* The ISMS developer's only screen; the Super Admin follows the work here. */}
+            <Route path="/isms-workspace" element={
+              <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ISMS_DEVELOPER]}>
+                <IsmsWorkspace />
               </ProtectedRoute>
             } />
 
