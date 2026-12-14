@@ -27,6 +27,7 @@ export default function PartnerPanel() {
       ]} />
       <p style={{ margin: 0 }}>
         <Link to="/partner-sales">My leads, sales and commission →</Link>{' · '}
+        <Link to="/partner-agreement">My agreement</Link>{' · '}
         <Link to={`/${p.country.trim().toLowerCase().replace(/ /g, '-')}`}>My country page: certify.cx/{p.country.trim().toLowerCase().replace(/ /g, '-')}</Link>
       </p>
     </div>
