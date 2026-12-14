@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Building2, FileCheck2, Clock, UserCheck, Percent, PlusCircle, CheckCircle2, ChevronRight, Upload, FileText, AlertCircle, MessageSquare, Download, Trash2, Eye, XCircle, Award, Bell } from 'lucide-react';
 import DashboardBoxes from '../../components/ui/DashboardBoxes';
 import DepartmentInsights from './DepartmentInsights';
+import PartnerPanel from '../partners/PartnerPanel';
 import { getRequiredDocsForISO } from '../../utils/requiredDocs';
 import DataTable from '../../components/ui/DataTable';
 import StatusBadge from '../../components/ui/StatusBadge';
@@ -446,6 +447,8 @@ export default function Dashboard() {
               { key: 'notifications', icon: Bell, color: '#f59e0b', value: clientUnread, label: t('nav.notifications'), path: '/notifications' },
             ]}
           />
+          {/* Country Licensed Partners see their country's figures here (14 Dec). */}
+          <PartnerPanel />
           {/* The new visual dashboard, on for every client (client, 12 Dec). */}
           <DepartmentInsights slug="client" ownerId={user.id} />
           {!fetchingApps && registeredApplications.length === 0 && seeksCertification ? (

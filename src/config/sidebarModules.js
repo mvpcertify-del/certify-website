@@ -238,6 +238,7 @@ const DEPARTMENTS_RAW = [
       heading('adm_h_pages', 'PAGES'),
       { id: 'su_users', label: 'Users', path: '/admin/users' },
       { id: 'su_permissions', label: 'Roles & Permissions', path: '/admin/permissions' },
+      { id: 'su_licensed', label: 'Licensed Partners', path: '/admin/licensed-partners' },
       { id: 'su_delegations', label: 'Country Admins', path: '/admin/regional-admins' },
       { id: 'crm_contractors', label: 'Contractors', path: '/admin/contractors' },
       { id: 'crm_consultancy', label: 'Consultancies', path: '/admin/consultancies' },

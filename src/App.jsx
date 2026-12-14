@@ -37,6 +37,7 @@ function lazy(factory) {
 // every admin/client page ships in the first bundle and blocks first paint.
 const AgentPage = lazy(() => import('./pages/agents/Agents'));
 const IsmsWorkspace = lazy(() => import('./pages/isms/IsmsWorkspace'));
+const LicensedPartners = lazy(() => import('./pages/partners/LicensedPartners'));
 const DashboardLayout = lazy(() => import('./components/layout/DashboardLayout'));
 const AuthLayout = lazy(() => import('./components/layout/AuthLayout'));
 
@@ -273,6 +274,13 @@ function AppRoutes() {
             <Route path="/department/:slug" element={
               <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
                 <DepartmentPage />
+              </ProtectedRoute>
+            } />
+
+            {/* Country Licensed Partners registry (14 Dec). */}
+            <Route path="/admin/licensed-partners" element={
+              <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
+                <LicensedPartners />
               </ProtectedRoute>
             } />
 
