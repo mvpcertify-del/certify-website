@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { ROLES } from '../../utils/roles';
-import { Users, Building, UserCheck, Briefcase, Gift, CircleDollarSign, MessagesSquare, Bell, HardHat, ChevronDown } from 'lucide-react';
+import { Users, Building, UserCheck, Briefcase, Gift, CircleDollarSign, MessagesSquare, Bell, HardHat } from 'lucide-react';
 import DashboardBoxes from '../../components/ui/DashboardBoxes';
 import { DEPARTMENTS } from '../../config/sidebarModules';
 import './MainDashboard.css';
@@ -216,21 +216,27 @@ export default function MainDashboard() {
         </button>
       </div>
 
-      {departments.map((d) => {
-        const Icon = d.icon;
-        const isOpen = open.includes(d.id);
-        return (
-          <section key={d.id} className="main-dash__dept">
-            <button type="button" className="main-dash__dept-head" aria-expanded={isOpen} onClick={() => toggle(d.id)} style={{ '--card-accent': DEPT_COLOR[d.id] }}>
-              <span className="main-dash__dept-icon" style={{ background: `${DEPT_COLOR[d.id]}1a`, color: DEPT_COLOR[d.id] }}><Icon size={22} /></span>
-              <span className="main-dash__dept-title">{d.label}</span>
-              <span className="main-dash__dept-meta">{d.tiles.length} pages · AI Department Head · {d.agentCount} AI agents</span>
-              <ChevronDown size={18} className={`main-dash__chev${isOpen ? ' main-dash__chev--open' : ''}`} aria-hidden="true" />
+      {/* Departments as square boxes (client, 14 Dec); the chosen ones list their pages below. */}
+      <div className="main-dash__grid">
+        {departments.map((d) => {
+          const Icon = d.icon;
+          const isOpen = open.includes(d.id);
+          return (
+            <button key={d.id} type="button" className={`main-dash__card main-dash__card--dept${isOpen ? ' main-dash__card--selected' : ''}`} aria-expanded={isOpen} onClick={() => toggle(d.id)} style={{ '--card-accent': DEPT_COLOR[d.id] }}>
+              <span className="main-dash__icon" style={{ background: `${DEPT_COLOR[d.id]}1a`, color: DEPT_COLOR[d.id] }}><Icon size={22} /></span>
+              <span className="main-dash__label">{d.label}</span>
+              <span className="main-dash__desc">{d.tiles.length} pages · {d.agentCount} AI agents</span>
             </button>
-            {isOpen && <DashboardBoxes loading={loading} boxes={d.tiles} />}
-          </section>
-        );
-      })}
+          );
+        })}
+      </div>
+
+      {departments.filter((d) => open.includes(d.id)).map((d) => (
+        <section key={d.id} className="main-dash__dept">
+          <h2 className="main-dash__dept-title">{d.label}</h2>
+          <DashboardBoxes loading={loading} boxes={d.tiles} />
+        </section>
+      ))}
     </div>
   );
 }
