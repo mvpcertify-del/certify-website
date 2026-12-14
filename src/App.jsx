@@ -38,6 +38,8 @@ function lazy(factory) {
 const AgentPage = lazy(() => import('./pages/agents/Agents'));
 const IsmsWorkspace = lazy(() => import('./pages/isms/IsmsWorkspace'));
 const LicensedPartners = lazy(() => import('./pages/partners/LicensedPartners'));
+const CountryPage = lazy(() => import('./pages/partners/CountryPage'));
+const PartnerSales = lazy(() => import('./pages/partners/PartnerSales'));
 const DashboardLayout = lazy(() => import('./components/layout/DashboardLayout'));
 const AuthLayout = lazy(() => import('./components/layout/AuthLayout'));
 
@@ -274,6 +276,13 @@ function AppRoutes() {
             <Route path="/department/:slug" element={
               <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
                 <DepartmentPage />
+              </ProtectedRoute>
+            } />
+
+            {/* Partner leads, sales and commission. Row security decides what each account sees. */}
+            <Route path="/partner-sales" element={
+              <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.CLIENT]}>
+                <PartnerSales />
               </ProtectedRoute>
             } />
 
@@ -775,6 +784,9 @@ function AppRoutes() {
           </Route>
 
           {/* ---- Redirect Catch-All ---- */}
+          {/* certify.cx/<country> for partner countries. Named routes always win over this one,
+              and a country with no active partner goes home like any unknown address. */}
+          <Route path="/:countrySlug" element={<CountryPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     </Suspense>

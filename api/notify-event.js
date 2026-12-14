@@ -35,6 +35,7 @@ import { runNotificationEngine } from './_notifyEngine.js';
 import { handleNotifyAdminAction } from './_notifyAdmin.js';
 import { handleOutreachAction } from './_outreachAdmin.js';
 import { handleMicroOfferAction } from './_microOffer.js';
+import { handleAgentAction, runAgentsIfEnabled } from './_agents.js';
 import { handleCoaAction } from './_financeCoa.js';
 import { handleGlAction } from './_financeGl.js';
 import { handleQmsAction } from './_qms.js';
@@ -162,6 +163,11 @@ export default async function handler(req, res) {
   // MICRO "What's your budget?" offer: the public request form, and the Super Admin decision.
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('micro-offer-')) {
     return handleMicroOfferAction(req, res);
+  }
+
+  // AI agents Lora and Monica, "Run now" (Super Admin only; the handler checks the caller).
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('agent-')) {
+    return handleAgentAction(req, res);
   }
 
   // Odoo admin actions (test connection, sync now, retry). Super Admin only;
@@ -396,8 +402,9 @@ async function handleRenewalCron(req, res) {
   // the comment on the GET dispatch above. Independent of the renewal sweep
   // above; a failure in one must never block the other.
   const missed = await sweepOverdueContractorTasks();
+  const agents = await runAgentsIfEnabled();
 
-  return res.status(200).json({ success: true, reminded, contractorTasksMissed: missed, notifications: engine });
+  return res.status(200).json({ success: true, reminded, contractorTasksMissed: missed, notifications: engine, agents });
 }
 
 // Marks every contractor_tasks row whose deadline has passed with no

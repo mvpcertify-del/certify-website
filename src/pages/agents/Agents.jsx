@@ -1,32 +1,30 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
+import { apiPost } from '../../lib/apiClient';
 import { Button } from '../../components/ui/FormElements';
 import './Agents.css';
 
-// Lora (leads) and Monica (marketing) — first version (boss, 13 Dec): the handovers and the
-// CEO approval are working screens; the work itself is entered by people until the boss has
-// reviewed the continuous tasks below and they are automated.
+// Lora (leads) and Monica (marketing). When switched on they run once a day (api/_agents.js);
+// the CEO approves every draft and a person does the posting.
 const AGENTS = {
   lora: {
     name: 'Lora',
     title: 'Lead Generation AI Agent',
     tasks: [
-      'Daily: find new target companies by country, sector and ISO need.',
-      'Daily: check each lead (website, contact, not a duplicate) and add it to the CRM.',
-      'Daily: share checked leads with Monica.',
-      'Weekly: report leads found, shared and converted.',
+      'Daily: add people who signed up or asked for the MICRO offer but have not applied, as CRM leads.',
+      'Daily: skip duplicates and unusable email addresses.',
+      'Daily: share the checked leads with Monica.',
     ],
   },
   monica: {
     name: 'Monica',
     title: 'Marketing AI Agent',
     tasks: [
-      'Daily: take the leads Lora shares and plan outreach for them.',
-      'Daily: write marketing content and send it to the CEO for approval.',
-      'On feedback: edit and send it back for approval.',
-      'After approval only: post it, then record the link.',
-      'Weekly: share the final results with Sara.',
+      'Daily: write one post for the leads Lora shares and send it to the CEO for approval.',
+      'On feedback: rewrite it and send it back for approval.',
+      'After approval only: a person posts it and marks it as posted.',
+      'Daily: hand posted content to Sara.',
     ],
   },
 };
@@ -35,6 +33,58 @@ const STATUS = {
   draft: 'Draft', pending_ceo: 'Waiting for CEO', changes_requested: 'Changes requested',
   approved: 'Approved', posted: 'Posted',
 };
+
+// On/off switch, "Run now" and the last runs. reload() refreshes the list below after a run.
+function AgentControl({ agent, onRan }) {
+  const [enabled, setEnabled] = useState(false);
+  const [runs, setRuns] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    const [setting, log] = await Promise.all([
+      supabase.from('agent_settings').select('enabled').eq('agent', agent).maybeSingle(),
+      supabase.from('agent_runs').select('*').eq('agent', agent).order('created_at', { ascending: false }).limit(5),
+    ]);
+    if (setting.error || log.error) setError((setting.error || log.error).message);
+    setEnabled(!!setting.data?.enabled);
+    setRuns(log.data || []);
+  }, [agent]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { load(); }, [load]);
+
+  const toggle = async () => {
+    setError('');
+    const { error: e } = await supabase.from('agent_settings').update({ enabled: !enabled, updated_at: new Date().toISOString() }).eq('agent', agent);
+    if (e) setError(e.message); else load();
+  };
+  const run = async () => {
+    setBusy(true);
+    setError('');
+    try { await apiPost('/api/notify-event', { action: 'agent-run', agent }); onRan(); }
+    catch (e) { setError(e.message); }
+    await load();
+    setBusy(false);
+  };
+
+  return (
+    <div className="agents__card agents__form">
+      <div className="agents__row">
+        <strong>Automatic daily run: {enabled ? 'On' : 'Off'}</strong>
+        <div className="agents__actions">
+          <Button size="sm" variant="secondary" onClick={toggle}>{enabled ? 'Turn off' : 'Turn on'}</Button>
+          <Button size="sm" onClick={run} disabled={busy}>{busy ? 'Working…' : 'Run now'}</Button>
+        </div>
+      </div>
+      {error && <p className="agents__error">{error}</p>}
+      {runs.map((r) => (
+        <p key={r.id} className={r.ok ? 'agents__muted' : 'agents__error'}>
+          {new Date(r.created_at).toLocaleString()} · {r.trigger} · {r.summary}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 function LoraLeads() {
   const [leads, setLeads] = useState([]);
@@ -59,8 +109,8 @@ function LoraLeads() {
       {leads.map((l) => (
         <div key={l.id} className="agents__card agents__row">
           <div>
-            <strong>{l.company_name || l.name || l.contact_name || l.email || 'Lead'}</strong>
-            <small>{[l.country, l.email].filter(Boolean).join(' · ')}</small>
+            <strong>{l.company || l.name || l.email || 'Lead'}</strong>
+            <small>{[l.country, l.email, l.source].filter(Boolean).join(' · ')}</small>
           </div>
           {l.shared_with_monica_at
             ? <span className="agents__chip">Shared with Monica</span>
@@ -158,6 +208,7 @@ function MonicaContent() {
 
 export default function AgentPage({ agent }) {
   const a = AGENTS[agent];
+  const [runCount, setRunCount] = useState(0);
   return (
     <div className="page-container">
       <div className="page-header">
@@ -170,10 +221,11 @@ export default function AgentPage({ agent }) {
         <Link to="/agents/lora">Lora (leads)</Link> → <Link to="/agents/monica">Monica (content)</Link> → CEO approval → Post → Sara
       </p>
       <div className="agents__card">
-        <h3>Continuous tasks (for review)</h3>
+        <h3>Daily tasks</h3>
         <ul>{a.tasks.map((task) => <li key={task}>{task}</li>)}</ul>
       </div>
-      {agent === 'lora' ? <LoraLeads /> : <MonicaContent />}
+      <AgentControl agent={agent} onRan={() => setRunCount((n) => n + 1)} />
+      {agent === 'lora' ? <LoraLeads key={runCount} /> : <MonicaContent key={runCount} />}
     </div>
   );
 }

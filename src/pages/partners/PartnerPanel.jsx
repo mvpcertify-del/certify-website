@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { Tiles } from '../crm/Insights';
 import '../crm/Insights.css';
@@ -24,6 +25,10 @@ export default function PartnerPanel() {
         { label: 'In progress', value: p.in_progress, tone: 'c' },
         { label: 'Certified', value: p.certified, tone: 'd' },
       ]} />
+      <p style={{ margin: 0 }}>
+        <Link to="/partner-sales">My leads, sales and commission →</Link>{' · '}
+        <Link to={`/${p.country.trim().toLowerCase().replace(/ /g, '-')}`}>My country page: certify.cx/{p.country.trim().toLowerCase().replace(/ /g, '-')}</Link>
+      </p>
     </div>
   ));
 }

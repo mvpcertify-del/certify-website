@@ -19,8 +19,8 @@ test('a complete request is accepted and normalised', () => {
 });
 
 test('the budget must be inside the offer range', () => {
-  assert.ok(validateRequest({ ...GOOD, budget_usd: 499 }, NOW).errors.budget_usd);
-  assert.ok(validateRequest({ ...GOOD, budget_usd: 1501 }, NOW).errors.budget_usd);
+  assert.ok(validateRequest({ ...GOOD, budget_usd: 493 }, NOW).errors.budget_usd);
+  assert.ok(validateRequest({ ...GOOD, budget_usd: 995 }, NOW).errors.budget_usd);
   assert.ok(validateRequest({ ...GOOD, budget_usd: 'abc' }, NOW).errors.budget_usd);
   assert.equal(validateRequest({ ...GOOD, budget_usd: OFFER.min }, NOW).ok, true);
   assert.equal(validateRequest({ ...GOOD, budget_usd: OFFER.max }, NOW).ok, true);
