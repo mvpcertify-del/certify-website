@@ -1,0 +1,45 @@
+/* certify.cx/<country>. Top padding clears the fixed header and banner. */
+.cty { padding: 150px 24px 24px; color: var(--color-text-primary); background:
+  radial-gradient(900px 480px at 12% 18%, color-mix(in srgb, var(--color-accent) 17%, transparent), transparent 70%),
+  var(--color-bg-primary); }
+.cty__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 440px); gap: 56px; align-items: start; max-width: 1140px; margin: 0 auto; }
+.cty__badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); border-radius: 999px; color: var(--color-accent); background: var(--color-accent-light); font-size: 0.8rem; font-weight: 650; }
+.cty h1 { margin: 18px 0 16px; font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; }
+.cty h1 em { font-style: normal; color: var(--color-accent); }
+.cty__lead { max-width: 560px; margin: 0 0 22px; color: var(--color-text-secondary); font-size: 1.02rem; line-height: 1.65; }
+.cty__points { display: grid; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; font-size: 0.95rem; }
+.cty__points li { display: flex; align-items: center; gap: 10px; }
+.cty__points svg { flex: none; color: var(--color-accent); }
+.cty__partner { display: flex; align-items: center; gap: 14px; max-width: 520px; margin-block-start: 10px; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-bg-surface); }
+.cty__partner > span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; color: var(--color-text-inverse); background: var(--color-accent); font-weight: 750; font-size: 1.15rem; }
+.cty__partner strong { display: block; font-size: 0.9rem; }
+.cty__partner small { color: var(--color-text-secondary); }
+
+.cty__card { padding: 28px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-bg-surface); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); }
+.cty__card h2 { margin: 0; font-size: 1.3rem; }
+.cty__card p { margin: 6px 0 18px; color: var(--color-text-secondary); font-size: 0.9rem; }
+.cty__card form { display: grid; gap: 14px; }
+.cty__card form > p { margin-block: -8px 4px; }
+.cty__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cty__card label { display: grid; gap: 6px; font-size: 0.8rem; font-weight: 600; }
+.cty__card input, .cty__card select { box-sizing: border-box; width: 100%; height: 44px; padding: 0 13px; border: 1px solid var(--color-border-light); border-radius: 10px; background: var(--color-bg-primary); color: var(--color-text-primary); font: inherit; font-weight: 400; font-size: 0.92rem; }
+.cty__card input:focus, .cty__card select:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-light); }
+.cty__card button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; margin-block-start: 4px; border: 0; border-radius: 12px; color: var(--color-text-inverse); background: var(--color-accent); font: inherit; font-weight: 700; cursor: pointer; }
+.cty__card button:hover { background: var(--color-accent-hover); }
+.cty__card button:disabled { opacity: 0.6; cursor: default; }
+.cty__card form > .cty__error { margin: 0; color: var(--color-error, #f87171); }
+.cty__done { padding: 40px 0; text-align: center; }
+.cty__done svg { color: var(--color-accent); }
+
+.cty__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1140px; margin: 48px auto 0; padding: 0; list-style: none; }
+.cty__steps li { display: flex; gap: 14px; padding: 18px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-bg-surface); }
+.cty__steps b { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 999px; color: var(--color-accent); background: var(--color-accent-light); }
+.cty__steps strong { display: block; margin-block-end: 3px; font-size: 0.95rem; }
+.cty__steps small { color: var(--color-text-secondary); line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .cty { padding-block-start: 128px; }
+  .cty__inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .cty__steps { grid-template-columns: minmax(0, 1fr); margin-block-start: 28px; }
+}
+@media (max-width: 480px) { .cty { padding-inline: 16px; } .cty__card { padding: 20px; } .cty__row { grid-template-columns: minmax(0, 1fr); } }
