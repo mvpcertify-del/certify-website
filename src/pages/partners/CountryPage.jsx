@@ -39,21 +39,30 @@ function CountryContent({ slug }) {
 
   return (
     <>
-      <div className="agents__card" style={{ maxWidth: 900, margin: '16px auto' }}>
-        <h2 style={{ margin: '0 0 4px' }}>Certify.cx™ {partner.country}</h2>
-        <p className="agents__muted">Licensed Partner: {partners.map((p) => p.company_name).join(', ')}</p>
-        {sent ? <p>Thank you. Our partner in {partner.country} will contact you.</p> : (
-          <form className="agents__form" onSubmit={submit}>
-            <input placeholder="Company name" required maxLength={160} {...field('company')} />
-            <input placeholder="Your name" required {...field('contact')} />
-            <input type="email" placeholder="Email" required {...field('email')} />
-            <input placeholder="Phone" {...field('phone')} />
-            <input placeholder="Standard you need, e.g. ISO 9001" {...field('standard')} />
-            <Button type="submit" size="sm">Send enquiry</Button>
-            {error && <p className="agents__error">{error}</p>}
-          </form>
-        )}
-      </div>
+      <section className="pro pro-country">
+        <div>
+          <span className="pro-pill pro-pill--ok">Licensed Partner</span>
+          <h1>Certify.cx™ {partner.country}</h1>
+          <p className="pro-muted">
+            {partners.map((p) => p.company_name).join(', ')} is our licensed partner in {partner.country}.
+            Send your details and our partner will contact you about ISO certification.
+          </p>
+        </div>
+        <div className="pro-card">
+          <div className="pro-card__head"><h2>Request a call back</h2></div>
+          {sent ? <p className="pro-empty">Thank you. Our partner in {partner.country} will contact you.</p> : (
+            <form className="pro-form" onSubmit={submit}>
+              <label className="pro-wide">Company name<input required maxLength={160} {...field('company')} /></label>
+              <label>Your name<input required {...field('contact')} /></label>
+              <label>Email<input type="email" required {...field('email')} /></label>
+              <label>Phone<input {...field('phone')} /></label>
+              <label>Standard<input placeholder="ISO 9001" {...field('standard')} /></label>
+              {error && <p className="pro-error pro-wide">{error}</p>}
+              <div className="pro-wide"><Button type="submit" fullWidth>Send enquiry</Button></div>
+            </form>
+          )}
+        </div>
+      </section>
       <LandingPage />
     </>
   );

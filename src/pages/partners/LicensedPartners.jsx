@@ -34,36 +34,58 @@ export default function LicensedPartners() {
     .update({ status, ...(status === 'active' ? { activated_at: new Date().toISOString() } : {}) }).eq('id', id));
   const field = (key) => ({ value: form[key], onChange: (e) => setForm({ ...form, [key]: e.target.value }), required: true });
 
+  const active = rows.filter((p) => p.status === 'active');
+
   return (
-    <div className="page-container">
-      <div className="page-header">
+    <div className="page-container pro">
+      <div className="pro-head">
         <div>
           <h1 className="page-title">Country Licensed Partners</h1>
           <p className="page-subtitle">One platform for all partners. A country can have more than one.</p>
         </div>
       </div>
-      <form className="agents__card agents__form" onSubmit={add}>
-        <h3>Add a partner</h3>
-        <input placeholder="Company name" {...field('company_name')} />
-        <input placeholder="Country" {...field('country')} />
-        <input type="email" placeholder="Partner's Certify.cx account email" {...field('account_email')} />
-        <Button type="submit" size="sm">Add partner</Button>
-      </form>
-      {error && <p className="agents__error">{error}</p>}
-      {rows.map((p) => (
-        <div key={p.id} className="agents__card agents__row">
-          <div>
-            <strong>{p.company_name}</strong>
-            <small>{p.country} · {p.account_email}</small>
+      <div className="pro-stats">
+        <div className="pro-stat"><span>Partners</span><b>{rows.length}</b></div>
+        <div className="pro-stat"><span>Active</span><b>{active.length}</b></div>
+        <div className="pro-stat"><span>Countries</span><b>{new Set(active.map((p) => p.country.trim().toLowerCase())).size}</b></div>
+      </div>
+      {error && <p className="pro-error">{error}</p>}
+      <section className="pro-card">
+        <div className="pro-card__head"><h2>Partners</h2></div>
+        {rows.length === 0 ? <p className="pro-empty">No partners yet.</p> : (
+          <div className="pro-scroll">
+            <table className="pro-table">
+              <thead><tr><th>Company</th><th>Country page</th><th>Status</th><th /></tr></thead>
+              <tbody>
+                {rows.map((p) => {
+                  const slug = p.country.trim().toLowerCase().replace(/ /g, '-');
+                  return (
+                    <tr key={p.id}>
+                      <td><strong>{p.company_name}</strong><small>{p.account_email}</small></td>
+                      <td>{p.status === 'active' ? <a href={`/${slug}`} target="_blank" rel="noreferrer">certify.cx/{slug}</a> : p.country}</td>
+                      <td><span className={`pro-pill pro-pill--${p.status === 'active' ? 'ok' : p.status === 'pending' ? 'wait' : 'alert'}`}>{LABEL[p.status]}</span></td>
+                      <td className="pro-num">
+                        {p.status === 'active'
+                          ? <Button size="sm" variant="secondary" onClick={() => setStatus(p.id, 'suspended')}>Suspend</Button>
+                          : <Button size="sm" onClick={() => setStatus(p.id, 'active')}>Activate</Button>}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-          <div className="agents__actions">
-            <span className="agents__chip">{LABEL[p.status]}</span>
-            {p.status === 'active'
-              ? <Button size="sm" variant="secondary" onClick={() => setStatus(p.id, 'suspended')}>Suspend</Button>
-              : <Button size="sm" onClick={() => setStatus(p.id, 'active')}>Activate</Button>}
-          </div>
-        </div>
-      ))}
+        )}
+      </section>
+      <section className="pro-card">
+        <div className="pro-card__head"><h2>Add a partner</h2></div>
+        <form className="pro-form" onSubmit={add}>
+          <label>Company name<input {...field('company_name')} /></label>
+          <label>Country<input {...field('country')} /></label>
+          <label>Partner's Certify.cx account email<input type="email" {...field('account_email')} /></label>
+          <div className="pro-form__submit"><Button type="submit" size="sm">Add partner</Button></div>
+        </form>
+      </section>
     </div>
   );
 }
