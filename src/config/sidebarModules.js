@@ -1,6 +1,6 @@
 import {
   Sparkles, LayoutDashboard, LayoutGrid, Briefcase, Megaphone, CreditCard,
-  CheckCircle2, Building2, Puzzle, Shield, LifeBuoy,
+  CheckCircle2, Building2, Puzzle, Shield, LifeBuoy, Activity,
 } from 'lucide-react';
 import { ROLES } from '../utils/roles';
 
@@ -367,6 +367,13 @@ export const ZONES = [
         path: '/billing/modules',
         soon: true,
         blurb: 'Switch modules on or off and manage monthly or yearly plans for each client workspace.',
+      },
+      // Technical agent (client, 15 Dec): the error log is one click from the top of the menu.
+      {
+        id: 'error_log',
+        label: 'Error Log & Tech Agent',
+        icon: Activity,
+        path: '/admin/error-log',
       },
     ],
   },
