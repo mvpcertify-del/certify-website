@@ -36,6 +36,7 @@ import { handleNotifyAdminAction } from './_notifyAdmin.js';
 import { handleOutreachAction } from './_outreachAdmin.js';
 import { handleMicroOfferAction } from './_microOffer.js';
 import { handleAgentAction, runAgentsIfEnabled } from './_agents.js';
+import { handleTechAction, handleHealthJob, runTechAgentIfEnabled } from './_techAgent.js';
 import { handleCoaAction } from './_financeCoa.js';
 import { handleGlAction } from './_financeGl.js';
 import { handleQmsAction } from './_qms.js';
@@ -86,6 +87,8 @@ export default async function handler(req, res) {
   // existing URL keeps working unchanged.
   if (req.method === 'GET') {
     const job = new URL(req.url, 'http://localhost').searchParams.get('job');
+    // Uptime and error checks, called every 15 minutes by .github/workflows/health.yml.
+    if (job === 'health') return handleHealthJob(req, res);
     if (job === 'investor-campaign-draft') {
       return await handleInvestorCampaignDraftCron(req, res);
     }
@@ -165,6 +168,10 @@ export default async function handler(req, res) {
     return handleMicroOfferAction(req, res);
   }
 
+  // Technical agent: browsers report errors here (public, limited), and the Super Admin runs a check.
+  if (req.body?.action === 'log-error' || (typeof req.body?.action === 'string' && req.body.action.startsWith('tech-'))) {
+    return handleTechAction(req, res);
+  }
   // AI agents Lora and Monica, "Run now" (Super Admin only; the handler checks the caller).
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('agent-')) {
     return handleAgentAction(req, res);
@@ -403,8 +410,9 @@ async function handleRenewalCron(req, res) {
   // above; a failure in one must never block the other.
   const missed = await sweepOverdueContractorTasks();
   const agents = await runAgentsIfEnabled();
+  const tech = await runTechAgentIfEnabled();
 
-  return res.status(200).json({ success: true, reminded, contractorTasksMissed: missed, notifications: engine, agents });
+  return res.status(200).json({ success: true, reminded, contractorTasksMissed: missed, notifications: engine, agents, tech: tech && { checked: tech.checked, down: tech.down } });
 }
 
 // Marks every contractor_tasks row whose deadline has passed with no

@@ -14,9 +14,10 @@
     "test:micro": "node --test \"tests/micro/*.test.mjs\"",
     "test:finance": "node --experimental-test-module-mocks --test \"tests/finance/*.test.mjs\"",
     "test:qms": "node --experimental-test-module-mocks --test \"tests/qms/*.test.mjs\"",
-    "test": "npm run test:odoo && npm run test:auth && npm run test:notify && npm run test:outreach && npm run test:micro && npm run test:finance && npm run test:qms && npm run test:agents",
+    "test": "npm run test:odoo && npm run test:auth && npm run test:notify && npm run test:outreach && npm run test:micro && npm run test:finance && npm run test:qms && npm run test:agents && npm run test:tech",
     "preview": "vite preview",
-    "test:agents": "node --test tests/agents/agents.test.mjs"
+    "test:agents": "node --test tests/agents/agents.test.mjs",
+    "test:tech": "node --test tests/tech/tech.test.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

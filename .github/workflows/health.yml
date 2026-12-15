@@ -1,0 +1,42 @@
+name: Website health check
+
+# Every 15 minutes, from outside Vercel (so it still notices when Vercel or the domain is down):
+#   1. fetch certify.cx and www.certify.cx directly; a failure marks this run as failed and GitHub emails the
+#      repository watchers.
+#   2. ask the technical agent (api/_techAgent.js) to run its checks and update the Error Log page.
+# Uses the same OUTREACH_CRON_SECRET as outreach.yml. GitHub's scheduler can be late by several minutes.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: health
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OUTREACH_CRON_SECRET: ${{ secrets.OUTREACH_CRON_SECRET }}
+    steps:
+      - name: Check the public addresses
+        run: |
+          bad=0
+          for url in https://certify.cx/ https://www.certify.cx/; do
+            ok=0
+            for try in 1 2 3; do
+              code=$(curl -sS -o /dev/null -L -m 20 -w '%{http_code}' "$url" || echo 000)
+              if [ "$code" -lt 400 ] && [ "$code" -ge 200 ]; then ok=1; break; fi
+              sleep 10
+            done
+            echo "$url -> $code"
+            [ "$ok" = 1 ] || { echo "::error::$url is not reachable (last answer $code)"; bad=1; }
+          done
+          exit $bad
+      - name: Run the technical agent
+        if: always()
+        run: |
+          if [ -z "$OUTREACH_CRON_SECRET" ]; then echo '::warning::OUTREACH_CRON_SECRET is not set, skipping the agent'; exit 0; fi
+          curl -sS -m 120 -H "Authorization: Bearer $OUTREACH_CRON_SECRET" "https://certify.cx/api/notify-event?job=health" || echo '{"ok":false,"error":"no answer"}'

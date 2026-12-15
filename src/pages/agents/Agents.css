@@ -51,3 +51,11 @@
 .pro-muted { margin: 0; color: var(--color-text-secondary); font-size: 0.85rem; }
 .pro-error { padding: 10px 14px; border-radius: 10px; color: var(--color-error, #f87171); background: color-mix(in srgb, var(--color-error, #f87171) 12%, transparent); font-size: 0.85rem; }
 
+
+.pro-tasks { margin: 0; padding: 0; list-style: none; }
+.pro-tasks li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 12px; align-items: center; padding: 12px 18px; border-block-start: 1px solid var(--color-border); }
+.pro-tasks li:first-child { border-block-start: 0; }
+.pro-tasks b { color: var(--color-text-secondary); }
+.pro-tasks small { display: block; color: var(--color-text-secondary); }
+.pro-tasks select { width: auto; }
+@media (max-width: 700px) { .pro-tasks li { grid-template-columns: auto minmax(0, 1fr); } .pro-tasks li > :nth-child(n+3) { grid-column: 2; justify-self: start; } }

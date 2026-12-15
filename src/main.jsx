@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { i18nReady } from './i18n/i18n.js'
 import App from './App.jsx'
+import { startErrorReporting } from './lib/errorReport.js'
 import { applyDocumentDirection, detectLanguageFromRegionSync } from './utils/regionLanguage.js'
 
 // ---------------------------------------------------------------------------
@@ -26,6 +27,8 @@ window.addEventListener('vite:preloadError', (event) => {
 window.addEventListener('load', () => {
   sessionStorage.removeItem(RELOAD_GUARD_KEY);
 });
+
+startErrorReporting();
 
 // Set <html dir/lang> before React mounts, so the first paint matches the
 // user's region. Stored choice wins; otherwise fall back to a synchronous

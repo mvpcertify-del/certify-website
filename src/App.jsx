@@ -40,6 +40,7 @@ const IsmsWorkspace = lazy(() => import('./pages/isms/IsmsWorkspace'));
 const LicensedPartners = lazy(() => import('./pages/partners/LicensedPartners'));
 const CountryPage = lazy(() => import('./pages/partners/CountryPage'));
 const PartnerAgreement = lazy(() => import('./pages/partners/PartnerAgreement'));
+const ErrorLog = lazy(() => import('./pages/admin/ErrorLog'));
 const PartnerSales = lazy(() => import('./pages/partners/PartnerSales'));
 const DashboardLayout = lazy(() => import('./components/layout/DashboardLayout'));
 const AuthLayout = lazy(() => import('./components/layout/AuthLayout'));
@@ -477,6 +478,13 @@ function AppRoutes() {
             <Route path="/admin/outreach" element={
               <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
                 <AdminOutreach />
+              </ProtectedRoute>
+            } />
+
+            {/* Technical agent: uptime checks and the error log. */}
+            <Route path="/admin/error-log" element={
+              <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
+                <ErrorLog />
               </ProtectedRoute>
             } />
 

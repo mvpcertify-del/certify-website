@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { apiPost } from '../../lib/apiClient';
 import { Button } from '../../components/ui/FormElements';
+import AgentTasks from './AgentTasks';
 import './Agents.css';
 
 // Lora (leads) and Monica (marketing). When switched on they run once a day (api/_agents.js);
@@ -243,10 +244,13 @@ export default function AgentPage({ agent }) {
       </div>
       {error && <p className="pro-error">{error}</p>}
       <div className="pro-grid">
-        <div>{agent === 'lora' ? <LoraLeads key={runCount} /> : <MonicaContent key={runCount} />}</div>
+        <div>
+          <AgentTasks agent={agent} />
+          {agent === 'lora' ? <LoraLeads key={runCount} /> : <MonicaContent key={runCount} />}
+        </div>
         <aside>
           <section className="pro-card">
-            <div className="pro-card__head"><h3>Daily tasks</h3></div>
+            <div className="pro-card__head"><h3>What it does each day</h3></div>
             <div className="pro-card__body"><ul className="pro-list">{a.tasks.map((task) => <li key={task}>{task}</li>)}</ul></div>
           </section>
           <section className="pro-card">

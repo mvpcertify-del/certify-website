@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { reportError } from '../lib/errorReport';
 import './ErrorBoundary.css';
 
 export default class ErrorBoundary extends Component {
@@ -14,6 +15,7 @@ export default class ErrorBoundary extends Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('ErrorBoundary caught:', error, errorInfo);
+    reportError(error);
   }
 
   // A stale-chunk error can't be recovered by re-rendering the same lazy
