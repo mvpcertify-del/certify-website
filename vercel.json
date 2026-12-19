@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/api/mencra-content",
+      "destination": "/api/auth-email-hook?fn=mencra"
+    },
+    {
+      "source": "/sitemap-mencra.xml",
+      "destination": "/api/auth-email-hook?fn=mencra&sitemap=1"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },

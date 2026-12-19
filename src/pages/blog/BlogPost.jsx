@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Lightbulb } from 'lucide-react';
 import PublicNav from '../../components/layout/PublicNav';
-import { AUTHOR, BRAND, CATEGORIES, formatDate, getPost, sortedPosts } from '../../content/blog/posts';
+import { AUTHOR, BRAND, CATEGORIES, formatDate } from '../../content/blog/posts';
+import usePosts from '../../content/blog/usePosts';
 import { BlogCover, PostCard, BlogFooter, RichText } from './BlogParts';
 import usePageMeta from './usePageMeta';
 import useJsonLd from './useJsonLd';
@@ -14,7 +15,8 @@ const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|
 // a call to action and related articles.
 export default function BlogPost() {
   const { slug } = useParams();
-  const post = getPost(slug);
+  const { posts, loading } = usePosts();
+  const post = posts.find((p) => p.slug === slug) || null;
 
   usePageMeta(post ? `${post.title} | Certify.cx™ — Global Compliance Marketplace` : 'Blog | Certify.cx™ — Global Compliance Marketplace', post?.excerpt);
 
@@ -31,7 +33,7 @@ export default function BlogPost() {
     dateModified: post.date,
     inLanguage: 'en',
     mainEntityOfPage: url,
-    image: 'https://certify.cx/og-image.png',
+    image: post.image?.url || 'https://certify.cx/og-image.png',
     author: { '@type': 'Organization', name: 'Certify.cx', url: 'https://certify.cx/' },
     publisher: { '@type': 'Organization', name: BRAND, url: 'https://certify.cx/', logo: { '@type': 'ImageObject', url: 'https://certify.cx/logo-square.png' } },
   });
@@ -72,14 +74,15 @@ export default function BlogPost() {
   const headings = useMemo(() => (post ? post.body.filter((b) => b.t === 'h2').map((b) => ({ id: slugify(b.x), text: b.x })) : []), [post]);
   const related = useMemo(() => {
     if (!post) return [];
-    const others = sortedPosts().filter((p) => p.slug !== post.slug);
+    const others = posts.filter((p) => p.slug !== post.slug);
     return [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 3);
-  }, [post]);
+  }, [post, posts]);
 
+  if (!post && loading) return <div className="blog-page"><PublicNav /></div>;
   if (!post) return <Navigate to="/blog" replace />;
 
   const cat = CATEGORIES[post.category];
-  const ordered = sortedPosts();
+  const ordered = posts;
   const at = ordered.findIndex((p) => p.slug === post.slug);
   const newer = ordered[at - 1];
   const older = ordered[at + 1];
@@ -115,7 +118,7 @@ export default function BlogPost() {
           </aside>
 
           <div className="blog-prose">
-            <BlogCover post={post} large />
+            {post.image ? <img src={post.image.url} alt={post.image.alt} style={{ width: '100%', borderRadius: 18, marginBottom: 30 }} /> : <BlogCover post={post} large />}
             {post.keyFacts?.length > 0 && (
               <aside className="blog-facts" aria-label="Key facts">
                 <p className="blog-facts__title">Key facts</p>
@@ -124,6 +127,7 @@ export default function BlogPost() {
             )}
             {post.body.map((b, i) => {
               if (b.t === 'h2') return <h2 key={i} id={slugify(b.x)}>{b.x}</h2>;
+              if (b.t === 'img') return <img key={i} src={b.src} alt={b.alt} loading="lazy" style={{ width: '100%', borderRadius: 16, margin: '12px 0 24px' }} />;
               if (b.t === 'h3') return <h3 key={i}>{b.x}</h3>;
               if (b.t === 'ul') return <ul key={i}>{b.items.map((it) => <li key={it}><RichText text={it} /></li>)}</ul>;
               if (b.t === 'ol') return <ol key={i}>{b.items.map((it) => <li key={it}><RichText text={it} /></li>)}</ol>;

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, ChevronLeft, ChevronRight, ChevronDown, ArrowRight, X, BookOpen, ClipboardCheck } from 'lucide-react';
 import PublicNav from '../../components/layout/PublicNav';
-import { CATEGORIES, POSTS, featuredPosts, sortedPosts } from '../../content/blog/posts';
+import { CATEGORIES, featuredPosts } from '../../content/blog/posts';
+import usePosts from '../../content/blog/usePosts';
 import { BlogCover, PostCard, PostMeta, BlogFooter, SocialLinks, TopicIcon } from './BlogParts';
 import usePageMeta from './usePageMeta';
 import './Blog.css';
@@ -24,16 +25,16 @@ export default function Blog() {
     setLimit(PAGE);
   };
 
-  const all = useMemo(() => sortedPosts(), []);
+  const { posts: all } = usePosts();
   const featured = useMemo(() => featuredPosts(), []);
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(PAGE);
 
   // Lower-cased text per article, so search covers title, summary, topic and the article itself.
-  const index = useMemo(() => Object.fromEntries(POSTS.map((p) => [
+  const index = useMemo(() => Object.fromEntries(all.map((p) => [
     p.slug,
     [p.title, p.excerpt, CATEGORIES[p.category].label, ...p.body.map((b) => b.x || (b.items || []).join(' '))].join(' ').toLowerCase(),
-  ])), []);
+  ])), [all]);
 
   const counts = useMemo(() => {
     const c = {};

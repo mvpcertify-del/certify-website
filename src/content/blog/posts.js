@@ -43,6 +43,7 @@ export const CATEGORIES = {
   'micro-companies': { label: 'MICRO Companies', badge: 'MICRO', sub: '1 to 9 employees', group: 'Certify.cx', color: '#FBBF24', icon: 'Compass' },
   'compliance-audits': { label: 'Compliance Audits', badge: 'Audits', sub: 'SOC 2, GDPR, PCI DSS and more', group: 'Certify.cx', color: '#F472B6', icon: 'FileCheck2' },
   education: { label: 'Education', badge: 'ISO 21001', sub: 'Schools and universities', group: 'Sectors and partners', color: '#818CF8', icon: 'GraduationCap' },
+  insights: { label: 'Insights', badge: 'Certify.cx™', sub: 'Guides and updates', group: 'Certify.cx', color: '#A78BFA', icon: 'Compass' },
   partners: { label: 'Partner Network', badge: 'Partners', sub: 'Auditors, bodies, consultancies', group: 'Sectors and partners', color: '#2DD4BF', icon: 'Handshake' },
 };
 

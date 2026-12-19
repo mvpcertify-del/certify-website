@@ -10,10 +10,10 @@ const ICONS = { Award, GraduationCap, ClipboardCheck, ShieldCheck, FileCheck2, C
 
 /** Text with [words](/path) links turned into real links. Plain text stays plain text. */
 export function RichText({ text }) {
-  const parts = String(text).split(/(\[[^\]]+\]\([^)]+\))/g);
+  const parts = String(text).split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (!m) return part;
+    if (!m) return /^\*\*[^*]+\*\*$/.test(part) ? <strong key={i}>{part.slice(2, -2)}</strong> : part;
     return m[2].startsWith('/') ? <Link key={i} to={m[2]}>{m[1]}</Link> : <a key={i} href={m[2]}>{m[1]}</a>;
   });
 }

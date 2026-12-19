@@ -19,3 +19,4 @@ Disallow: /auth/callback
 Disallow: /reset-password
 
 Sitemap: https://certify.cx/sitemap.xml
+Sitemap: https://certify.cx/sitemap-mencra.xml

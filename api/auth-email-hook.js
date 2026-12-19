@@ -17,6 +17,7 @@ import {
   inviteEmail,
   emailChangeEmail,
 } from './_emailTemplates.js';
+import mencra from './_mencra.js';
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL;
@@ -111,6 +112,9 @@ async function sendViaResend({ to, subject, html, text }) {
 }
 
 export default async function handler(req, res) {
+  // /api/mencra-content and /sitemap-mencra.xml arrive here through vercel.json (function limit).
+  if (req.query?.fn === 'mencra' || req.url?.includes('mencra')) return mencra(req, res, readRawBody);
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }

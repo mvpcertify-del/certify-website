@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import PublicNav from '../../components/layout/PublicNav';
-import { CATEGORIES, sortedPosts } from '../../content/blog/posts';
+import { CATEGORIES } from '../../content/blog/posts';
+import usePosts from '../../content/blog/usePosts';
 import { BlogFooter, TopicIcon } from './BlogParts';
 import usePageMeta from './usePageMeta';
 import './Blog.css';
@@ -12,8 +13,8 @@ import './Blog.css';
 export default function BlogCategories() {
   usePageMeta('Blog categories | Certify.cx™ — Global Compliance Marketplace', 'Browse Certify.cx articles by ISO standard and topic.');
 
+  const { posts } = usePosts();
   const groups = useMemo(() => {
-    const posts = sortedPosts();
     const byCat = {};
     for (const p of posts) (byCat[p.category] ||= []).push(p);
     const keys = Object.keys(CATEGORIES).filter((k) => byCat[k]);
@@ -22,7 +23,7 @@ export default function BlogCategories() {
       { title: 'Certify.cx', note: 'The platform, the standards, MICRO companies and compliance audits.', items: keys.filter((k) => CATEGORIES[k].group === 'Certify.cx').map(card) },
       { title: 'Sectors and partners', note: 'Guides for education and for professionals who join the network.', items: keys.filter((k) => CATEGORIES[k].group !== 'Certify.cx').map(card) },
     ].filter((g) => g.items.length);
-  }, []);
+  }, [posts]);
 
   return (
     <div className="blog-page">
