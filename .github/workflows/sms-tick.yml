@@ -1,0 +1,30 @@
+name: SMS automation tick
+
+# The school automation engine (reminders, fee notices, messages) runs when /sms/api/cron/tick is called.
+# Vercel's free (Hobby) plan allows its own cron only once a day, so GitHub calls it every 5 minutes instead.
+# GitHub's scheduler can be a few minutes late; that is fine for these rules.
+# Needs the repository secret SMS_CRON_SECRET (same value as CRON_SECRET in the SMS Vercel project).
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: sms-tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CRON_SECRET: ${{ secrets.SMS_CRON_SECRET }}
+    steps:
+      - name: Call the tick
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo '::error::SMS_CRON_SECRET is not set (Settings, Secrets and variables, Actions)'; exit 1; fi
+          code=$(curl -sS -m 120 -o /tmp/out -w '%{http_code}' -H "Authorization: Bearer $CRON_SECRET" "https://certify.cx/sms/api/cron/tick" || echo 000)
+          echo "tick -> HTTP $code"
+          # The answer holds counts only, never names or numbers.
+          head -c 300 /tmp/out; echo
+          [ "$code" = 200 ]
