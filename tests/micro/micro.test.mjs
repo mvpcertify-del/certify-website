@@ -44,7 +44,10 @@ test('the website is optional but must look like a website', () => {
 });
 
 test('the offer ends after 31 December 2026', () => {
-  assert.equal(validateRequest(GOOD, new Date('2026-12-31T12:00:00Z')).ok, true);
+  assert.equal(validateRequest(GOOD, new Date('2026-12-21T12:00:00Z')).ok, true);
+  assert.equal(validateRequest(GOOD, new Date('2026-12-21T21:30:00Z')).ok, true);   // still the last day in Lebanon
+  assert.equal(validateRequest(GOOD, new Date('2026-12-21T22:30:00Z')).ok, false);  // midnight in Lebanon has passed
+  assert.equal(validateRequest(GOOD, new Date('2026-12-22T12:00:00Z')).errors.offer, 'This offer has ended.');
   assert.ok(validateRequest(GOOD, new Date('2027-01-01T00:30:00Z')).errors.offer);
 });
 

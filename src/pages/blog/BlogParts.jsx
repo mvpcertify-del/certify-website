@@ -3,6 +3,7 @@ import {
   Award, GraduationCap, ClipboardCheck, ShieldCheck, FileCheck2, Compass, Leaf, Lock, Wheat, TriangleAlert, Handshake,
   Clock, CalendarDays, Linkedin, Youtube, Facebook,
 } from 'lucide-react';
+import { microOfferActive } from '../../config/microOffer';
 import BrandLogo from '../../components/ui/BrandLogo';
 import { CATEGORIES, formatDate } from '../../content/blog/posts';
 
@@ -99,7 +100,7 @@ export function BlogFooter() {
             <Link to="/blog">Blog</Link>
             <Link to="/certifications">Get certified</Link>
             <Link to="/gap-analysis">Gap analysis</Link>
-            <Link to="/micro/budget">What&apos;s your budget? (MICRO offer)</Link>
+            {microOfferActive() && <Link to="/micro/budget">What&apos;s your budget? (MICRO offer)</Link>}
           </div>
           <div className="blog-footer__col">
             <h4>Topics</h4>

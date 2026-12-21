@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, ChevronLeft, ChevronRight, ChevronDown, ArrowRight, X, BookOpen, ClipboardCheck } from 'lucide-react';
+import { microOfferActive, MICRO_OFFER_END_DISPLAY } from '../../config/microOffer';
 import PublicNav from '../../components/layout/PublicNav';
 import { CATEGORIES, featuredPosts } from '../../content/blog/posts';
 import usePosts from '../../content/blog/usePosts';
@@ -177,12 +178,12 @@ export default function Blog() {
 
           {/* ---- Sidebar ---- */}
           <aside className="blog-side">
-            <section className="blog-box blog-box--offer">
+            {microOfferActive() && <section className="blog-box blog-box--offer">
               <span className="blog-pill blog-pill--outline">New &middot; Limited time offer</span>
               <h3>What&apos;s your budget?</h3>
-              <p>ISO 9001 for MICRO companies, from $494 to $994. Valid up to 31.12.2026.</p>
+              <p>ISO 9001 for MICRO companies, from $494 to $994. Valid up to {MICRO_OFFER_END_DISPLAY}.</p>
               <Link to="/micro/budget" className="blog-btn">See the offer <ArrowRight size={16} /></Link>
-            </section>
+            </section>}
 
             <section className="blog-box blog-box--accent">
               <ClipboardCheck size={30} aria-hidden="true" className="blog-box__icon" />

@@ -9,6 +9,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import { ROLES } from '../../utils/roles';
 import { apiPost } from '../../lib/apiClient';
+import { microOfferActive, MICRO_OFFER_END_DISPLAY } from '../../config/microOffer';
 import PublicNav from '../../components/layout/PublicNav';
 import SegmentBar from '../../components/layout/SegmentBar';
 import MicroFooter from './MicroFooter';
@@ -279,7 +280,7 @@ export default function MicroLanding() {
               </article>
             ))}
 
-            <aside className="micro-cert micro-offer">
+            {microOfferActive() && <aside className="micro-cert micro-offer">
               <p className="micro-offer__head"><span className="micro-offer__new"><Sparkles size={12} aria-hidden="true" /> NEW</span> <span>Limited time offer</span></p>
               <h3 className="micro-offer__title">What&apos;s your budget?</h3>
               <p>ISO 9001 for MICRO companies (1 to 9 employees, 1 location). Pick a price from $494 to $994.</p>
@@ -294,8 +295,8 @@ export default function MicroLanding() {
               <Link to={`/micro/budget?budget=${budget}`} className="micro-btn micro-btn--block micro-btn--primary">
                 Request this offer <ArrowRight size={16} />
               </Link>
-              <p className="micro-offer__fine">Valid up to 31.12.2026. Confirmation in 3 hours if approved.</p>
-            </aside>
+              <p className="micro-offer__fine">Valid up to {MICRO_OFFER_END_DISPLAY}. Confirmation in 3 hours if approved.</p>
+            </aside>}
           </div>
 
           {payError && <p className="micro-pay-error" role="alert">{payError}</p>}

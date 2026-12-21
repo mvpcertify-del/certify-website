@@ -372,6 +372,21 @@
 .pubnav__link, .pubnav__dropdown-trigger, .pubnav__btn { white-space: nowrap; }
 .pubnav__link--offer { color: var(--color-accent-text); font-weight: 600; }
 
+/* SMS (School Management System): highlighted as a pill so it stands out from the plain text links. */
+.pubnav__link--sms {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: 999px; font-weight: 700; letter-spacing: .02em;
+  color: var(--color-accent-text);
+  background: color-mix(in srgb, var(--color-accent-text) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent-text) 45%, transparent);
+  transition: background .15s ease, border-color .15s ease;
+}
+.pubnav__link--sms:hover { background: color-mix(in srgb, var(--color-accent-text) 22%, transparent); border-color: var(--color-accent-text); }
+.pubnav__sms-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent-text); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent-text) 60%, transparent); animation: pubnav-sms-pulse 2.2s ease-out infinite; }
+.pubnav__link--sms small { font-weight: 500; opacity: .75; }
+@keyframes pubnav-sms-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent-text) 55%, transparent); } 70%,100% { box-shadow: 0 0 0 8px transparent; } }
+@media (prefers-reduced-motion: reduce) { .pubnav__sms-dot { animation: none; } }
+
 /* Standards dropdown: the four ISO landing pages, then the full lists. */
 .pubnav__dropdown {
   position: relative;

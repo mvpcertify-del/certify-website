@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Linkedin, Facebook, Youtube, Mail } from 'lucide-react';
+import { microOfferActive } from '../../config/microOffer';
 import BrandLogo from '../../components/ui/BrandLogo';
 import './MicroLanding.css';
 
@@ -23,7 +24,8 @@ export default function MicroFooter() {
               <Link to="/micro">{t('nav.micro')}</Link>
               <Link to="/qms">Certify.cx QMS</Link>
               <Link to="/erp">Certify.cx ERP</Link>
-              <Link to="/micro/budget">{t('nav.microOffer', "What's your budget? (MICRO offer)")}</Link>
+              {microOfferActive() && <Link to="/micro/budget">{t('nav.microOffer', "What's your budget? (MICRO offer)")}</Link>}
+              <Link to="/blog">{t('nav.blog', 'Blog')}</Link>
             </div>
             <div className="micro-footer__col">
               <h4>{t('micro.footResources')}</h4>

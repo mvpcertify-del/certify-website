@@ -111,8 +111,8 @@ export default function PublicNav() {
             )}
           </div>
           <a href={anchor('benefits')} className="pubnav__link">{t('nav.benefits')}</a>
-          <Link to="/blog" className="pubnav__link">{t('nav.blog', 'Blog')}</Link>
-          <Link to="/micro/budget" className="pubnav__link pubnav__link--offer">{t('nav.microOfferShort', 'MICRO offer')}</Link>
+          {/* /sms is a separate app (School Management System) served through a rewrite, so this is a plain link, not a router link. */}
+          <a href="/sms" className="pubnav__link pubnav__link--sms" title={t('nav.smsTitle', 'School Management System')}><span className="pubnav__sms-dot" aria-hidden="true" />{t('nav.sms', 'SMS')}</a>
           <LanguageSwitcher variant="landing" />
           <button
             type="button"
@@ -207,8 +207,7 @@ export default function PublicNav() {
           <Link to={ISO_HUB_PATH} className="pubnav__mobile-link pubnav__mobile-sub" onClick={closeMobile}>{t('nav.allIso', 'All ISO certifications')}</Link>
           <a href={anchor('standards')} className="pubnav__mobile-link pubnav__mobile-sub" onClick={closeMobile}>{t('nav.allStandards', 'All 12 standards')}</a>
           <a href={anchor('benefits')} className="pubnav__mobile-link" onClick={closeMobile}>{t('nav.benefits')}</a>
-          <Link to="/blog" className="pubnav__mobile-link" onClick={closeMobile}>{t('nav.blog', 'Blog')}</Link>
-          <Link to="/micro/budget" className="pubnav__mobile-link" onClick={closeMobile}>{t('nav.microOfferShort', "What's your budget?")}</Link>
+          <a href="/sms" className="pubnav__mobile-link pubnav__link--sms" onClick={closeMobile}><span className="pubnav__sms-dot" aria-hidden="true" />{t('nav.sms', 'SMS')} <small>· {t('nav.smsTitle', 'School Management System')}</small></a>
           {isLoggedIn ? (
             <>
               <div className="pubnav__mobile-profile">

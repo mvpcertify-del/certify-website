@@ -7,7 +7,7 @@
 //   micro-offer-decide   Super Admin. Approve or decline; the company is told by email.
 //
 // The offer (client, 18 Nov): ISO 9001 only, companies with 1 to 9 employees and 1 location, USD 494 to 994 (client, 13 Dec; was 500 to 1,500),
-// all three stages plus a certificate valid for one year, valid up to 31.12.2026. The reply is promised within 3 hours.
+// all three stages plus a certificate valid for one year, valid up to 21.12.2026 (the client ended it on 21 Dec 2026). The reply is promised within 3 hours.
 
 import { getAdmin, verifyAdmin } from './_verifyAdmin.js';
 import { sendViaResend } from './_resendClient.js';
@@ -15,7 +15,7 @@ import { notifyAdmins } from './_notifyAdmins.js';
 import { microOfferReceivedEmail, microOfferDecisionEmail } from './_emailTemplates.js';
 import { APP_URL } from './_appUrl.js';
 
-export const OFFER = { min: 494, max: 994, standard: 'ISO 9001', validUntil: '2026-12-31', replyHours: 3 };
+export const OFFER = { min: 494, max: 994, standard: 'ISO 9001', validUntil: '2026-12-21', replyHours: 3 };
 
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[A-Za-z]{2,}$/;
 // Trims, caps the length and turns control characters (line breaks, tabs) into spaces.
@@ -49,7 +49,7 @@ export function validateRequest(body = {}, now = new Date()) {
   if (!Number.isFinite(employees) || employees < 1 || employees > 9) errors.employees = 'The offer is for companies with 1 to 9 employees.';
   if (body.one_location !== true) errors.one_location = 'The offer is for companies with 1 location. Please confirm.';
 
-  if (now > new Date(`${OFFER.validUntil}T23:59:59Z`)) errors.offer = 'This offer has ended.';
+  if (now > new Date(`${OFFER.validUntil}T23:59:59+02:00`)) errors.offer = 'This offer has ended.';
 
   const ok = Object.keys(errors).length === 0;
   return {

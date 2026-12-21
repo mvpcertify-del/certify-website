@@ -10,6 +10,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { ROLES } from '../../utils/roles';
 import SaraChatWidget from '../../components/sara/SaraChatWidget';
 import PublicNav from '../../components/layout/PublicNav';
+import { microOfferActive } from '../../config/microOffer';
 import BrandLogo from '../../components/ui/BrandLogo';
 import SegmentBar from '../../components/layout/SegmentBar';
 import saraHero from '../../assets/home-sara.jpg';
@@ -223,7 +224,8 @@ export default function LandingPage() {
               <Link to="/sme#compliance-audits">{t('compliance.title')}</Link>
               <Link to="/sme#benefits">{t('nav.benefits')}</Link>
               <Link to="/micro">{t('nav.micro')}</Link>
-              <Link to="/micro/budget">{t('nav.microOffer', "What's your budget? (MICRO offer)")}</Link>
+              {microOfferActive() && <Link to="/micro/budget">{t('nav.microOffer', "What's your budget? (MICRO offer)")}</Link>}
+              <Link to="/blog">{t('nav.blog', 'Blog')}</Link>
               <Link to="/certifications">{t('landing.footerGetCertified')}</Link>
             </div>
             <div className="home__footer-col">

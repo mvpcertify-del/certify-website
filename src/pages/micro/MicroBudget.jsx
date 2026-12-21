@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, Check, Clock, MapPin, ShieldCheck, Sparkles, Us
 import PublicNav from '../../components/layout/PublicNav';
 import SegmentBar from '../../components/layout/SegmentBar';
 import MicroFooter from './MicroFooter';
+import { microOfferActive, MICRO_OFFER_END_DISPLAY } from '../../config/microOffer';
 import usePageMeta from '../blog/usePageMeta';
 import { apiPost } from '../../lib/apiClient';
 import './MicroLanding.css';
@@ -15,7 +16,7 @@ import './MicroBudget.css';
 // A special offer for MICRO companies (client, 18 Nov): ISO 9001 only, 1 to 9 employees, 1 location. The company
 // moves the slider to a price from $494 to $994 inside its budget, sends its details and hears back by email
 // within 3 hours if approved. The price covers all three stages and a certificate valid for one year.
-// Valid up to 31.12.2026. Requests are decided in Super Admin > Sales > Micro Offer Requests.
+// Valid up to 21.12.2026 (src/config/microOffer.js). Requests are decided in Super Admin > Sales > Micro Offer Requests.
 
 const MIN = 494;
 const MAX = 994;
@@ -30,7 +31,31 @@ const EMPTY = { company_name: '', website: '', contact_name: '', job_title: '', 
 const usd = (n) => `$${Number(n).toLocaleString('en-US')}`;
 const clamp = (n) => Math.min(MAX, Math.max(MIN, MIN + Math.round(((Number(n) || MIN) - MIN) / STEP) * STEP));
 
+// The offer page. After the last day it shows a short "offer has ended" page instead of the form.
 export default function MicroBudget() {
+  return microOfferActive() ? <MicroBudgetForm /> : <MicroOfferEnded />;
+}
+
+function MicroOfferEnded() {
+  usePageMeta('MICRO offer ended | Certify.cx™', 'The limited-time MICRO budget offer has ended.');
+  return (
+    <div className="micro mb">
+      <PublicNav />
+      <SegmentBar active="micro" />
+      <section className="mb-hero">
+        <div className="micro-container" style={{ textAlign: 'center', padding: '64px 0 96px' }}>
+          <span className="micro-pill">MICRO companies · ISO 9001</span>
+          <h1 className="mb-hero__title">This offer has <span className="micro-accent">ended</span></h1>
+          <p className="mb-hero__lead">The limited-time MICRO budget offer closed on {MICRO_OFFER_END_DISPLAY}. You can still start ISO 9001 for your company on Certify.cx&trade; with a free first stage.</p>
+          <p style={{ marginTop: 24 }}><Link to="/micro" className="micro-btn micro-btn--primary">See MICRO plans <ArrowRight size={16} /></Link></p>
+        </div>
+      </section>
+      <MicroFooter />
+    </div>
+  );
+}
+
+function MicroBudgetForm() {
   usePageMeta("What's your budget? ISO 9001 for MICRO companies | Certify.cx™ — Global Compliance Marketplace", 'A limited-time offer for MICRO companies with 1 to 9 employees: ISO 9001 from $494 to $994, all three stages and a certificate valid for one year.');
 
   const [params] = useSearchParams();
@@ -83,7 +108,7 @@ export default function MicroBudget() {
       {/* ---------------- Limited-time header ---------------- */}
       <div className="mb-banner" role="note">
         <Sparkles size={16} aria-hidden="true" />
-        <strong>NEW</strong> <span>Limited time offer valid up to 31.12.2026</span>
+        <strong>NEW</strong> <span>Limited time offer valid up to {MICRO_OFFER_END_DISPLAY}</span>
       </div>
 
       <section className="mb-hero">
@@ -154,7 +179,7 @@ export default function MicroBudget() {
                   ? 'You sent a request in the last 24 hours, so we kept the first one.'
                   : `Thank you. We will reply by email within 3 hours if the offer is approved, to ${form.email}.`}
               </p>
-              <p className="mb-done__small">Your budget: <strong>{usd(budget)}</strong> · ISO 9001 · valid up to 31.12.2026</p>
+              <p className="mb-done__small">Your budget: <strong>{usd(budget)}</strong> · ISO 9001 · valid up to {MICRO_OFFER_END_DISPLAY}</p>
               <Link to="/micro" className="micro-btn micro-btn--outline">Back to MICRO companies</Link>
             </div>
           ) : (
@@ -210,7 +235,7 @@ export default function MicroBudget() {
       <section className="micro-container mb-terms">
         <h2>Offer terms</h2>
         <ul>
-          <li><Check size={14} /> Valid up to 31.12.2026.</li>
+          <li><Check size={14} /> Valid up to {MICRO_OFFER_END_DISPLAY}.</li>
           <li><Check size={14} /> Only for MICRO companies: 1 to 9 employees and 1 location.</li>
           <li><Check size={14} /> Applies to ISO 9001 only. One standard per company.</li>
           <li><Check size={14} /> The price covers all three stages and a certificate valid for one year.</li>
