@@ -9,6 +9,10 @@
       "destination": "https://certify-sms.vercel.app/sms/:path*"
     },
     {
+      "source": "/sms-presentation",
+      "destination": "/sms-presentation.html"
+    },
+    {
       "source": "/api/mencra-content",
       "destination": "/api/auth-email-hook?fn=mencra"
     },
