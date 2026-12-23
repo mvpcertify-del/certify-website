@@ -113,6 +113,8 @@ export default function PublicNav() {
           <a href={anchor('benefits')} className="pubnav__link">{t('nav.benefits')}</a>
           {/* /sms is a separate app (School Management System) served through a rewrite, so this is a plain link, not a router link. */}
           <a href="/sms" className="pubnav__link pubnav__link--sms" title={t('nav.smsTitle', 'School Management System')}><span className="pubnav__sms-dot" aria-hidden="true" />{t('nav.sms', 'SMS')}</a>
+          <Link to="/erp" className="pubnav__link pubnav__link--sms">ERP</Link>
+          <Link to="/qms" className="pubnav__link pubnav__link--sms">QMS</Link>
           <LanguageSwitcher variant="landing" />
           <button
             type="button"
@@ -208,6 +210,8 @@ export default function PublicNav() {
           <a href={anchor('standards')} className="pubnav__mobile-link pubnav__mobile-sub" onClick={closeMobile}>{t('nav.allStandards', 'All 12 standards')}</a>
           <a href={anchor('benefits')} className="pubnav__mobile-link" onClick={closeMobile}>{t('nav.benefits')}</a>
           <a href="/sms" className="pubnav__mobile-link pubnav__link--sms" onClick={closeMobile}><span className="pubnav__sms-dot" aria-hidden="true" />{t('nav.sms', 'SMS')} <small>· {t('nav.smsTitle', 'School Management System')}</small></a>
+          <Link to="/erp" className="pubnav__mobile-link pubnav__link--sms" onClick={closeMobile}>ERP</Link>
+          <Link to="/qms" className="pubnav__mobile-link pubnav__link--sms" onClick={closeMobile}>QMS</Link>
           {isLoggedIn ? (
             <>
               <div className="pubnav__mobile-profile">
