@@ -2044,5 +2044,17 @@
     "noEmailYet": "Aucune adresse e-mail enregistrée — contactez ce fonds sur LinkedIn",
     "contactOnLinkedin": "Contacter {{name}} sur LinkedIn",
     "noLinkedin": "Aucun profil LinkedIn enregistré"
+  },
+  "comingSoon": {
+    "title": "Bientôt disponible",
+    "heading": "Le paiement en ligne arrive bientôt",
+    "body": "Nous mettons en place un nouveau prestataire de paiement. Laissez votre e-mail et nous vous préviendrons dès son lancement.",
+    "email": "Votre e-mail",
+    "notify": "Me prévenir",
+    "doneTitle": "Vous êtes sur la liste",
+    "doneBody": "Nous vous écrirons dès que le paiement en ligne sera disponible.",
+    "close": "Fermer",
+    "errEmail": "Saisissez une adresse e-mail valide.",
+    "errGeneric": "Impossible d'enregistrer votre demande. Veuillez réessayer."
   }
 }

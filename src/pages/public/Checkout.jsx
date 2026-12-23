@@ -24,6 +24,7 @@ import LanguageSwitcher from '../../components/LanguageSwitcher';
 import BrandLogo from '../../components/ui/BrandLogo';
 import BackButton from '../../components/ui/BackButton';
 import { useNameParts } from '../../components/ui/NameFields';
+import { PAYMENTS_LIVE, openComingSoon } from '../../config/comingSoon';
 import './Checkout.css';
 
 const METHOD_ICONS = { CreditCard, Banknote, Landmark, CalendarClock };
@@ -121,6 +122,11 @@ function CheckoutForm() {
   useEffect(() => {
     if (whopRedirect) window.location.replace(whopRedirect);
   }, [whopRedirect]);
+
+  // Old links and promo links land here directly, so show the popup on arrival too.
+  useEffect(() => {
+    if (!PAYMENTS_LIVE) openComingSoon(paramSlug || '');
+  }, [paramSlug]);
 
   const staff = Math.max(0, Math.floor(Number(searchParams.get('staff')) || 0));
   const locations = Math.max(0, Math.floor(Number(searchParams.get('locations')) || 0));
@@ -300,6 +306,7 @@ function CheckoutForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if (!PAYMENTS_LIVE) { openComingSoon(chosenSlug || ''); return; }
     if (!chosenSlug) { setPickerOpen(true); return; }
     if (!form.name.trim()) { setError(t('checkout.errName')); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) { setError(t('checkout.errEmail')); return; }

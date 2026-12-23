@@ -2192,5 +2192,17 @@
       "complained": "Quejado",
       "failed": "Fallido"
     }
+  },
+  "comingSoon": {
+    "title": "Próximamente",
+    "heading": "El pago en línea llegará pronto",
+    "body": "Estamos configurando un nuevo proveedor de pagos. Déjenos su correo y le avisaremos cuando esté disponible.",
+    "email": "Su correo",
+    "notify": "Avisarme",
+    "doneTitle": "Ya está en la lista",
+    "doneBody": "Le escribiremos en cuanto el pago en línea esté disponible.",
+    "close": "Cerrar",
+    "errEmail": "Introduzca un correo válido.",
+    "errGeneric": "No se pudo guardar su solicitud. Inténtelo de nuevo."
   }
 }

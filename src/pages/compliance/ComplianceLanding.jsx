@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { PAYMENTS_LIVE, openComingSoon } from '../../config/comingSoon';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertCircle, ArrowRight, Check } from 'lucide-react';
@@ -63,6 +64,7 @@ export default function ComplianceLanding() {
   }
 
   const startCheckout = () => {
+    if (!PAYMENTS_LIVE) { openComingSoon(service.slug); return; }
     const qs = new URLSearchParams({ iso: service.slug }).toString();
     if (user?.role === ROLES.CLIENT) {
       // Logged-in clients keep the existing bootstrap → Stripe path, exactly as

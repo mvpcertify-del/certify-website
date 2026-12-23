@@ -1,4 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { PAYMENTS_LIVE, openComingSoon } from '../../config/comingSoon';
 import { useAuth } from '../../contexts/AuthContext';
 import { ROLES } from '../../utils/roles';
 import { whopCheckoutUrl } from '../../utils/whopPlans';
@@ -17,6 +18,7 @@ export default function useStartCheckout(standardSlug) {
   const { user } = useAuth();
 
   return () => {
+    if (!PAYMENTS_LIVE) { openComingSoon(standardSlug); return; }
     const whopUrl = whopCheckoutUrl(standardSlug);
     if (whopUrl) { window.location.assign(whopUrl); return; }
     const params = new URLSearchParams({ iso: standardSlug });

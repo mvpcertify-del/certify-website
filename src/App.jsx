@@ -6,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import ErrorBoundary from './components/ErrorBoundary';
 import LanguageSuggestionPopup from './components/LanguageSuggestionPopup';
 import BlackFriday from './components/promo/BlackFriday';
+import ComingSoonModal from './components/ComingSoonModal';
 import ReferralPromo from './components/promo/ReferralPromo';
 import GoogleOneTap from './components/auth/GoogleOneTap';
 import { GOOGLE_ONE_TAP_ENABLED } from './config/loginMode';
@@ -852,6 +853,7 @@ export default function App() {
             <LanguageSuggestionPopup />
             <GlobalOneTap />
             <BlackFriday />
+            <ComingSoonModal />
             <ReferralPromo />
           </ErrorBoundary>
         </AuthProvider>

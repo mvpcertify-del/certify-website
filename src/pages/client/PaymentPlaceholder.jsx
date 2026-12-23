@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { PAYMENTS_LIVE, openComingSoon } from '../../config/comingSoon';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../../lib/supabase';
@@ -252,6 +253,7 @@ export default function PaymentPlaceholder() {
 
   const handleCheckout = async () => {
     if (!application) return;
+    if (!PAYMENTS_LIVE) { openComingSoon(isoName); return; }
     setProcessing(true);
     setCheckoutError(null);
 
@@ -777,7 +779,6 @@ export default function PaymentPlaceholder() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                 <Sparkles size={13} color="#94a3b8" />
-                <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 500 }}>{t('payment.poweredByWhop')}</span>
               </div>
             </div>
 

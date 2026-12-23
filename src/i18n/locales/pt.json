@@ -2044,5 +2044,17 @@
     "noEmailYet": "Nenhum e-mail registado — contacte este fundo pelo LinkedIn",
     "contactOnLinkedin": "Contactar {{name}} no LinkedIn",
     "noLinkedin": "Nenhum perfil do LinkedIn registado"
+  },
+  "comingSoon": {
+    "title": "Em breve",
+    "heading": "O pagamento online chega em breve",
+    "body": "Estamos a configurar um novo parceiro de pagamentos. Deixe o seu e-mail e avisaremos quando estiver disponível.",
+    "email": "O seu e-mail",
+    "notify": "Avisar-me",
+    "doneTitle": "Está na lista",
+    "doneBody": "Enviaremos um e-mail assim que o pagamento online estiver disponível.",
+    "close": "Fechar",
+    "errEmail": "Introduza um e-mail válido.",
+    "errGeneric": "Não foi possível guardar o seu pedido. Tente novamente."
   }
 }

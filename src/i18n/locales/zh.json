@@ -2044,5 +2044,17 @@
     "noEmailYet": "未登记电子邮箱 — 请通过 LinkedIn 联系该基金",
     "contactOnLinkedin": "在 LinkedIn 上联系 {{name}}",
     "noLinkedin": "未登记 LinkedIn 资料"
+  },
+  "comingSoon": {
+    "title": "即将推出",
+    "heading": "在线支付即将上线",
+    "body": "我们正在接入新的支付合作伙伴。请留下您的邮箱，上线后我们会立即通知您。",
+    "email": "您的邮箱",
+    "notify": "通知我",
+    "doneTitle": "您已登记",
+    "doneBody": "在线支付上线后，我们会发邮件通知您。",
+    "close": "关闭",
+    "errEmail": "请输入有效的邮箱地址。",
+    "errGeneric": "无法保存您的请求，请重试。"
   }
 }

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PAYMENTS_LIVE, openComingSoon } from '../../config/comingSoon';
 import { ArrowRight, Award, Globe2, HardHat, Lock, Users, SlidersHorizontal, LayoutDashboard, Landmark, ShoppingCart, ChevronRight } from 'lucide-react';
 import PublicNav from '../../components/layout/PublicNav';
 import MicroFooter from '../micro/MicroFooter';
@@ -62,7 +63,9 @@ export default function IsoHubLanding() {
                       <p>{BLURB[o.slug]}</p>
                       <div className="isol-hubcard__price">From <strong>${price.toLocaleString()}</strong></div>
                       <Link to={o.path} className="isol-btn isol-btn--ghost isol-btn--block">Learn more <ArrowRight size={15} /></Link>
-                      {whopCheckoutUrl(o.slug)
+                      {!PAYMENTS_LIVE
+                        ? <button type="button" className="isol-btn isol-btn--primary isol-btn--block" onClick={() => openComingSoon(o.slug)}><ShoppingCart size={16} /> Buy now</button>
+                        : whopCheckoutUrl(o.slug)
                         ? <a href={whopCheckoutUrl(o.slug)} className="isol-btn isol-btn--primary isol-btn--block"><ShoppingCart size={16} /> Buy now</a>
                         : <Link to={`/checkout?iso=${o.slug}`} className="isol-btn isol-btn--primary isol-btn--block"><ShoppingCart size={16} /> Buy now</Link>}
                     </article>

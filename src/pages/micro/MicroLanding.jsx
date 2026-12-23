@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PAYMENTS_LIVE, openComingSoon } from '../../config/comingSoon';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -113,6 +114,7 @@ export default function MicroLanding() {
   // are sent to create an account first; signed-in ones go straight to checkout.
   const startPlan = async (stage) => {
     setPayError('');
+    if (!PAYMENTS_LIVE) { openComingSoon(`MICRO ${stage}`); return; }
     if (!isIn) { navigate('/signup'); return; }
     setBusyStage(stage);
     try {

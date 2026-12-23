@@ -2511,5 +2511,17 @@
     "sup_docs_blurb": "Help articles and internal SOPs for using each module.",
     "sup_status": "Platform & API Status",
     "sup_status_blurb": "Current status of the platform and its integrations."
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "heading": "Online payment is coming soon",
+    "body": "We are setting up a new payment partner. Leave your email and we will alert you as soon as it is live.",
+    "email": "Your email",
+    "notify": "Notify me",
+    "doneTitle": "You are on the list",
+    "doneBody": "We will email you as soon as online payment is live.",
+    "close": "Close",
+    "errEmail": "Enter a valid email address.",
+    "errGeneric": "Could not save your request. Please try again."
   }
 }

@@ -2044,5 +2044,17 @@
     "noEmailYet": "Keine E-Mail-Adresse hinterlegt — kontaktieren Sie diesen Fonds über LinkedIn",
     "contactOnLinkedin": "{{name}} über LinkedIn kontaktieren",
     "noLinkedin": "Kein LinkedIn-Profil hinterlegt"
+  },
+  "comingSoon": {
+    "title": "Demnächst",
+    "heading": "Online-Zahlung kommt bald",
+    "body": "Wir richten einen neuen Zahlungspartner ein. Hinterlassen Sie Ihre E-Mail und wir benachrichtigen Sie zum Start.",
+    "email": "Ihre E-Mail",
+    "notify": "Benachrichtigen",
+    "doneTitle": "Sie stehen auf der Liste",
+    "doneBody": "Wir schreiben Ihnen, sobald die Online-Zahlung verfügbar ist.",
+    "close": "Schließen",
+    "errEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "errGeneric": "Ihre Anfrage konnte nicht gespeichert werden. Bitte erneut versuchen."
   }
 }
