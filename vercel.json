@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/trial", "destination": "/sms/trial", "permanent": false }
+  ],
   "rewrites": [
     {
       "source": "/sms",
