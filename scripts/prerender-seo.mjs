@@ -28,6 +28,36 @@ const sec = (h, ...blocks) => ({ h, blocks });
 const P = (x) => ({ p: x });
 const UL = (items) => ({ ul: items });
 const pages = [];
+
+const STEPS = [1, 2, 3, 4].map((i) => `${en.landing[`step${i}Title`]}: ${en.landing[`step${i}Desc`]}`);
+const HOW = sec('How certification works', UL(STEPS), P('Every package starts with a free gap analysis. The audit itself and the certification decision are made independently by an accredited certification body, never by Certify.cx™.'));
+const WHY = sec('Why Certify.cx™', UL(['benefitGlobal', 'benefitFast', 'benefitSecure', 'benefitTracking', 'benefitAuditors', 'benefitRegion'].map((k) => `${en.landing[`${k}Title`]}: ${en.landing[`${k}Desc`]}`)));
+const SCOPE = {
+  'iso-9001': 'ISO 9001 sets out requirements for a quality management system: understanding customer needs, controlling your processes and improving continually.',
+  'iso-14001': 'ISO 14001 specifies requirements for an environmental management system, helping an organisation manage its environmental responsibilities, reduce its impact and meet legal obligations.',
+  'iso-45001': 'ISO 45001 specifies requirements for an occupational health and safety management system, to prevent work-related injury and ill health and provide safe workplaces.',
+  'iso-22000': 'ISO 22000 sets requirements for a food safety management system that applies to any organisation in the food chain, from farm to fork.',
+  'iso-21001': 'ISO 21001 specifies requirements for a management system for educational organizations, focused on the needs of learners and other beneficiaries.',
+  'iso-iec-27001': 'ISO/IEC 27001 specifies requirements for an information security management system (ISMS): assessing and treating information security risks in a systematic way.',
+  'iso-iec-27701': 'ISO/IEC 27701 extends an information security management system into a privacy information management system, for organisations that process personal data.',
+  'iso-iec-42001': 'ISO/IEC 42001 specifies requirements for an artificial intelligence management system, for organisations that develop, provide or use AI.',
+  'iso-50001': 'ISO 50001 specifies requirements for an energy management system to improve energy performance, efficiency and use.',
+  'iso-37001': 'ISO 37001 specifies requirements for an anti-bribery management system to help an organisation prevent, detect and respond to bribery.',
+  'iso-22301': 'ISO 22301 specifies requirements for a business continuity management system, to prepare for, respond to and recover from disruptive incidents.',
+  'iso-13485': 'ISO 13485 specifies quality management system requirements for organisations involved in the lifecycle of medical devices.',
+};
+// Plain-text body of a legal page that is written as simple JSX (headings, paragraphs, lists).
+function legalSections(file) {
+  const src = readFileSync(join(root, file), 'utf8');
+  const main = src.slice(src.indexOf('<h1>'));
+  const dec = (t) => t.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&apos;|&#39;/g, "'").replace(/\{' '\}/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const out = []; let cur = null;
+  for (const m of main.matchAll(/<h2>([\s\S]*?)<\/h2>|<p[^>]*>([\s\S]*?)<\/p>|<li>([\s\S]*?)<\/li>/g)) {
+    if (m[1] !== undefined) { cur = sec(dec(m[1])); out.push(cur); }
+    else { if (!cur) { cur = sec(''); out.push(cur); } const t = dec(m[2] ?? m[3]); if (!t || /[{}]/.test(t)) continue; if (m[3] !== undefined) { const last = cur.blocks[cur.blocks.length - 1]; if (last?.ul) last.ul.push(t); else cur.blocks.push(UL([t])); } else cur.blocks.push(P(t)); }
+  }
+  return out;
+}
 const add = (path, title, description, h1, sections = [], lead = '') => pages.push({ path, title: brand(title), description: brand(description), h1: brand(h1), lead: brand(lead), sections });
 
 // Home
@@ -36,6 +66,8 @@ add('/', 'Certify.cx™ — Global Compliance Marketplace',
   'Global Compliance Marketplace',
   [
     sec('One platform for compliance', P(en.landing.heroTagline + '.')),
+    HOW, WHY,
+    sec('Standards and audits', P('Certify.cx™ supports 12 ISO standards (ISO 9001, ISO 14001, ISO 45001, ISO 22000, ISO 21001, ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 42001, ISO 50001, ISO 37001, ISO 22301 and ISO 13485) and 8 compliance audit engagements: SOC, GDPR, PCI DSS, CCPA and CPRA, HITRUST, HIPAA and HITECH, GMP, and CE marking.')),
     sec('Start here', UL(['Free ISO readiness gap analysis: /gap-analysis', 'ISO certification: /iso-certification', 'Compliance audits: /certifications', 'Quality management system (QMS): /qms', 'ERP: /erp'])),
   ], en.landing.heroSubtitle);
 
@@ -44,7 +76,9 @@ add(ISO_HUB_PATH, 'ISO Certification: ISO 9001, 14001, 45001 and 27001 | Certify
   'Choose the right ISO certification for your business: ISO 9001 quality, ISO 14001 environment, ISO 45001 health and safety, ISO/IEC 27001 information security. Free gap analysis and expert guidance from Certify.cx™.',
   'ISO Certification', [
     sec('Choose your standard', UL(ISO_LANDING_LIST.map((o) => `${o.display} ${o.name}: ${o.path}`))),
-    sec('How it works', P('Start with a free gap analysis, prepare with expert guidance, and complete an independent audit by an accredited certification body.')),
+    HOW,
+    sec('The four flagship standards', ...ISO_LANDING_LIST.flatMap((o) => [{ h3: `${o.display} ${o.name}` }, P(o.lead)])),
+    sec('More standards', UL(ISO_CATALOG_LIST.filter((x) => !ISO_LANDINGS[x.slug]).map((x) => `${x.fullCode}: /iso/${x.slug}`))),
   ], 'Choose the right ISO certification for your business and prepare with trusted providers on Certify.cx™.');
 for (const d of Object.values(ISO_LANDINGS)) {
   add(d.path, d.title, d.description, `${d.display} ${d.name}`.replace(/\s+/g, ' ').trim(), [
@@ -61,7 +95,9 @@ for (const s of ISO_CATALOG_LIST) {
   const name = en.iso[`${s.titleKey.split('.')[1]}`] ?? s.code;
   const desc = en.iso[`${s.descKey.split('.')[1]}`] ?? '';
   add(`/iso/${s.slug}`, `${s.fullCode} ${name} Certification | Certify.cx™`, `${desc} Get ${s.fullCode} certification support through trusted providers on Certify.cx™.`, `${s.fullCode} ${name}`, [
-    sec('About this standard', P(desc)),
+    sec('About this standard', P(SCOPE[s.slug] || desc), P(desc)),
+    HOW,
+    sec('Related standards', UL(ISO_CATALOG_LIST.filter((x) => x.slug !== s.slug).map((x) => `${x.fullCode}: /iso/${x.slug}`))),
     sec('Next steps', UL(['Free ISO readiness gap analysis: /gap-analysis', 'All ISO certifications: /iso-certification', 'Register your company: /signup'])),
   ], desc);
 }
@@ -71,21 +107,28 @@ for (const c of COMPLIANCE_SERVICE_LIST) {
   const key = c.titleKey.split('.')[1]; const dkey = c.descKey.split('.')[1];
   const name = en.compliance[key]; const desc = en.compliance[dkey];
   add(`/compliance/${c.slug}`, `${name} | Certify.cx™ Compliance Audits`, `${desc}`.slice(0, 200), name, [
-    sec('What you get', P(desc), P(`Regulator or framework owner: ${c.regulator}.`)),
+    sec('About this engagement', P(desc), P(`Framework owner: ${c.regulator}.`)),
+    sec("What's included", UL([1, 2, 3, 4, 5].map((i) => en.compliance[`included${i}`]))),
+    sec('How it works', UL([1, 2, 3, 4].map((i) => en.compliance[`step${i}`]))),
+    sec('Other compliance audits', UL(COMPLIANCE_SERVICE_LIST.filter((x) => x.slug !== c.slug).map((x) => `${en.compliance[x.titleKey.split('.')[1]]}: /compliance/${x.slug}`))),
     sec('Explore more', UL(['All certifications and audits: /certifications', 'Free ISO readiness gap analysis: /gap-analysis'])),
   ], desc);
 }
 
 // Certifications, gap analysis, MICRO
 add('/certifications', 'Certifications and Compliance Audits | Certify.cx™', 'Browse ISO certifications and compliance audits (SOC, GDPR, PCI DSS, HIPAA, HITRUST and more) available through Certify.cx™.', 'Certifications', [
-  sec('ISO standards', UL(ISO_CATALOG_LIST.map((s) => `${s.fullCode}: /iso/${s.slug}`))),
-  sec('Compliance audits', UL(COMPLIANCE_SERVICE_LIST.map((c) => `${en.compliance[c.titleKey.split('.')[1]]}: /compliance/${c.slug}`))),
+  sec('ISO standards', ...ISO_CATALOG_LIST.flatMap((s) => [{ h3: `${s.fullCode} ${en.iso[s.titleKey.split('.')[1]]}` }, P(SCOPE[s.slug]), UL([`Details: /iso/${s.slug}`])])),
+  sec('Compliance audits', ...COMPLIANCE_SERVICE_LIST.flatMap((c) => [{ h3: en.compliance[c.titleKey.split('.')[1]] }, P(en.compliance[c.descKey.split('.')[1]]), UL([`Details: /compliance/${c.slug}`])])),
 ], en.certifications.subtitle);
 add('/gap-analysis', 'Free ISO Readiness Gap Analysis | Certify.cx™', 'Answer a few quick questions to see how ready your organisation is for ISO certification. Free gap analysis from Certify.cx™.', 'Free ISO Readiness Gap Analysis', [
   sec('How it works', P(en.gapAnalysis.subtitle), P('Your result shows where your management system stands today, so you can plan the work before the certification audit.')),
+  sec('The questions', P('The public gap analysis is a short check against ISO 9001. It asks five questions, for example:'), UL([1, 2, 3, 4, 5].map((i) => en.gapAnalysis[`q${i}`]).filter(Boolean))),
+  HOW,
   sec('Next steps', UL(['Choose an ISO standard: /iso-certification', 'Quality management system software: /qms'])),
 ], en.gapAnalysis.subtitle);
 add('/micro/budget', 'Certify.cx™ MICRO Offer | Certify.cx™', 'The Certify.cx™ MICRO launch offer has ended. Explore ISO certification and compliance solutions on Certify.cx™.', 'The MICRO offer has ended', [
+  sec('What happened', P('The MICRO launch offer offered ISO 9001 certification at a special price for companies with 1 to 9 employees. It ran until 21 December 2026 and has now ended.')),
+  HOW,
   sec('What next', UL(['ISO certification: /iso-certification', 'Free gap analysis: /gap-analysis'])),
 ], 'Thank you for your interest. This launch offer is no longer available.');
 
@@ -100,11 +143,11 @@ for (const m of Object.values(LANDINGS)) {
 
 // Blog
 add('/blog', 'Certify.cx™ Blog: ISO Certification Guides', 'Practical guides to ISO certification: costs, requirements, steps and timelines, written by the Certify.cx™ Editorial Team.', 'Certify.cx™ Blog', [
-  sec('Articles', UL(POSTS.map((p) => `${p.title}: /blog/${p.slug}`))),
+  sec('Articles', ...POSTS.flatMap((p) => [{ h3: p.title }, P(p.excerpt), UL([`Read the guide: /blog/${p.slug}`])])),
 ], 'Practical guides to ISO certification from the Certify.cx™ Editorial Team.');
 add('/blog/categories', 'Blog Categories | Certify.cx™', 'Browse Certify.cx™ blog articles by category: ISO 9001, ISO 14001, ISO 27001 and certification guidance.', 'Blog Categories', [
   sec('Categories', UL(Object.values(CATEGORIES).map((c) => (typeof c === 'string' ? c : c.label || c.name || c.title)).filter(Boolean))),
-  sec('Articles', UL(POSTS.map((p) => `${p.title}: /blog/${p.slug}`))),
+  sec('Articles', ...POSTS.flatMap((p) => [{ h3: p.title }, P(p.excerpt), UL([`Read the guide: /blog/${p.slug}`])])),
 ]);
 for (const p of POSTS) {
   const body = p.body.flatMap((b) => {
@@ -125,12 +168,12 @@ for (const p of POSTS) {
 const reg = { auditor: 'auditor', 'certification-body': 'certificationBody', consultancy: 'consultancy', referral: 'referral' };
 for (const [slug, key] of Object.entries(reg)) {
   const s = en.stakeholder[key];
-  add(`/register/${slug}`, `Join as ${s.singular} | Certify.cx™`, s.desc, `Register as ${s.singular}`, [sec('Benefits', UL(s.benefits || []))], s.desc);
+  add(`/register/${slug}`, `Join as ${s.singular} | Certify.cx™`, s.desc, `Register as ${s.singular}`, [sec('Benefits', UL(s.benefits || [])), sec('Rules and requirements', UL(s.rules || [])), sec('About Certify.cx™', P(en.landing.heroSubtitle), P('Audits and certification decisions are made independently by accredited providers.')), sec('Next steps', UL(['Create your account: /signup', 'Sign in: /login']))], s.desc);
 }
-add('/login', 'Sign in | Certify.cx™', 'Sign in to your Certify.cx™ account to manage certifications, audits and compliance work.', 'Sign in to Certify.cx™', [], 'Access your Certify.cx™ dashboard.');
-add('/signup', 'Create your account | Certify.cx™', 'Create a Certify.cx™ account to start a free ISO gap analysis and connect with trusted certification providers.', 'Create your Certify.cx™ account', [], 'Start your compliance journey with Certify.cx™.');
-add('/privacy', 'Privacy Policy | Certify.cx™', 'How Certify.cx™ collects, uses and protects personal information.', 'Privacy Policy', [], 'How Certify.cx™ collects, uses and protects personal information.');
-add('/terms', 'Terms of Service | Certify.cx™', 'The terms that apply when you use Certify.cx™.', 'Terms of Service', [], 'The terms that apply when you use Certify.cx™.');
+add('/login', 'Sign in | Certify.cx™', 'Sign in to your Certify.cx™ account to manage certifications, audits and compliance work.', 'Sign in to Certify.cx™', [sec('With your account you can', UL(['Follow your certification application from start to finish', 'Upload documents and track audit progress', 'Download certificates and get renewal reminders', 'Message your auditor or certification body'])), sec('About Certify.cx™', P(en.landing.heroSubtitle)), sec('New here?', UL(['Create your account: /signup', 'Free ISO readiness gap analysis: /gap-analysis']))], 'Access your Certify.cx™ dashboard.');
+add('/signup', 'Create your account | Certify.cx™', 'Create a Certify.cx™ account to start a free ISO gap analysis and connect with trusted certification providers.', 'Create your Certify.cx™ account', [HOW, WHY, sec('Already registered?', UL(['Sign in: /login'])), sec('Not sure which standard?', UL(['Free ISO readiness gap analysis: /gap-analysis', 'Compare ISO standards: /iso-certification']))], 'Start your compliance journey with Certify.cx™.');
+add('/privacy', 'Privacy Policy | Certify.cx™', 'How Certify.cx™ collects, uses and protects personal information.', 'Privacy Policy', legalSections('src/pages/legal/PrivacyPolicy.jsx'), 'How Certify.cx™ collects, uses and protects personal information.');
+add('/terms', 'Terms of Service | Certify.cx™', 'The terms that apply when you use Certify.cx™.', 'Terms of Service', legalSections('src/pages/legal/TermsOfService.jsx'), 'The terms that apply when you use Certify.cx™.');
 
 // ---------- write files ----------
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
