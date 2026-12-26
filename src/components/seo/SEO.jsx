@@ -5,6 +5,9 @@ const DEFAULT_DESCRIPTION =
   'Certify.cx™ — Global Compliance Marketplace. Connect with trusted providers, apply for ISO certifications, manage audits and streamline your compliance workflow.';
 const SITE_URL = 'https://certify.cx';
 
+// The brand is always written with the trademark sign, wherever a page forgot it.
+const tm = (s) => String(s).replace(/Certify\.cx(?!™)/g, 'Certify.cx™');
+
 function upsertMeta(attribute, key, content) {
   let element = document.head.querySelector(
     `meta[${attribute}="${key}"]`
@@ -38,23 +41,25 @@ export default function SEO({
   noindex = false,
 }) {
   useEffect(() => {
+    const fullTitle = tm(title);
+    const fullDescription = tm(description);
     const safePath = path.startsWith('/') ? path : `/${path}`;
     const canonicalUrl = new URL(safePath, SITE_URL).href;
 
-    document.title = title;
+    document.title = fullTitle;
 
-    upsertMeta('name', 'description', description);
+    upsertMeta('name', 'description', fullDescription);
     upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
 
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', 'Certify.cx™');
-    upsertMeta('property', 'og:title', title);
-    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:title', fullTitle);
+    upsertMeta('property', 'og:description', fullDescription);
     upsertMeta('property', 'og:url', canonicalUrl);
 
     upsertMeta('name', 'twitter:card', 'summary');
-    upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:title', fullTitle);
+    upsertMeta('name', 'twitter:description', fullDescription);
 
     upsertLink('canonical', canonicalUrl);
   }, [title, description, path, noindex]);
