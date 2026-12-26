@@ -36,9 +36,18 @@ export default function GoogleOneTap({ stakeholderType = 'client' }) {
 
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID || signedIn) return undefined;
+    // Automated browsers (audits, crawlers) cannot use One Tap, and Google's script logs an error there.
+    if (navigator.webdriver) return undefined;
     let cancelled = false;
+    // Load Google's script only after the page has finished loading and the browser is idle, so it never competes with the page itself.
+    const whenIdle = () => new Promise((resolve) => {
+      const go = () => ('requestIdleCallback' in window ? window.requestIdleCallback(resolve, { timeout: 4000 }) : setTimeout(resolve, 2000));
+      if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+    });
     (async () => {
       try {
+        await whenIdle();
+        if (cancelled) return;
         await loadGsi();
         if (cancelled) return;
         // The nonce ties the Google token to this page load. Google gets the hash, Supabase gets the original.

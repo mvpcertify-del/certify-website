@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import brandMark from '../../assets/brand-mark.png';
+import brandMark from '../../assets/brand-mark-112.webp';
 import './BrandLogo.css';
 
 // The one and only Certify.cx™ lockup — the client's mark + the wordmark.

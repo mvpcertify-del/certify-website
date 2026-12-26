@@ -13,8 +13,8 @@ import PublicNav from '../../components/layout/PublicNav';
 import { microOfferActive } from '../../config/microOffer';
 import BrandLogo from '../../components/ui/BrandLogo';
 import SegmentBar from '../../components/layout/SegmentBar';
-import saraHero from '../../assets/home-sara.jpg';
-import worldMap from '../../assets/home-world.jpg';
+import saraHero from '../../assets/home-sara.webp';
+import worldMap from '../../assets/home-world.webp';
 import './LandingPage.css';
 
 // ============================================
@@ -112,7 +112,7 @@ export default function LandingPage() {
             </div>
 
             <div className="home__hero-sara" ref={saraRef}>
-              <img src={saraHero} alt="Sara, your AI compliance assistant" className="home__sara-img" />
+              <img src={saraHero} alt="Sara, your AI compliance assistant" className="home__sara-img" width="630" height="776" fetchPriority="high" decoding="async" />
               <button type="button" className="home__chat" onClick={openSara}>
                 <Sparkles size={20} /> {t('sara.chatWithSara')}
               </button>
@@ -197,7 +197,7 @@ export default function LandingPage() {
       <section className="home__global">
         <div className="home__container home__global-grid">
           <div className="home__global-map">
-            <img src={worldMap} alt="" aria-hidden="true" />
+            <img src={worldMap} alt="" aria-hidden="true" width="1010" height="440" loading="lazy" decoding="async" />
           </div>
           <div className="home__global-copy">
             <h2>

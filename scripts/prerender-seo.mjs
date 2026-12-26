@@ -4,7 +4,7 @@
 //
 // Content comes from the same data the pages use (src/content/*, isoCatalog, complianceServices, en.json), so it cannot
 // drift from the live pages. The brand is always written "Certify.cx™" (trademark kept).
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -134,6 +134,7 @@ add('/terms', 'Terms of Service | Certify.cx™', 'The terms that apply when you
 
 // ---------- write files ----------
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
+const assets = readdirSync(join(dist, 'assets'));
 const NAV = [['/', 'Home'], ['/iso-certification', 'ISO certification'], ['/iso-9001-certification', 'ISO 9001'], ['/iso-14001-certification', 'ISO 14001'], ['/iso-45001-certification', 'ISO 45001'], ['/iso-27001-certification', 'ISO 27001'], ['/certifications', 'All certifications'], ['/gap-analysis', 'Free gap analysis'], ['/qms', 'QMS'], ['/erp', 'ERP'], ['/blog', 'Blog'], ['/privacy', 'Privacy'], ['/terms', 'Terms']];
 const linkify = (t) => esc(t).replace(/(?:^|[:\s])(\/[a-z0-9][a-z0-9\-/]*)(?=\s*$|[.,)])/gi, (m, p) => m.replace(p, `<a href="${p}">${p}</a>`));
 const block = (b) => b.p ? `<p>${esc(b.p)}</p>` : b.h3 ? `<h3>${esc(b.h3)}</h3>` : b.ul ? `<ul>${b.ul.map((i) => { const m = String(i).match(/^(.*?):?\s*(\/[a-z0-9][a-z0-9\-/]*)$/i); return m ? `<li><a href="${m[2]}">${esc(m[1] || m[2])}</a></li>` : `<li>${esc(i)}</li>`; }).join('')}</ul>` : '';
@@ -155,6 +156,13 @@ function render(pg) {
   set(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${esc(pg.title)}" />`);
   set(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${esc(pg.description)}" />`);
   set(/<\/title>/, `</title>\n    <link rel="canonical" href="${url}" />`);
+  if (pg.path === '/') {
+    // Home: start downloading the hero picture and the home page code right away, instead of after the app has started.
+    const hero = assets.find((f) => /^home-sara-.*\.webp$/.test(f));
+    const chunk = assets.find((f) => /^LandingPage-.*\.js$/.test(f));
+    const hints = [hero && `<link rel="preload" as="image" href="/assets/${hero}" type="image/webp" fetchpriority="high" />`, chunk && `<link rel="modulepreload" crossorigin href="/assets/${chunk}" />`].filter(Boolean).join('\n    ');
+    if (hints) set(/<\/title>/, `</title>\n    ${hints}`);
+  }
   set(/<div id="root"><\/div>/, `<div id="root">${body(pg)}</div>`);
   return h;
 }
