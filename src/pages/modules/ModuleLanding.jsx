@@ -31,7 +31,7 @@ export default function ModuleLanding({ module: key }) {
   useEffect(() => {
     if (!d) return undefined;
     const prev = document.title;
-    document.title = `${d.name} — ${d.badge} | Certify.cx`;
+    document.title = `${d.badge} | Certify.cx™`;
     return () => { document.title = prev; };
   }, [d]);
 

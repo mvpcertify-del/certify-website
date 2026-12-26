@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { fitTitle } from '../../config/seoTitles';
 
 /** Sets the browser tab title and meta description while a blog page is open. */
 export default function usePageMeta(title, description) {
@@ -8,7 +9,7 @@ export default function usePageMeta(title, description) {
     const created = !tag;
     if (!tag) { tag = document.createElement('meta'); tag.setAttribute('name', 'description'); document.head.appendChild(tag); }
     const prevDesc = tag.getAttribute('content');
-    document.title = title;
+    document.title = fitTitle(title);
     if (description) tag.setAttribute('content', description);
     return () => {
       document.title = prevTitle;

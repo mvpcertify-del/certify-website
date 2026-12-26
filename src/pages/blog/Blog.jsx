@@ -17,7 +17,7 @@ const TILE_TOPICS = ['about-certify', 'iso-certification', 'micro-companies', 'c
 // topics, free gap analysis, follow us), a call to action and the footer.
 // Articles are plain data in src/content/blog/posts.js.
 export default function Blog() {
-  usePageMeta('Blog | Certify.cx™ — Global Compliance Marketplace', 'Guides on ISO standards, certification, audits and accreditation from the Certify.cx editorial team.');
+  usePageMeta('Certify.cx™ Blog: ISO Certification Guides', 'Guides on ISO standards, certification, audits and accreditation from the Certify.cx editorial team.');
 
   const [params, setParams] = useSearchParams();
   const topic = CATEGORIES[params.get('topic')] ? params.get('topic') : 'all';

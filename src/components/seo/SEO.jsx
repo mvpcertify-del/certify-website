@@ -1,12 +1,11 @@
 import { useEffect } from 'react';
+import { fitTitle, fitDescription } from '../../config/seoTitles';
 
 const DEFAULT_TITLE = 'Certify.cx™ — Global Compliance Marketplace';
 const DEFAULT_DESCRIPTION =
   'Certify.cx™ — Global Compliance Marketplace. Connect with trusted providers, apply for ISO certifications, manage audits and streamline your compliance workflow.';
 const SITE_URL = 'https://certify.cx';
 
-// The brand is always written with the trademark sign, wherever a page forgot it.
-const tm = (s) => String(s).replace(/Certify\.cx(?!™)/g, 'Certify.cx™');
 
 function upsertMeta(attribute, key, content) {
   let element = document.head.querySelector(
@@ -41,8 +40,8 @@ export default function SEO({
   noindex = false,
 }) {
   useEffect(() => {
-    const fullTitle = tm(title);
-    const fullDescription = tm(description);
+    const fullTitle = fitTitle(title);
+    const fullDescription = fitDescription(description);
     const safePath = path.startsWith('/') ? path : `/${path}`;
     const canonicalUrl = new URL(safePath, SITE_URL).href;
 

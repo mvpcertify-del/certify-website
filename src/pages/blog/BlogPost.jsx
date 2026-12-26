@@ -1,3 +1,4 @@
+import { blogTitle } from '../../config/seoTitles';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Lightbulb } from 'lucide-react';
@@ -18,7 +19,7 @@ export default function BlogPost() {
   const { posts, loading } = usePosts();
   const post = posts.find((p) => p.slug === slug) || null;
 
-  usePageMeta(post ? `${post.title} | Certify.cx™ — Global Compliance Marketplace` : 'Blog | Certify.cx™ — Global Compliance Marketplace', post?.excerpt);
+  usePageMeta(post ? blogTitle(post) : 'Blog | Certify.cx™ — Global Compliance Marketplace', post?.excerpt);
 
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
 

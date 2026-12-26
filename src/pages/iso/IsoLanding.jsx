@@ -1,3 +1,4 @@
+import { isoTitle } from '../../config/seoTitles';
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -77,7 +78,7 @@ export default function IsoLanding() {
   return (
     <>
       <SEO
-        title={`${config.fullCode || config.code} | ${t(config.titleKey)} | Certify.cx™ — Global Compliance Marketplace`}
+        title={isoTitle(config.slug, config.fullCode || config.code, t(config.titleKey))}
         description={t(config.descKey)}
         path={`/iso/${config.slug}`}
       />
