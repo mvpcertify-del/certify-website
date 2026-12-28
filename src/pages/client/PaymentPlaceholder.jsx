@@ -17,12 +17,13 @@ import {
 } from '../../utils/pricing';
 import {
   PAYMENT_METHODS,
+  DEFAULT_PAYMENT_METHOD,
   isOfflineMethod,
-  BANK_TRANSFER_DETAILS,
-  CASH_DETAILS,
   isSubscriptionMethod,
   SUBSCRIPTION_MONTHS,
 } from '../../config/paymentMethods';
+import { offlineRows } from '../../components/payment/bankRows';
+import PaymentProofUpload from '../../components/payment/PaymentProofUpload';
 import {
   Lock, Shield, CreditCard, Banknote, Landmark, CheckCircle2,
   Sparkles, Tag, Plus, Minus, Users, MapPin, Copy, ArrowRight, CalendarClock,
@@ -59,7 +60,7 @@ export default function PaymentPlaceholder() {
   const [hasReferralDiscount, setHasReferralDiscount] = useState(false);
 
   // Chosen payment method (card | paypal | moneygram | bank_transfer).
-  const [paymentMethod, setPaymentMethod] = useState('card');
+  const [paymentMethod, setPaymentMethod] = useState(DEFAULT_PAYMENT_METHOD);
   // Once an offline order is recorded, hold its details so we can render the
   // transfer instructions instead of the checkout form.
   const [offlineOrder, setOfflineOrder] = useState(null);
@@ -290,7 +291,7 @@ export default function PaymentPlaceholder() {
 
       if (data.offline) {
         // Offline method: show the transfer instructions, don't redirect.
-        setOfflineOrder({ method: paymentMethod, amount: data.amount });
+        setOfflineOrder({ method: paymentMethod, amount: data.amount, applicationIds: data.applicationIds });
       } else if (data.url) {
         window.location.href = data.url;
       } else {
@@ -337,17 +338,7 @@ export default function PaymentPlaceholder() {
   if (offlineOrder) {
     const isBank = offlineOrder.method === 'bank_transfer';
     const isSubscription = isSubscriptionMethod(offlineOrder.method);
-    const rows = isSubscription ? [] : isBank
-      ? [
-          { label: t('payment.bankBeneficiary'), value: BANK_TRANSFER_DETAILS.beneficiary },
-          { label: t('payment.bankName'), value: BANK_TRANSFER_DETAILS.bankName },
-          { label: t('payment.bankIban'), value: BANK_TRANSFER_DETAILS.iban, copy: true },
-          { label: t('payment.bankSwift'), value: BANK_TRANSFER_DETAILS.swift, copy: true },
-        ]
-      : [
-          { label: t('checkout.cashPayee'), value: CASH_DETAILS.payee },
-          { label: t('checkout.cashContact'), value: CASH_DETAILS.contact, copy: true },
-        ];
+    const rows = isSubscription ? [] : offlineRows(offlineOrder.method, t);
 
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: '3vh 16px', minHeight: '85vh', background: 'linear-gradient(135deg, #f0f4ff 0%, #faf5ff 50%, #f0fdf4 100%)' }}>
@@ -399,6 +390,13 @@ export default function PaymentPlaceholder() {
                   </span>
                 </div>
               </div>}
+
+              {isBank && (
+                <>
+                  <p style={{ margin: '0 0 12px', fontSize: '0.82rem', color: '#475569', lineHeight: 1.5 }}>{t('payment.bankIntlNote', 'Paying from outside India? Email support@certify.cx for the SWIFT code before you send. Please write the reference above in your transfer.')}</p>
+                  <PaymentProofUpload applicationIds={offlineOrder.applicationIds?.length ? offlineOrder.applicationIds : [application.id]} />
+                </>
+              )}
 
               <div style={{ padding: '12px 14px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '10px', marginBottom: '20px', fontSize: '0.82rem', color: '#92400e', lineHeight: 1.5 }}>
                 {isSubscription ? t('payment.subscriptionConditions') : t('payment.awaitingVerificationNote')}

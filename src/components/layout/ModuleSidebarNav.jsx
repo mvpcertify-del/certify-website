@@ -1,11 +1,17 @@
-import { useMemo, useState } from 'react';
+import { createElement, useMemo, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Lock, Check } from 'lucide-react';
 import { SARA, ZONES, moduleForPath, moduleVisibleTo } from '../../config/sidebarModules';
+import { menuItemIcon } from '../../config/menuIcons';
 import './ModuleSidebar.css';
 
 const STORAGE_KEY = 'certifycx-menu-open';
+
+// The small icon in front of each page in the menu.
+function ItemIcon({ it }) {
+  return createElement(menuItemIcon(it), { size: 16, className: 'msb__item-icon', 'aria-hidden': 'true' });
+}
 
 function readOpen() {
   try {
@@ -183,6 +189,7 @@ export default function ModuleSidebarNav({ role, collapsed, onExpand, onNavigate
                   onClick={onNavigate}
                   className={({ isActive: a }) => `msb__item${a ? ' msb__item--active' : ''}`}
                 >
+                  <ItemIcon it={it} />
                   <span className="msb__item-label">{label(it)}</span>
                   {it.soon && <span className="msb__soon">{t('modules.soon', 'Soon')}</span>}
                 </NavLink>
@@ -261,6 +268,7 @@ export default function ModuleSidebarNav({ role, collapsed, onExpand, onNavigate
                     onClick={onNavigate}
                     className={({ isActive: a }) => `msb__item${a ? ' msb__item--active' : ''}`}
                   >
+                    <ItemIcon it={it} />
                     <span className="msb__item-label">{label(it)}</span>
                     {it.soon && <span className="msb__soon">{t('modules.soon', 'Soon')}</span>}
                   </NavLink>

@@ -1,3 +1,4 @@
+import { consumeAfterLogin } from '../../utils/afterLogin';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -59,7 +60,7 @@ function ProviderCallback() {
           return;
         }
       }
-      navigate(getRoleDashboard(user.role), { replace: true });
+      navigate(consumeAfterLogin() || getRoleDashboard(user.role), { replace: true });
     } else if (!loading && !user) {
       // OAuth failed or was cancelled
       navigate('/login', { replace: true });

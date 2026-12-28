@@ -146,7 +146,7 @@
 .msb__item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
   padding: 7px 10px;
   font-size: var(--font-size-sm);
@@ -158,7 +158,9 @@
 .msb__item:hover { background: var(--color-bg-surface); color: var(--color-text-primary); }
 .msb__item--active,
 .msb__item--active:hover { background: var(--color-accent-light); color: var(--color-accent); font-weight: 600; }
-.msb__item-label { min-width: 0; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
+.msb__item-label { min-width: 0; flex: 1; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
+.msb__item-icon { flex: none; opacity: 0.75; }
+.msb__item--active .msb__item-icon, .msb__item:hover .msb__item-icon { opacity: 1; }
 
 /* ---- Zones ---- */
 .msb__zone { display: flex; flex-direction: column; gap: 2px; }

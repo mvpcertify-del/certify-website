@@ -21,6 +21,7 @@ import { slugForWhopPlan, WHOP_PLANS } from '../src/utils/whopPlans.js';
 import { getRegionFromCountry } from '../src/utils/roles.js';
 import { sendVerificationEmail } from './_sendVerificationEmail.js';
 import { notifyAdmins } from './_notifyAdmins.js';
+import { APP_URL } from './_appUrl.js';
 import { verifyAdmin, verifySession } from './_verifyAdmin.js';
 import { issueInvoice, issueReceipt, signedUrlFor } from './_billing.js';
 
@@ -1382,11 +1383,98 @@ async function listBillingDocumentsHandler(req, res) {
     return res.status(200).json({
       invoices: await withUrls(invoices),
       receipts: await withUrls(receipts),
+      proofs: await proofsForOrder(applicationId),
     });
   } catch (err) {
     console.error('list-billing-documents error:', err);
     return res.status(500).json({ error: err.message || 'Could not load billing documents' });
   }
+}
+
+// ---- Bank transfer: the buyer uploads a screenshot / PDF of the transfer ----
+// Public on purpose (a guest buyer has no session yet). It is safe because the order id is a random UUID that only
+// the buyer was shown, only an order that is still waiting for a bank transfer accepts files, the type is checked
+// by its first bytes (not only by what the browser claims), and size and count are capped. Files go to the private
+// billing bucket and are shown to admins through short-lived signed links (list-billing-documents).
+const PROOF_BUCKET = 'billing-documents';
+const PROOF_MAX_BYTES = 3 * 1024 * 1024;
+const PROOF_MAX_PER_ORDER = 5;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function proofKind(buf) {
+  if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return { ext: 'jpg', type: 'image/jpeg' };
+  if (buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return { ext: 'png', type: 'image/png' };
+  if (buf.length > 12 && buf.subarray(0, 4).toString('latin1') === 'RIFF' && buf.subarray(8, 12).toString('latin1') === 'WEBP') return { ext: 'webp', type: 'image/webp' };
+  if (buf.length > 5 && buf.subarray(0, 5).toString('latin1') === '%PDF-') return { ext: 'pdf', type: 'application/pdf' };
+  return null;
+}
+
+async function uploadPaymentProofHandler(req, res) {
+  try {
+    const { applicationIds, applicationId, data } = req.body || {};
+    const ids = [...new Set((Array.isArray(applicationIds) ? applicationIds : [applicationId]).filter(Boolean).map(String))];
+    if (!ids.length || ids.length > 10 || !ids.every((i) => UUID_RE.test(i))) {
+      return res.status(400).json({ error: 'Missing order reference.' });
+    }
+    if (typeof data !== 'string' || !data) return res.status(400).json({ error: 'Please choose a file.' });
+    const buf = Buffer.from(data.replace(/^data:[^,]*,/, ''), 'base64');
+    if (!buf.length) return res.status(400).json({ error: 'Please choose a file.' });
+    if (buf.length > PROOF_MAX_BYTES) return res.status(413).json({ error: 'The file is too large. Please send a file under 3 MB.' });
+    const kind = proofKind(buf);
+    if (!kind) return res.status(400).json({ error: 'Please upload a screenshot (JPG, PNG, WEBP) or a PDF.' });
+
+    const { data: apps } = await supabaseAdmin
+      .from('applications')
+      .select('id, payment_method, payment_status, company_name, recommended_iso, total_amount')
+      .in('id', ids);
+    const ok = (apps || []).filter((a) => a.payment_method === 'bank_transfer' && a.payment_status === 'awaiting_verification');
+    if (!ok.length || ok.length !== ids.length) {
+      return res.status(404).json({ error: 'This order is not waiting for a bank transfer.' });
+    }
+
+    for (const a of ok) {
+      const { data: existing } = await supabaseAdmin.storage.from(PROOF_BUCKET).list(`payment-proofs/${a.id}`, { limit: 20 });
+      if ((existing?.length || 0) >= PROOF_MAX_PER_ORDER) {
+        return res.status(429).json({ error: 'You have already sent the maximum number of files for this order. Please email support@certify.cx.' });
+      }
+    }
+
+    const name = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}.${kind.ext}`;
+    for (const a of ok) {
+      const { error: upErr } = await supabaseAdmin.storage
+        .from(PROOF_BUCKET)
+        .upload(`payment-proofs/${a.id}/${name}`, buf, { contentType: kind.type, upsert: false });
+      if (upErr) {
+        console.error('payment proof upload failed:', upErr.message);
+        return res.status(500).json({ error: 'Could not save your file. Please try again.' });
+      }
+    }
+
+    const first = ok[0];
+    notifyAdmins(supabaseAdmin, {
+      title: 'Bank transfer proof received',
+      message: `A buyer sent proof of a bank transfer${first.company_name ? ` for ${first.company_name}` : ''} (${first.recommended_iso || 'order'}, $${first.total_amount}). Check your bank, then press Verify Payment.`,
+      details: [['Order', first.id]],
+      actionUrl: `${APP_URL}/admin/applications/${first.id}`,
+      actionLabel: 'Check the payment',
+    }).catch(() => {});
+
+    return res.status(200).json({ ok: true });
+  } catch (err) {
+    console.error('upload-payment-proof error:', err);
+    return res.status(500).json({ error: 'Could not save your file. Please try again.' });
+  }
+}
+
+// Admin helper: the proofs sent for one order, each with a short-lived signed link.
+async function proofsForOrder(applicationId) {
+  if (!applicationId) return [];
+  const { data: files } = await supabaseAdmin.storage.from(PROOF_BUCKET).list(`payment-proofs/${applicationId}`, { limit: 20, sortBy: { column: 'created_at', order: 'desc' } });
+  return Promise.all((files || []).filter((f) => f.name && !f.name.startsWith('.')).map(async (f) => ({
+    name: f.name,
+    created_at: f.created_at || null,
+    url: await signedUrlFor(supabaseAdmin, `payment-proofs/${applicationId}/${f.name}`, 600),
+  })));
 }
 
 // Values accepted by the applications.payment_status / payment_method CHECK
@@ -1719,6 +1807,10 @@ export default async function handler(req, res) {
   if (req.body?.action === 'issue-receipt') {
     return issueReceiptHandler(req, res);
   }
+  // Public: the buyer uploads a screenshot / PDF of their bank transfer.
+  if (req.body?.action === 'upload-payment-proof') {
+    return uploadPaymentProofHandler(req, res);
+  }
   if (req.body?.action === 'list-billing-documents') {
     return listBillingDocumentsHandler(req, res);
   }
@@ -1915,6 +2007,7 @@ export default async function handler(req, res) {
         offline: true,
         paymentMethod,
         amount: finalPrice,
+        applicationIds: updated,
         appliedDiscountAmount: discountAmount,
       });
     }

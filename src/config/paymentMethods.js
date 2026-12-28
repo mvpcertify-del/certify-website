@@ -27,14 +27,21 @@
 // separate DB-constraint whitelist (PAYMENT_METHOD_VALUES, for editing an
 // EXISTING order) deliberately still accepts 'cash' for that reason — only
 // the ability to choose it as a NEW order goes away.
+// Card payment (processed by Whop) is OFF since 28 Dec 2026: the Whop account was deleted (client). While it is
+// off, the card option is not offered and api/checkout.js rejects it (it validates against this list). Turn it
+// back on only after a new card gateway is connected.
+export const CARD_PAYMENTS_ENABLED = false;
+
+const CARD_METHOD = {
+  id: 'card',
+  type: 'online',
+  icon: 'CreditCard',
+  labelKey: 'payment.methodCard',
+  descKey: 'payment.methodCardDesc',
+};
+
 export const PAYMENT_METHODS = [
-  {
-    id: 'card',
-    type: 'online',
-    icon: 'CreditCard',
-    labelKey: 'payment.methodCard',
-    descKey: 'payment.methodCardDesc',
-  },
+  ...(CARD_PAYMENTS_ENABLED ? [CARD_METHOD] : []),
   {
     id: 'bank_transfer',
     type: 'offline',
@@ -55,6 +62,9 @@ export const PAYMENT_METHODS = [
     descKey: 'payment.methodSubscriptionDesc',
   },
 ];
+
+// The method pre-selected at checkout: the first one offered (bank transfer while card is off).
+export const DEFAULT_PAYMENT_METHOD = PAYMENT_METHODS[0].id;
 
 // Number of monthly instalments in the subscription option.
 export const SUBSCRIPTION_MONTHS = 12;
@@ -81,15 +91,18 @@ export function isOfflineMethod(id) {
 // -------------------------------------------------------
 // Offline payment details shown to the buyer.
 //
-// TODO(client): replace these placeholders with the real beneficiary
-// account details before going live. The IBAN and cash-office contact were
-// not provided yet (client wrote "IBAN xxxxxxxxxxxxxxxxx").
+// Real account (client, 28 Dec 2026, from a handwritten note): Certify International OPC Private Limited, India,
+// State Bank of India (the bank is read from the IFSC prefix SBIN). Account number, IFSC and MICR are shown to
+// buyers. The CIF, TAN and PAN on the same note are internal and are NOT shown.
+// The note has no SWIFT/BIC: buyers outside India are told to email support for it (see the transfer note).
 // -------------------------------------------------------
 export const BANK_TRANSFER_DETAILS = {
-  beneficiary: 'Certify CX FZ-LLC',          // TODO: confirm legal beneficiary name
-  bankName: 'XXXX Bank',                      // TODO
-  iban: 'XXXX XXXX XXXX XXXX XXXX XX',        // TODO: real IBAN
-  swift: 'XXXXXXXX',                          // TODO: SWIFT/BIC
+  beneficiary: 'Certify International OPC Private Limited',
+  bankName: 'State Bank of India',
+  accountNumber: '00000045656216034',
+  ifsc: 'SBIN0000489',
+  micr: '400002094',
+  address: 'Shop No 2, Classic CHSL, Shams Masjid Road, Naya Nagar, Mira Road East, 401107, India',
   currency: 'USD',
 };
 

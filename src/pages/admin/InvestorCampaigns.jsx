@@ -14,7 +14,7 @@ import DataTable from '../../components/ui/DataTable';
 // landed in spam/junk for a given recipient. No sender-side signal exists for
 // that anywhere — bounced/complained are the real, trackable proxy for
 // deliverability health. Said plainly in the UI rather than left unexplained.
-export default function InvestorCampaigns() {
+export default function InvestorCampaigns({ focusId = null }) {
   const { t } = useTranslation();
 
   const [campaigns, setCampaigns] = useState([]);
@@ -53,6 +53,18 @@ export default function InvestorCampaigns() {
   // setState, not this effect body directly.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { load(); }, [load]);
+
+  // Coming from the email link (?campaign=<id>): once the list has loaded, open that campaign straight away,
+  // a draft in the editor (to review, edit and Send), a sent one in its report. Runs once per id.
+  const [openedFocus, setOpenedFocus] = useState(null);
+  useEffect(() => {
+    if (!focusId || loading || openedFocus === focusId) return;
+    const c = campaigns.find((x) => String(x.id) === String(focusId));
+    setOpenedFocus(focusId);
+    if (!c) { setError(t('investorCampaigns.focusNotFound', 'That campaign could not be found. It may have been deleted.')); return; }
+    if (c.sent_at) openDetail(c); else openCompose(c);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusId, loading, campaigns, openedFocus]);
 
   const openCompose = (campaign = null) => {
     setError('');

@@ -472,6 +472,9 @@ async function handleInvestorCampaignDraftCron(req, res) {
   await notifyAdmins(supabaseAdmin, {
     title: 'New investor campaign draft ready for review',
     message: `This week's AI-drafted investor update ("${campaign.subject}") is waiting in Investors -> Campaigns. Nothing is sent until you review and press Send.`,
+    // The button opens this very draft (Investors > Campaigns), not the general dashboard.
+    actionUrl: `${APP_URL}/admin/investors?tab=campaigns&campaign=${encodeURIComponent(campaign.id)}`,
+    actionLabel: 'Review campaign draft',
   });
 
   return res.status(200).json({ success: true, campaignId: campaign.id });

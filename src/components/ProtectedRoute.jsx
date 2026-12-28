@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { canAccessRoute, hasPermission, hasAnyPermission, PERMISSIONS, ROLES } from '../utils/roles';
 import { Loader2, ShieldX } from 'lucide-react';
+import { rememberAfterLogin } from '../utils/afterLogin';
 import './ProtectedRoute.css';
 
 /**
@@ -54,6 +55,8 @@ export default function ProtectedRoute({
 
   // ---- Not authenticated → redirect to login ----
   if (!isAuthenticated) {
+    // Keep the whole address (with ?query) so signing in brings the person back to this exact page.
+    rememberAfterLogin(location.pathname + location.search);
     return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
 

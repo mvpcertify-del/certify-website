@@ -407,7 +407,7 @@ export const ZONES = [
       },
       {
         id: 'operations_crm',
-        label: 'Operations CRM',
+        label: 'Operations SRM',
         icon: Shield,
         items: [
           { id: 'ocrm_providers', label: 'Provider CRM', path: '/crm/providers' },

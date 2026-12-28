@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import DataTable from '../../components/ui/DataTable';
 import Modal from '../../components/ui/Modal';
@@ -98,7 +99,9 @@ export default function AdminInvestors() {
   // bulk-email the register, with per-recipient tracking). A tab rather than
   // a separate route/sidebar entry, so there's one place to go to work the
   // investors list either way.
-  const [view, setView] = useState('funds');
+  // ?tab=campaigns opens the Campaigns tab directly (the link in the "draft ready for review" email).
+  const [searchParams] = useSearchParams();
+  const [view, setView] = useState(searchParams.get('tab') === 'campaigns' ? 'campaigns' : 'funds');
 
   const [items, setItems] = useState([]);
   const [fetching, setFetching] = useState(false);
@@ -537,7 +540,7 @@ export default function AdminInvestors() {
       </div>
 
       {view === 'campaigns' ? (
-        <InvestorCampaigns />
+        <InvestorCampaigns focusId={searchParams.get('campaign')} />
       ) : (
         <>
       <DashboardBoxes boxes={boxes} loading={fetching} />

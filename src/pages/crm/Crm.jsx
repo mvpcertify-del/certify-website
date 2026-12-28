@@ -37,13 +37,13 @@ export default function Crm() {
   return (
     <div className="page-container crm">
       <header>
-        <h1 className="page-title">{ops ? 'Operations CRM' : 'Sales CRM'}</h1>
+        <h1 className="page-title">{ops ? 'Operations SRM' : 'Sales CRM'}</h1>
         <p className="page-subtitle">{ops ? 'Certification Bodies, auditors and other providers. Kept apart from the customer pipeline.' : 'From website visitor to lead, opportunity and customer.'}</p>
       </header>
       <nav className="crm__tabs" aria-label="CRM sections">
         <NavLink to="/crm" end>Dashboard</NavLink>
         {SALES_TABS.filter((k) => !SECTIONS[k].adminOnly || user?.role === ROLES.SUPER_ADMIN).map((k) => <NavLink key={k} to={`/crm/${k}`}>{SECTIONS[k].title}</NavLink>)}
-        <NavLink to="/crm/providers" className="crm__ops">Operations CRM</NavLink>
+        <NavLink to="/crm/providers" className="crm__ops">Operations SRM</NavLink>
       </nav>
       {key === 'dashboard' ? <CrmDashboard user={user} /> : <CrmList key={key} name={key} cfg={SECTIONS[key]} user={user} />}
     </div>

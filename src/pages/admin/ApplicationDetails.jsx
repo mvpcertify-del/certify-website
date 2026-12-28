@@ -212,6 +212,8 @@ export default function ApplicationDetails() {
 
   // --- Billing (admin only) ---
   const [invoices, setInvoices] = useState([]);
+  // Bank-transfer proofs (screenshots / PDFs) the buyer uploaded, each with a short-lived signed link.
+  const [proofs, setProofs] = useState([]);
   const [receipts, setReceipts] = useState([]);
   const [billingLoading, setBillingLoading] = useState(false);
   const [billingError, setBillingError] = useState('');
@@ -314,6 +316,7 @@ export default function ApplicationDetails() {
       });
       setInvoices(data.invoices || []);
       setReceipts(data.receipts || []);
+      setProofs(data.proofs || []);
     } catch (err) {
       console.error('Error loading billing documents', err);
       setBillingError(err.message || t('billing.loadFailed'));
@@ -856,6 +859,24 @@ export default function ApplicationDetails() {
               </div></div>
             )}
           </div>
+          {canAssign && application.payment_method === 'bank_transfer' && (
+            <div style={{ marginTop: 12, padding: '10px 12px', border: '1px solid #e2e8f0', borderRadius: 10, fontSize: '0.85rem' }}>
+              <strong>{t('admin.paymentProofTitle', 'Payment proof from the buyer')}</strong>
+              {proofs.length === 0 ? (
+                <p style={{ margin: '4px 0 0', color: '#64748b' }}>{t('admin.paymentProofNone', 'Nothing uploaded yet.')}</p>
+              ) : (
+                <ul style={{ margin: '6px 0 0', paddingInlineStart: 18 }}>
+                  {proofs.map((pf, i) => (
+                    <li key={pf.name}>
+                      <a href={pf.url} target="_blank" rel="noopener noreferrer">
+                        {t('admin.paymentProofFile', 'Proof')} {proofs.length - i}{pf.created_at ? ` (${new Date(pf.created_at).toLocaleString()})` : ''}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
           {canAssign && application.payment_status === 'awaiting_verification' && (
             <button
               onClick={handleVerifyPayment}

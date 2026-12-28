@@ -13,7 +13,9 @@ import { DASHBOARD_URL } from './_appUrl.js';
 // `details` is an optional [label, value] list shown as a summary box in the
 // email (see adminAlertEmail). The in-app notification stays a single line —
 // the notifications table has no room for structured fields.
-export async function notifyAdmins(supabaseAdmin, { title, message, region = null, details = [] }) {
+// `actionUrl` / `actionLabel` (optional): where the email button goes. Default is the dashboard; pass a
+// deep link when the alert is about one specific thing (e.g. an investor campaign draft to review).
+export async function notifyAdmins(supabaseAdmin, { title, message, region = null, details = [], actionUrl = DASHBOARD_URL, actionLabel }) {
   try {
     const { data: admins } = await supabaseAdmin
       .from('profiles')
@@ -38,7 +40,8 @@ export async function notifyAdmins(supabaseAdmin, { title, message, region = nul
       title,
       message,
       details,
-      actionUrl: DASHBOARD_URL,
+      actionUrl,
+      actionLabel,
     });
     await Promise.all(
       targets

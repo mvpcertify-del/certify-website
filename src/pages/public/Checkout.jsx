@@ -17,9 +17,11 @@ import {
   getComplianceBySlug, COMPLIANCE_SERVICE_LIST,
 } from '../../utils/complianceServices';
 import {
-  PAYMENT_METHODS, isOfflineMethod, BANK_TRANSFER_DETAILS, CASH_DETAILS,
+  PAYMENT_METHODS, DEFAULT_PAYMENT_METHOD, isOfflineMethod,
   isSubscriptionMethod, SUBSCRIPTION_MONTHS,
 } from '../../config/paymentMethods';
+import { offlineRows as bankRows } from '../../components/payment/bankRows';
+import PaymentProofUpload from '../../components/payment/PaymentProofUpload';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import BrandLogo from '../../components/ui/BrandLogo';
 import BackButton from '../../components/ui/BackButton';
@@ -171,7 +173,7 @@ function CheckoutForm() {
   );
 
   const [form, setForm] = useState({ name: '', email: '', company: '', phone: '', country: '' });
-  const [paymentMethod, setPaymentMethod] = useState('card');
+  const [paymentMethod, setPaymentMethod] = useState(DEFAULT_PAYMENT_METHOD);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState('');
   const [offlineOrder, setOfflineOrder] = useState(null);
@@ -278,18 +280,7 @@ function CheckoutForm() {
 
   // Bank/cash beneficiary details, shown both in the on-select popup and on the
   // post-order confirmation screen. Single source so the two never drift.
-  const offlineRows = (method) =>
-    method === 'bank_transfer'
-      ? [
-          { label: t('payment.bankBeneficiary'), value: BANK_TRANSFER_DETAILS.beneficiary },
-          { label: t('payment.bankName'), value: BANK_TRANSFER_DETAILS.bankName },
-          { label: t('payment.bankIban'), value: BANK_TRANSFER_DETAILS.iban, copy: true },
-          { label: t('payment.bankSwift'), value: BANK_TRANSFER_DETAILS.swift, copy: true },
-        ]
-      : [
-          { label: t('checkout.cashPayee'), value: CASH_DETAILS.payee },
-          { label: t('checkout.cashContact'), value: CASH_DETAILS.contact, copy: true },
-        ];
+  const offlineRows = (method) => bankRows(method, t);
 
   // The client asked for a popup with the bank details the moment Bank Transfer
   // (or Cash) is chosen. `detailsFor` holds the method whose details are shown;
@@ -432,6 +423,12 @@ function CheckoutForm() {
               </div>
             </div>
             {!isBank && <p className="checkout__note">{t('checkout.cashInstructions')}</p>}
+            {isBank && (
+              <>
+                <p className="checkout__note">{t('payment.bankIntlNote', 'Paying from outside India? Email support@certify.cx for the SWIFT code before you send. Please write the reference above in your transfer.')}</p>
+                <PaymentProofUpload applicationIds={[offlineOrder.orderId]} />
+              </>
+            )}
             <Link to="/" className="checkout__ghost-btn">{t('checkout.backHome')}</Link>
           </div>
         </div>

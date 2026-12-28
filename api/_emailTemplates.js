@@ -346,7 +346,7 @@ export function renewalReminderEmail({ name, companyName, isoStandard, certifica
 // not tell an admin what kind of account it is or which country it belongs to —
 // the two things that decide who has to act on it. Falsy values drop out, so a
 // caller can pass optional fields without conditionals.
-export function adminAlertEmail({ title, message, actionUrl, details = [] }) {
+export function adminAlertEmail({ title, message, actionUrl, actionLabel, details = [] }) {
   const subject = `[${BRAND_TEXT}] ${title}`;
   // title/message/details can carry user-supplied text (consultation form,
   // guest contact details, a self-chosen company name) — escape every one of
@@ -363,7 +363,7 @@ export function adminAlertEmail({ title, message, actionUrl, details = [] }) {
       ${heading(escapeHtml(title))}
       ${body(escapeHtml(message))}
       ${detailsBox(detailRows)}
-      ${actionUrl ? `<p style="margin:0 0 28px;">${button(actionUrl, 'Open dashboard')}</p>` : ''}
+      ${actionUrl ? `<p style="margin:0 0 28px;">${button(actionUrl, actionLabel || 'Open dashboard')}</p>` : ''}
       ${muted(`You're receiving this because you're an administrator on ${BRAND_TEXT}.`)}`,
   });
   const detailText = kept.length

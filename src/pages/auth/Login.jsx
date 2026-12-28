@@ -8,6 +8,7 @@ import { Input, Button } from '../../components/ui/FormElements';
 import { AlertCircle, ArrowLeft, Eye, EyeOff, MailCheck, ClipboardPaste } from 'lucide-react';
 import { ROLES } from '../../utils/roles';
 import { PENDING_CHECKOUT_KEY } from '../public/StartCheckout';
+import { consumeAfterLogin } from '../../utils/afterLogin';
 import {
   LOGIN_OTP_ENABLED, OTP_RESEND_SECONDS, OTP_MAX_LENGTH, isValidOtp, normalizeOtp,
 } from '../../config/loginMode';
@@ -90,7 +91,9 @@ export default function Login() {
           return;
         }
       }
-      navigate(getRoleDashboard(user.role));
+      // Came here from a link to a protected page (e.g. an email button)? Go back to that page.
+      const back = consumeAfterLogin();
+      navigate(back || getRoleDashboard(user.role));
     }
   }, [authLoading, user, navigate, getRoleDashboard]);
 
