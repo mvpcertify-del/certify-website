@@ -793,6 +793,17 @@
     "registerAs": "{{type}} के रूप में पंजीकरण करें",
     "alreadyHaveAccount": "पहले से खाता है? साइन इन करें"
   },
+  "bulk": {
+    "selected": "{{count}} चुने गए",
+    "selectAll": "सभी चुनें ({{count}})",
+    "deselectAll": "सभी का चयन हटाएं",
+    "activate": "चुने हुए सक्रिय करें",
+    "deactivate": "चुने हुए निष्क्रिय करें",
+    "delete": "चुने हुए हटाएं",
+    "confirmDelete": "{{count}} चुने हुए खाते स्थायी रूप से हटाएं? इसे वापस नहीं किया जा सकता।",
+    "confirmDeactivate": "{{count}} चुने हुए खाते निष्क्रिय करें?",
+    "result": "{{ok}} पूरे, {{failed}} विफल।"
+  },
   "admin": {
     "userManagement": "उपयोगकर्ता प्रबंधन",
     "userManagementDesc": "प्लेटफ़ॉर्म उपयोगकर्ता बनाएं और प्रबंधित करें",

@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Gift, RefreshCw, Search, AlertCircle, CheckCircle, List, FileText } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import BulkBar from '../../components/ui/BulkBar';
+import { useBulkSelection } from '../../components/ui/bulkSelection';
 import { apiPost } from '../../lib/apiClient';
 import { Button, Input } from '../../components/ui/FormElements';
 import NameFields from '../../components/ui/NameFields';
@@ -102,6 +104,15 @@ export default function AdminReferralPartners() {
   // The summary describes what is on screen, so it follows the search filter —
   // a total that ignored the filter would read as the platform-wide figure and
   // be quietly wrong the moment an admin typed anything.
+  // Tick boxes + bulk actions (Super Admin).
+  const bulkGetId = useCallback((p) => p.profile_id, []);
+  const bulkCanSelect = useCallback(() => isSuperAdmin, [isSuperAdmin]);
+  const bulk = useBulkSelection(filtered, bulkGetId, bulkCanSelect);
+  const onBulkDone = (action, ids) => {
+    if (action === 'delete') setPartners((prev) => prev.filter((x) => !ids.includes(x.profile_id)));
+    else setPartners((prev) => prev.map((x) => (ids.includes(x.profile_id) ? { ...x, is_active: action === 'activate' } : x)));
+  };
+
   const summary = useMemo(() => filtered.reduce((acc, p) => ({
     total: acc.total + 1,
     converted: acc.converted + (Number(p.converted) || 0),
@@ -383,6 +394,7 @@ export default function AdminReferralPartners() {
         </div>
       ) : (
         <div className="adref__table-wrap">
+          {isSuperAdmin && <BulkBar selection={bulk} onDone={onBulkDone} onMessage={(m, isErr) => (isErr ? setError(m) : setSuccess(m))} />}
           <table className="adref__table">
             <thead>
               {/* Actions lead, ahead of the partner's name (client, 12 Aug).
@@ -393,6 +405,12 @@ export default function AdminReferralPartners() {
                   the order is moved here to match what DataTable now does for
                   every other list. */}
               <tr>
+                {isSuperAdmin && (
+                  <th style={{ width: 36 }}>
+                    <input type="checkbox" aria-label="Select all" checked={bulk.allChecked}
+                      ref={(el) => { if (el) el.indeterminate = bulk.someChecked; }} onChange={bulk.toggleAll} />
+                  </th>
+                )}
                 <th className="adref__actions-col">{t('dashboard.action')}</th>
                 <th>{t('adminReferralPartners.colPartner')}</th>
                 <th>{t('adminReferralPartners.colCountry')}</th>
@@ -410,6 +428,11 @@ export default function AdminReferralPartners() {
             <tbody>
               {filtered.map((p) => (
                 <tr key={p.profile_id}>
+                  {isSuperAdmin && (
+                    <td>
+                      <input type="checkbox" aria-label="Select row" checked={bulk.selected.has(p.profile_id)} onChange={() => bulk.toggle(p)} />
+                    </td>
+                  )}
                   <td className="adref__actions">
                     {/* View is available to every admin who can reach the list;
                         only the Super Admin gets the three write actions, the

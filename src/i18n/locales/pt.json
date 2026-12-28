@@ -793,6 +793,17 @@
     "registerAs": "Cadastrar-se como {{type}}",
     "alreadyHaveAccount": "Já tem uma conta? Entre"
   },
+  "bulk": {
+    "selected": "{{count}} selecionadas",
+    "selectAll": "Selecionar tudo ({{count}})",
+    "deselectAll": "Desmarcar tudo",
+    "activate": "Ativar selecionadas",
+    "deactivate": "Desativar selecionadas",
+    "delete": "Excluir selecionadas",
+    "confirmDelete": "Excluir {{count}} contas selecionadas permanentemente? Não pode ser desfeito.",
+    "confirmDeactivate": "Desativar {{count}} contas selecionadas?",
+    "result": "{{ok}} concluídas, {{failed}} com falha."
+  },
   "admin": {
     "userManagement": "Gestão de Usuários",
     "userManagementDesc": "Crie e gerencie os usuários da plataforma",

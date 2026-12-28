@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input, Button } from '../../components/ui/FormElements';
 import Modal from '../../components/ui/Modal';
 import DataTable from '../../components/ui/DataTable';
+import BulkBar from '../../components/ui/BulkBar';
+import { useBulkSelection } from '../../components/ui/bulkSelection';
 import StatusBadge from '../../components/ui/StatusBadge';
 import RowActions from '../../components/ui/RowActions';
 import DetailModal from '../../components/ui/DetailModal';
@@ -63,6 +65,14 @@ export default function AdminCompanies() {
   const filtered = countryFilter.trim() && !isRegionalAdmin
     ? companies.filter(c => (c.country || '').toLowerCase().includes(countryFilter.trim().toLowerCase()))
     : companies;
+
+  // Tick boxes + bulk actions (Super Admin). Your own account and other Super Admins can never be ticked.
+  const bulkCanSelect = useCallback((r) => isSuperAdmin && r.id !== user?.id && r.role !== ROLES.SUPER_ADMIN, [isSuperAdmin, user?.id]);
+  const bulk = useBulkSelection(filtered, undefined, bulkCanSelect);
+  const onBulkDone = (action, ids) => {
+    if (action === 'delete') setCompanies((prev) => prev.filter((r) => !ids.includes(r.id)));
+    else setCompanies((prev) => prev.map((r) => (ids.includes(r.id) ? { ...r, is_active: action === 'activate' } : r)));
+  };
 
   // --- Create Client ---
   const handleCreateClient = async (e) => {
@@ -263,7 +273,10 @@ export default function AdminCompanies() {
       {loading ? (
         <p>{t('admin.loadingCompanies')}</p>
       ) : (
-        <DataTable columns={columns} data={filtered} emptyMessage={t('admin.noCompaniesFound')} />
+        <>
+          {isSuperAdmin && <BulkBar selection={bulk} onDone={onBulkDone} onMessage={(m, isErr) => (isErr ? setError(m) : setSuccess(m))} />}
+          <DataTable columns={columns} data={filtered} emptyMessage={t('admin.noCompaniesFound')} selection={isSuperAdmin ? bulk : undefined} />
+        </>
       )}
 
       {/* Create Client Modal */}

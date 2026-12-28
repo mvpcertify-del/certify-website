@@ -824,6 +824,17 @@
     "registerAs": "التسجيل كـ {{type}}",
     "alreadyHaveAccount": "لديك حساب بالفعل؟ سجّل الدخول"
   },
+  "bulk": {
+    "selected": "تم تحديد {{count}}",
+    "selectAll": "تحديد الكل ({{count}})",
+    "deselectAll": "إلغاء تحديد الكل",
+    "activate": "تفعيل المحدد",
+    "deactivate": "تعطيل المحدد",
+    "delete": "حذف المحدد",
+    "confirmDelete": "حذف {{count}} حسابًا محددًا نهائيًا؟ لا يمكن التراجع.",
+    "confirmDeactivate": "تعطيل {{count}} حسابًا محددًا؟",
+    "result": "تم {{ok}}، وفشل {{failed}}."
+  },
   "admin": {
     "userManagement": "إدارة المستخدمين",
     "userManagementDesc": "إنشاء وإدارة مستخدمي المنصة",

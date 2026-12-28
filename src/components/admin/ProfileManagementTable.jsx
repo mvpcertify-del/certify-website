@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import DataTable from '../ui/DataTable';
+import BulkBar from '../ui/BulkBar';
+import { useBulkSelection } from '../ui/bulkSelection';
 import StatusBadge from '../ui/StatusBadge';
 import RowActions from '../ui/RowActions';
 import Modal from '../ui/Modal';
@@ -214,6 +216,14 @@ export default function ProfileManagementTable({
   const filtered = countryFilter.trim()
     ? items.filter(i => (i.country || '').toLowerCase().includes(countryFilter.trim().toLowerCase()))
     : items;
+
+  // Tick boxes + bulk actions (Super Admin). Your own account and other Super Admins can never be ticked.
+  const bulkCanSelect = useCallback((r) => isSuperAdmin && r.id !== user?.id && r.role !== ROLES.SUPER_ADMIN, [isSuperAdmin, user?.id]);
+  const bulk = useBulkSelection(filtered, undefined, bulkCanSelect);
+  const onBulkDone = (action, ids) => {
+    if (action === 'delete') setItems((prev) => prev.filter((r) => !ids.includes(r.id)));
+    else setItems((prev) => prev.map((r) => (ids.includes(r.id) ? { ...r, is_active: action === 'activate' } : r)));
+  };
 
   const rowName = (row) => row.full_name || row.company_name || row.email || '';
 
@@ -684,7 +694,10 @@ export default function ProfileManagementTable({
       {loading ? (
         <p>{loadingText}</p>
       ) : (
-        <DataTable columns={allColumns} data={filtered} emptyMessage={emptyText} />
+        <>
+          {isSuperAdmin && <BulkBar selection={bulk} onDone={onBulkDone} onMessage={(m, isErr) => (isErr ? setError(m) : setSuccess(m))} />}
+          <DataTable columns={allColumns} data={filtered} emptyMessage={emptyText} selection={isSuperAdmin ? bulk : undefined} />
+        </>
       )}
 
       <Modal isOpen={showEdit} onClose={() => setShowEdit(false)} title={t('common.edit')}>

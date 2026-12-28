@@ -793,6 +793,17 @@
     "registerAs": "注册为{{type}}",
     "alreadyHaveAccount": "已有账户？立即登录"
   },
+  "bulk": {
+    "selected": "已选择 {{count}} 个",
+    "selectAll": "全选（{{count}}）",
+    "deselectAll": "取消全选",
+    "activate": "启用所选",
+    "deactivate": "停用所选",
+    "delete": "删除所选",
+    "confirmDelete": "永久删除所选 {{count}} 个账户？此操作无法撤销。",
+    "confirmDeactivate": "停用所选 {{count}} 个账户？",
+    "result": "完成 {{ok}} 个，失败 {{failed}} 个。"
+  },
   "admin": {
     "userManagement": "用户管理",
     "userManagementDesc": "创建和管理平台用户",

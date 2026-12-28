@@ -793,6 +793,17 @@
     "registerAs": "Als {{type}} registrieren",
     "alreadyHaveAccount": "Sie haben bereits ein Konto? Anmelden"
   },
+  "bulk": {
+    "selected": "{{count}} ausgewählt",
+    "selectAll": "Alle auswählen ({{count}})",
+    "deselectAll": "Auswahl aufheben",
+    "activate": "Ausgewählte aktivieren",
+    "deactivate": "Ausgewählte deaktivieren",
+    "delete": "Ausgewählte löschen",
+    "confirmDelete": "{{count}} ausgewählte Konten endgültig löschen? Das kann nicht rückgängig gemacht werden.",
+    "confirmDeactivate": "{{count}} ausgewählte Konten deaktivieren?",
+    "result": "{{ok}} erledigt, {{failed}} fehlgeschlagen."
+  },
   "admin": {
     "userManagement": "Benutzerverwaltung",
     "userManagementDesc": "Plattformbenutzer erstellen und verwalten",

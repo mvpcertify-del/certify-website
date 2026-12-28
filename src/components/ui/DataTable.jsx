@@ -25,7 +25,8 @@ function orderColumns(columns) {
   return [list[actionsIndex], ...list.slice(0, actionsIndex), ...list.slice(actionsIndex + 1)];
 }
 
-export default function DataTable({ columns, data, onRowClick, emptyMessage = 'No data available' }) {
+// `selection` (from useBulkSelection) adds a tick-box column; its header box selects or deselects everything.
+export default function DataTable({ columns, data, onRowClick, emptyMessage = 'No data available', selection }) {
   if (!data || data.length === 0) {
     return (
       <div className="data-table__empty">
@@ -41,6 +42,12 @@ export default function DataTable({ columns, data, onRowClick, emptyMessage = 'N
       <table className="data-table">
         <thead>
           <tr>
+            {selection && (
+              <th className="data-table__th" style={{ width: 36 }}>
+                <input type="checkbox" aria-label="Select all" checked={selection.allChecked}
+                  ref={(el) => { if (el) el.indeterminate = selection.someChecked; }} onChange={selection.toggleAll} />
+              </th>
+            )}
             {orderedColumns.map((col) => (
               <th
                 key={col.key}
@@ -59,6 +66,13 @@ export default function DataTable({ columns, data, onRowClick, emptyMessage = 'N
               className={`data-table__row ${onRowClick ? 'data-table__row--clickable' : ''}`}
               onClick={() => onRowClick && onRowClick(row)}
             >
+              {selection && (
+                <td className="data-table__td" onClick={(e) => e.stopPropagation()}>
+                  {selection.canSelect(row)
+                    ? <input type="checkbox" aria-label="Select row" checked={selection.selected.has(selection.getId(row))} onChange={() => selection.toggle(row)} />
+                    : null}
+                </td>
+              )}
               {orderedColumns.map((col) => (
                 <td
                   key={col.key}

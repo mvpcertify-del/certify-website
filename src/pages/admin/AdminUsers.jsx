@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
@@ -6,6 +6,8 @@ import { Input, Select, Button } from '../../components/ui/FormElements';
 import NameFields from '../../components/ui/NameFields';
 import Modal from '../../components/ui/Modal';
 import DataTable from '../../components/ui/DataTable';
+import BulkBar from '../../components/ui/BulkBar';
+import { useBulkSelection } from '../../components/ui/bulkSelection';
 import StatusBadge from '../../components/ui/StatusBadge';
 import { ROLES, ROLE_LABELS, getCreatableRoles, getDisplayRoleLabel } from '../../utils/roles';
 import { STAKEHOLDER_TYPES, getStakeholderCopy } from '../../utils/stakeholderTypes';
@@ -68,6 +70,14 @@ export default function AdminUsers() {
   const isRegionalAdmin = user?.role === ROLES.REGIONAL_ADMIN;
   // Activate/Deactivate + Delete are Super-Admin-only (server enforces this too).
   const isSuperAdmin = user?.role === ROLES.SUPER_ADMIN;
+  const shownUsers = stakeholderFilter ? users.filter((u) => u.stakeholder_type === stakeholderFilter) : users;
+  // Tick boxes + bulk actions (Super Admin). Your own account and other Super Admins can never be ticked.
+  const bulkCanSelect = useCallback((r) => isSuperAdmin && r.id !== user?.id && r.role !== ROLES.SUPER_ADMIN, [isSuperAdmin, user?.id]);
+  const bulk = useBulkSelection(shownUsers, undefined, bulkCanSelect);
+  const onBulkDone = (action, ids) => {
+    if (action === 'delete') setUsers((prev) => prev.filter((r) => !ids.includes(r.id)));
+    else setUsers((prev) => prev.map((r) => (ids.includes(r.id) ? { ...r, is_active: action === 'activate' } : r)));
+  };
 
   useEffect(() => {
     fetchUsers();
@@ -363,11 +373,15 @@ export default function AdminUsers() {
       {fetchingUsers ? (
         <p>{t('admin.loadingUsers')}</p>
       ) : (
-        <DataTable
-          columns={columns}
-          data={stakeholderFilter ? users.filter(u => u.stakeholder_type === stakeholderFilter) : users}
-          emptyMessage={t('admin.noUsersFound')}
-        />
+        <>
+          {isSuperAdmin && <BulkBar selection={bulk} onDone={onBulkDone} onMessage={(m, isErr) => (isErr ? setError(m) : setSuccess(m))} />}
+          <DataTable
+            columns={columns}
+            data={shownUsers}
+            emptyMessage={t('admin.noUsersFound')}
+            selection={isSuperAdmin ? bulk : undefined}
+          />
+        </>
       )}
 
       {/* Create User Modal */}

@@ -793,6 +793,17 @@
     "registerAs": "S'inscrire en tant que {{type}}",
     "alreadyHaveAccount": "Vous avez déjà un compte ? Connectez-vous"
   },
+  "bulk": {
+    "selected": "{{count}} sélectionnés",
+    "selectAll": "Tout sélectionner ({{count}})",
+    "deselectAll": "Tout désélectionner",
+    "activate": "Activer la sélection",
+    "deactivate": "Désactiver la sélection",
+    "delete": "Supprimer la sélection",
+    "confirmDelete": "Supprimer définitivement {{count}} comptes sélectionnés ? Action irréversible.",
+    "confirmDeactivate": "Désactiver {{count}} comptes sélectionnés ?",
+    "result": "{{ok}} réussis, {{failed}} échoués."
+  },
   "admin": {
     "userManagement": "Gestion des utilisateurs",
     "userManagementDesc": "Créez et gérez les utilisateurs de la plateforme",

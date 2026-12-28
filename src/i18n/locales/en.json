@@ -834,6 +834,17 @@
     "registerAs": "Register as {{type}}",
     "alreadyHaveAccount": "Already have an account? Sign In"
   },
+  "bulk": {
+    "selected": "{{count}} selected",
+    "selectAll": "Select all ({{count}})",
+    "deselectAll": "Deselect all",
+    "activate": "Activate selected",
+    "deactivate": "Deactivate selected",
+    "delete": "Delete selected",
+    "confirmDelete": "Delete {{count}} selected accounts permanently? This cannot be undone.",
+    "confirmDeactivate": "Deactivate {{count}} selected accounts?",
+    "result": "{{ok}} done, {{failed}} failed."
+  },
   "admin": {
     "userManagement": "User Management",
     "userManagementDesc": "Create and manage platform users",

@@ -823,6 +823,17 @@
     "registerAs": "Registrarse como {{type}}",
     "alreadyHaveAccount": "¿Ya tienes cuenta? Iniciar sesión"
   },
+  "bulk": {
+    "selected": "{{count}} seleccionadas",
+    "selectAll": "Seleccionar todo ({{count}})",
+    "deselectAll": "Deseleccionar todo",
+    "activate": "Activar seleccionadas",
+    "deactivate": "Desactivar seleccionadas",
+    "delete": "Eliminar seleccionadas",
+    "confirmDelete": "¿Eliminar {{count}} cuentas seleccionadas de forma permanente? No se puede deshacer.",
+    "confirmDeactivate": "¿Desactivar {{count}} cuentas seleccionadas?",
+    "result": "{{ok}} hechas, {{failed}} con error."
+  },
   "admin": {
     "userManagement": "Gestión de usuarios",
     "userManagementDesc": "Crear y gestionar usuarios de la plataforma",
