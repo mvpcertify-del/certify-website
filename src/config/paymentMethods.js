@@ -102,7 +102,7 @@ export const BANK_TRANSFER_DETAILS = {
   accountNumber: '00000045656216034',
   ifsc: 'SBIN0000489',
   micr: '400002094',
-  address: 'Shop No 2, Classic CHSL, Shams Masjid Road, Naya Nagar, Mira Road East, 401107, India',
+  address: 'Shop No 2, Classic CHSL, Shams Masjid Road, Naya Nagar, Mira Road East, Mumbai, 401107, India',
   currency: 'USD',
 };
 
