@@ -241,6 +241,7 @@ export default function AdminUsers() {
   };
 
   const columns = [
+    { key: 'party_code', label: t('admin.partyCode'), render: (val) => (val ? <code dir="ltr">{val}</code> : '—') },
     { key: 'full_name', label: t('admin.name'), render: (val) => val || '—' },
     { key: 'email', label: t('auth.email') },
     { key: 'role', label: t('admin.systemRole'), render: (val, row) => {

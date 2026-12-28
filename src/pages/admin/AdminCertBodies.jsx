@@ -7,6 +7,7 @@ export default function AdminCertBodies() {
   const { t } = useTranslation();
 
   const columns = [
+    { key: 'party_code', label: t('admin.partyCode'), render: (val) => (val ? <code dir="ltr">{val}</code> : '—') },
     { key: 'full_name', label: t('admin.name'), render: (val) => val || '—' },
     { key: 'email', label: t('auth.email') },
     { key: 'country', label: t('admin.country'), render: (val) => val || '—' },

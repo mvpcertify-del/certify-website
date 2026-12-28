@@ -65,7 +65,7 @@ export const SECTIONS = {
   providers: {
     table: 'crm_providers', title: 'Certification Bodies, Auditors & Providers', one: 'Provider', req: ['type', 'name'], ops: true,
     filter: ['type', PROVIDER_TYPES],
-    cols: ['name', 'type', 'country', 'standards', 'accreditation_body', 'verification_status'],
+    cols: ['party_code', 'name', 'type', 'country', 'standards', 'accreditation_body', 'verification_status'],
     fields: [
       ['type', 'Type', 'select', PROVIDER_TYPES], ['name', 'Name'], ['contact_person', 'Contact person'], ['email', 'Email', 'email'],
       ['phone', 'Phone'], ['website', 'Website', 'url'], ['country', 'Country'], ['city', 'City'], ['standards', 'ISO standards'],

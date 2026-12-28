@@ -428,12 +428,15 @@ export default function Dashboard() {
       <div className="page-header">
         <div>
           <h1 className="page-title">{t('dashboard.title')}</h1>
-          <p className="page-subtitle">{isClient ? t('dashboard.manageApplications') : t('dashboard.platformOverview')}</p>
+          <p className="page-subtitle">{isClient ? t('dashboard.manageApplications') : t('dashboard.platformOverview')}{user?.party_code && <> · {t('admin.partyCode')}: <code dir="ltr">{user.party_code}</code></>}</p>
         </div>
       </div>
 
       {isClient ? (
         <div className="dashboard__client-layout">
+          {/* The new visual dashboard, on for every client (client, 12 Dec), at the very top of the page
+              (client, 28 Dec: "position the dashboards to the top"). */}
+          <DepartmentInsights slug="client" ownerId={user.id} />
           {/* The client's dashboard is a purchase-and-tracking flow, not a
               stats board, so the boxes sit ABOVE it as navigation rather than
               replacing it — the client asked for the box format as the
@@ -449,8 +452,6 @@ export default function Dashboard() {
           />
           {/* Country Licensed Partners see their country's figures here (14 Dec). */}
           <PartnerPanel />
-          {/* The new visual dashboard, on for every client (client, 12 Dec). */}
-          <DepartmentInsights slug="client" ownerId={user.id} />
           {!fetchingApps && registeredApplications.length === 0 && seeksCertification ? (
             <div className="dashboard__empty-state" style={{ textAlign: 'center', padding: '40px', background: 'var(--surface-color)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)' }}>
               {gapScore == null ? (

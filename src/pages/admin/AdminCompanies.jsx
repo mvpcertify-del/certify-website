@@ -173,6 +173,7 @@ export default function AdminCompanies() {
   };
 
   const columns = [
+    { key: 'party_code', label: t('admin.partyCode'), render: (val) => (val ? <code dir="ltr">{val}</code> : '—') },
     { key: 'company_name', label: t('admin.companyName'), render: (val) => val || '—' },
     { key: 'full_name', label: t('admin.contactPerson'), render: (val) => val || '—' },
     { key: 'email', label: t('auth.email') },

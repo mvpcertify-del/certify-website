@@ -853,6 +853,7 @@
     "loadingCertBodies": "正在加载认证机构…",
     "noCertBodiesFound": "未找到认证机构。",
     "organization": "组织",
+    "partyCode": "编号",
     "companiesTitle": "客户",
     "companiesFound": "找到 {{count}} 个客户",
     "addClient": "添加客户",

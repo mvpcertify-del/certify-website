@@ -66,6 +66,7 @@ export default function AdminAuditors() {
   // auditor, so every row carried the same badge. The space goes to the
   // qualification columns the client asked to see.
   const columns = [
+    { key: 'party_code', label: t('admin.partyCode'), render: (val) => (val ? <code dir="ltr">{val}</code> : '—') },
     {
       key: 'full_name',
       label: t('admin.name'),

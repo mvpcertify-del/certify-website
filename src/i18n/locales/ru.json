@@ -853,6 +853,7 @@
     "loadingCertBodies": "Загрузка органов по сертификации...",
     "noCertBodiesFound": "Органов по сертификации не найдено.",
     "organization": "Организация",
+    "partyCode": "ID-код",
     "companiesTitle": "Клиенты",
     "companiesFound": "Найдено клиентов: {{count}}",
     "addClient": "Добавить клиента",

@@ -884,6 +884,7 @@
     "loadingCertBodies": "جاري تحميل جهات الاعتماد...",
     "noCertBodiesFound": "لم يتم العثور على جهات اعتماد.",
     "organization": "المنظمة",
+    "partyCode": "رمز الهوية",
     "companiesTitle": "العملاء",
     "companiesFound": "تم العثور على {{count}} عميل",
     "addClient": "إضافة عميل",

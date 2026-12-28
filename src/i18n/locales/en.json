@@ -894,6 +894,7 @@
     "loadingCertBodies": "Loading certification bodies...",
     "noCertBodiesFound": "No certification bodies found.",
     "organization": "Organization",
+    "partyCode": "ID code",
     "companiesTitle": "Clients",
     "companiesFound": "{{count}} client(s) found",
     "addClient": "Add Client",

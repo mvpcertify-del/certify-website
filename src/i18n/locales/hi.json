@@ -853,6 +853,7 @@
     "loadingCertBodies": "प्रमाणन निकाय लोड हो रहे हैं...",
     "noCertBodiesFound": "कोई प्रमाणन निकाय नहीं मिला।",
     "organization": "संगठन",
+    "partyCode": "आईडी कोड",
     "companiesTitle": "क्लाइंट",
     "companiesFound": "{{count}} क्लाइंट मिले",
     "addClient": "ग्राहक जोड़ें",

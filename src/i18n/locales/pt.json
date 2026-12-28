@@ -853,6 +853,7 @@
     "loadingCertBodies": "Carregando organismos de certificação...",
     "noCertBodiesFound": "Nenhum organismo de certificação encontrado.",
     "organization": "Organização",
+    "partyCode": "Código ID",
     "companiesTitle": "Clientes",
     "companiesFound": "{{count}} cliente(s) encontrado(s)",
     "addClient": "Adicionar Cliente",

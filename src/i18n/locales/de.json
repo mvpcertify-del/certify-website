@@ -853,6 +853,7 @@
     "loadingCertBodies": "Zertifizierungsstellen werden geladen...",
     "noCertBodiesFound": "Keine Zertifizierungsstellen gefunden.",
     "organization": "Organisation",
+    "partyCode": "ID-Code",
     "companiesTitle": "Kunden",
     "companiesFound": "{{count}} Kunde(n) gefunden",
     "addClient": "Kunden hinzufügen",

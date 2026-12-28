@@ -219,7 +219,7 @@ function CrmList({ name, cfg, user }) {
   useEffect(() => { load(); }, [load]);
 
   const accountName = useMemo(() => new Map(accounts.map((a) => [a.id, a.name])), [accounts]);
-  const label = (k) => cfg.fields.find((f) => f[0] === k)?.[1] || pretty(k);
+  const label = (k) => (k === 'party_code' ? 'ID code' : cfg.fields.find((f) => f[0] === k)?.[1] || pretty(k));
   const show = (row, k) => {
     if (k === 'account_id') return accountName.get(row[k]) || '—';
     if (k === 'user_id') return people.find((p) => p.id === row[k])?.name || '—';
