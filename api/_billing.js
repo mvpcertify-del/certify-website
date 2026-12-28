@@ -156,6 +156,20 @@ async function nextNumber(supabaseAdmin, { sequence, prefix, kind }) {
   return `${prefix}/${kind}/${year}/${String(n).padStart(4, '0')}`;
 }
 
+// Same rule as receipt_voucher_type() in supabase/phase72_document_numbers.sql.
+export function receiptVoucherType(method) {
+  const m = String(method || '').toLowerCase();
+  if (/(card|credit|debit|visa|master|whop|stripe)/.test(m)) return 'RVC';
+  if (/(bank|transfer|wire|swift|neft|imps|rtgs|cheque|check)/.test(m)) return 'RVB';
+  if (/cash/.test(m)) return 'RVH';
+  return 'RVO';
+}
+
+async function nextReceiptVoucherNumber(supabaseAdmin, method) {
+  const { data, error } = await supabaseAdmin.rpc('next_doc_number', { p_type: receiptVoucherType(method) });
+  return !error && data ? String(data) : null;
+}
+
 // ----------------------------------------------------------------------------
 // PDF drawing helpers
 // ----------------------------------------------------------------------------
@@ -760,7 +774,10 @@ export async function issueReceipt(supabaseAdmin, input, caller) {
     invoice = data;
   }
 
+  // Receipt Voucher number by how it was paid: RVB bank, RVC credit/debit card, RVH cash, RVO other
+  // (phase72). Falls back to the old running number until that migration has been applied.
   const number = number0
+    || await nextReceiptVoucherNumber(supabaseAdmin, paymentMethod)
     || await nextNumber(supabaseAdmin, { sequence: 'receipt_number_seq', prefix: org.invoice_prefix || 'CCX', kind: 'RCP' });
 
   const row = {

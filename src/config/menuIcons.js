@@ -63,6 +63,7 @@ const BY_PATH = {
   '/support/status': Activity,
   '/finance/chart-of-accounts': ScrollText,
   '/finance/journals': BookOpen,
+  '/finance/documents': FileText,
   '/finance/statements': FileText,
   '/finance/payments': Receipt,
   '/finance/treasury': Wallet,

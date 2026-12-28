@@ -56,6 +56,7 @@ const MicroBudget = lazy(() => import('./pages/micro/MicroBudget'));
 const AdminMicroOffers = lazy(() => import('./pages/admin/AdminMicroOffers'));
 const AdminChartOfAccounts = lazy(() => import('./pages/admin/AdminChartOfAccounts'));
 const AdminJournals = lazy(() => import('./pages/admin/AdminJournals'));
+const DocumentRegister = lazy(() => import('./pages/admin/DocumentRegister'));
 const FinancialStatements = lazy(() => import('./pages/finance/FinancialStatements'));
 const SystemGuide = lazy(() => import('./pages/support/SystemGuide'));
 const QmsOverview = lazy(() => import('./pages/qms/QmsOverview'));
@@ -576,6 +577,11 @@ function AppRoutes() {
             <Route path="/finance/journals" element={
               <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
                 <AdminJournals />
+              </ProtectedRoute>
+            } />
+            <Route path="/finance/documents" element={
+              <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
+                <DocumentRegister />
               </ProtectedRoute>
             } />
             <Route path="/support/docs" element={
