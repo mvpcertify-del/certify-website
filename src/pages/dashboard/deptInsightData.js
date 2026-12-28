@@ -232,3 +232,175 @@ export const DEPARTMENT_INSIGHTS = {
     },
   },
 };
+
+// ---------------------------------------------------------------------------
+// Client, 28 Dec: "Activate the dashboard for all Departments / Modules. If multiple dashboards are
+// required in the same dashboard, you can activate as well."
+//  - Sales gets its own dashboard (it was the only department without one).
+//  - The two CRM modules get a dashboard on their module page: Sales CRM and Operations SRM.
+//  - A dashboard can carry more panels (`extras`): each is a small dashboard of its own, shown under the
+//    main one with its own heading. Same rules as above: every number is counted from existing records.
+// ---------------------------------------------------------------------------
+const PAID = ['paid', 'verified'];
+const OPEN_STAGES = ['qualification', 'needs_analysis', 'proposal', 'negotiation'];
+
+DEPARTMENT_INSIGHTS.sales = {
+  sources: {
+    orders: ['applications', 'status,payment_status,payment_method,total_amount,created_at'],
+    opps: ['crm_opportunities', 'stage,value,created_at'],
+    offers: ['micro_offer_requests', 'status,created_at'],
+  },
+  build: (d, today) => {
+    const paid = d.orders.filter((o) => PAID.includes(o.payment_status));
+    const open = d.opps.filter((o) => OPEN_STAGES.includes(o.stage));
+    return {
+      tiles: [
+        { label: 'Orders', value: d.orders.length, to: '/admin/applications', tone: 'a' },
+        { label: 'Revenue (paid)', value: money(paid.reduce((s, o) => s + Number(o.total_amount || 0), 0)), hint: `${paid.length} paid orders`, to: '/admin/sales', tone: 'b' },
+        { label: 'Awaiting payment', value: d.orders.filter((o) => ['awaiting_verification', 'pending', 'unpaid'].includes(o.payment_status)).length, hint: 'bank transfers to verify', to: '/admin/applications', tone: 'c' },
+        { label: 'Open pipeline', value: money(open.reduce((s, o) => s + Number(o.value || 0), 0)), hint: `${open.length} opportunities`, to: '/crm/opportunities', tone: 'd' },
+      ],
+      area: { title: 'Orders, last 6 months', points: perMonth(d.orders, today), to: '/admin/applications' },
+      gauge: ratio('Orders paid', paid.length, d.orders.length, 'of all orders', '/admin/sales'),
+      bars: { title: 'New orders, last 7 days', points: perDay(d.orders, today), to: '/admin/applications' },
+      ranks: [
+        { title: 'Orders by payment status', rows: rankBy(d.orders, 'payment_status', '/admin/applications'), to: '/admin/applications' },
+        { title: 'Orders by payment method', rows: rankBy(d.orders, 'payment_method', '/admin/applications'), to: '/admin/applications' },
+        { title: 'Micro offers by status', rows: rankBy(d.offers, 'status', '/admin/micro-offers'), to: '/admin/micro-offers' },
+      ],
+    };
+  },
+};
+
+// The CRM pipeline as a second dashboard under Sales, and the Sales CRM module's own dashboard.
+const crmPipeline = {
+  title: 'Sales pipeline (CRM)',
+  sources: {
+    leads: ['crm_leads', 'status,source,country,created_at'],
+    opps: ['crm_opportunities', 'stage,value,created_at'],
+    accounts: ['crm_accounts', 'created_at,country'],
+    acts: ['crm_activities', 'status,type,created_at'],
+  },
+  build: (d, today) => {
+    const open = d.opps.filter((o) => OPEN_STAGES.includes(o.stage));
+    return {
+      tiles: [
+        { label: 'Leads', value: d.leads.length, to: '/crm/leads', tone: 'a' },
+        { label: 'Companies / accounts', value: d.accounts.length, to: '/crm/accounts', tone: 'b' },
+        { label: 'Open opportunities', value: open.length, hint: money(open.reduce((s, o) => s + Number(o.value || 0), 0)), to: '/crm/opportunities', tone: 'c' },
+        { label: 'Open follow-ups', value: d.acts.filter((a) => a.status === 'open').length, to: '/crm/activities?status=open', tone: 'd' },
+      ],
+      area: { title: 'New leads, last 6 months', points: perMonth(d.leads, today), to: '/crm/leads' },
+      gauge: ratio('Opportunities won', d.opps.filter((o) => o.stage === 'won').length, d.opps.length, 'of all opportunities', '/crm/opportunities'),
+      bars: { title: 'New leads, last 7 days', points: perDay(d.leads, today), to: '/crm/leads' },
+      ranks: [
+        { title: 'Leads by status', rows: rankBy(d.leads, 'status', '/crm/leads'), to: '/crm/leads' },
+        { title: 'Opportunities by stage', rows: rankBy(d.opps, 'stage', '/crm/opportunities'), to: '/crm/opportunities' },
+        { title: 'Leads by source', rows: rankBy(d.leads, 'source', '/crm/leads'), to: '/crm/leads' },
+      ],
+    };
+  },
+};
+DEPARTMENT_INSIGHTS['sales-crm'] = crmPipeline;
+DEPARTMENT_INSIGHTS.sales.extras = [crmPipeline];
+
+// Operations SRM (suppliers and providers: Certification Bodies, auditors, consultants, trainers, inspectors).
+const srmProviders = {
+  title: 'Operations SRM: providers',
+  sources: {
+    providers: ['crm_providers', 'type,verification_status,country,created_at'],
+    cbs: ['certification_bodies', 'status,country,created_at'],
+    pros: ['profiles', 'role,approval_status,created_at', null, ['auditor', 'certification_body']],
+  },
+  build: (d, today) => ({
+    tiles: [
+      { label: 'Providers', value: d.providers.length, to: '/crm/providers', tone: 'a' },
+      { label: 'Awaiting verification', value: d.providers.filter((p) => p.verification_status === 'pending').length, to: '/crm/providers', tone: 'c' },
+      { label: 'Certification Bodies', value: d.cbs.length, to: '/admin/cert-bodies', tone: 'b' },
+      { label: 'Auditors', value: d.pros.filter((p) => p.role === 'auditor').length, to: '/admin/auditors', tone: 'd' },
+    ],
+    area: { title: 'Providers added, last 6 months', points: perMonth(d.providers, today), to: '/crm/providers' },
+    gauge: ratio('Providers verified', d.providers.filter((p) => p.verification_status === 'approved').length, d.providers.length, 'of all providers', '/crm/providers'),
+    bars: { title: 'Providers added, last 7 days', points: perDay(d.providers, today), to: '/crm/providers' },
+    ranks: [
+      { title: 'Providers by type', rows: rankBy(d.providers, 'type', '/crm/providers'), to: '/crm/providers' },
+      { title: 'Providers by country', rows: rankBy(d.providers, 'country', '/crm/providers'), to: '/crm/providers' },
+      { title: 'Verification status', rows: rankBy(d.providers, 'verification_status', '/crm/providers'), to: '/crm/providers' },
+    ],
+  }),
+};
+DEPARTMENT_INSIGHTS['operations-srm'] = srmProviders;
+DEPARTMENT_INSIGHTS.operations.extras = [srmProviders];
+
+// Marketing: the AI agents (Lora, Monica) as a second dashboard.
+DEPARTMENT_INSIGHTS.marketing.extras = [{
+  title: 'AI agents: Lora and Monica',
+  sources: {
+    tasks: ['agent_tasks', 'agent,status,created_at'],
+    content: ['agent_content', 'channel,status,created_at'],
+    runs: ['agent_runs', 'agent,created_at'],
+  },
+  build: (d, today) => {
+    const mk = d.tasks.filter((t) => t.agent !== 'tech');
+    return {
+      tiles: [
+        { label: 'Agent tasks', value: mk.length, to: '/agents/lora', tone: 'a' },
+        { label: 'Drafts to approve', value: d.content.filter((c) => c.status === 'pending_ceo').length, hint: 'waiting for the CEO', to: '/agents/monica', tone: 'c' },
+        { label: 'Posted', value: d.content.filter((c) => c.status === 'posted').length, to: '/agents/monica', tone: 'b' },
+        { label: 'Agent runs', value: d.runs.length, to: '/agents/lora', tone: 'd' },
+      ],
+      area: { title: 'Content drafted, last 6 months', points: perMonth(d.content, today), to: '/agents/monica' },
+      gauge: ratio('Tasks done', mk.filter((t) => t.status === 'done').length, mk.length, 'of all agent tasks', '/agents/lora'),
+      bars: { title: 'Agent runs, last 7 days', points: perDay(d.runs, today), to: '/agents/lora' },
+      ranks: [
+        { title: 'Content by status', rows: rankBy(d.content, 'status', '/agents/monica'), to: '/agents/monica' },
+        { title: 'Content by channel', rows: rankBy(d.content, 'channel', '/agents/monica'), to: '/agents/monica' },
+        { title: 'Tasks by status', rows: rankBy(mk, 'status', '/agents/lora'), to: '/agents/lora' },
+      ],
+    };
+  },
+}];
+
+// Administration: platform health (errors found by the technical agent).
+DEPARTMENT_INSIGHTS.administration.extras = [{
+  title: 'Platform health',
+  sources: { logs: ['error_logs', 'level,status,first_seen,occurrences'] },
+  build: (d, today) => {
+    const logs = d.logs.map((l) => ({ ...l, created_at: l.first_seen }));
+    const open = logs.filter((l) => l.status === 'open');
+    return {
+      tiles: [
+        { label: 'Open problems', value: open.length, to: '/admin/error-log', tone: 'c' },
+        { label: 'Critical', value: open.filter((l) => l.level === 'critical').length, to: '/admin/error-log', tone: 'd' },
+        { label: 'Resolved', value: logs.filter((l) => l.status === 'resolved').length, to: '/admin/error-log', tone: 'b' },
+        { label: 'All problems logged', value: logs.length, to: '/admin/error-log', tone: 'a' },
+      ],
+      area: { title: 'Problems found, last 6 months', points: perMonth(logs, today), to: '/admin/error-log' },
+      gauge: ratio('Problems resolved', logs.filter((l) => l.status === 'resolved').length, logs.length, 'of all problems', '/admin/error-log'),
+      bars: { title: 'New problems, last 7 days', points: perDay(logs, today), to: '/admin/error-log' },
+      ranks: [
+        { title: 'Open problems by level', rows: rankBy(open, 'level', '/admin/error-log'), to: '/admin/error-log' },
+        { title: 'Problems by status', rows: rankBy(logs, 'status', '/admin/error-log'), to: '/admin/error-log' },
+        { title: 'Problems by level', rows: rankBy(logs, 'level', '/admin/error-log'), to: '/admin/error-log' },
+      ],
+    };
+  },
+}];
+
+// Finance: partner sales and commission as a second dashboard.
+DEPARTMENT_INSIGHTS.finance.extras = [{
+  title: 'Partner sales and commission',
+  sources: { sales: ['partner_sales', 'amount,status,created_at'] },
+  build: (d, today) => ({
+    tiles: [
+      { label: 'Partner sales', value: d.sales.length, to: '/partner-sales', tone: 'a' },
+      { label: 'Amount due', value: money(d.sales.filter((s) => s.status === 'due').reduce((n, s) => n + Number(s.amount || 0), 0)), to: '/partner-sales', tone: 'c' },
+      { label: 'Transferred', value: money(d.sales.filter((s) => s.status === 'transferred').reduce((n, s) => n + Number(s.amount || 0), 0)), to: '/partner-sales', tone: 'd' },
+      { label: 'Confirmed received', value: money(d.sales.filter((s) => s.status === 'confirmed').reduce((n, s) => n + Number(s.amount || 0), 0)), to: '/partner-sales', tone: 'b' },
+    ],
+    area: { title: 'Partner sales, last 6 months ($)', points: perMonth(d.sales, today, 'amount'), to: '/partner-sales' },
+    gauge: ratio('Confirmed received', d.sales.filter((s) => s.status === 'confirmed').length, d.sales.length, 'of partner sales', '/partner-sales'),
+    bars: { title: 'Partner sales, last 7 days', points: perDay(d.sales, today), to: '/partner-sales' },
+    ranks: [{ title: 'Partner sales by status', rows: rankBy(d.sales, 'status', '/partner-sales'), to: '/partner-sales' }],
+  }),
+}];

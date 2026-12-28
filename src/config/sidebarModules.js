@@ -387,6 +387,7 @@ export const ZONES = [
         id: 'sales_crm',
         label: 'Sales CRM',
         icon: Briefcase,
+        path: '/module/sales-crm',
         items: [
           { id: 'scrm_dashboard', label: 'CRM Dashboard', path: '/crm' },
           { id: 'scrm_leads', label: 'Leads', path: '/crm/leads' },
@@ -409,6 +410,7 @@ export const ZONES = [
         id: 'operations_crm',
         label: 'Operations SRM',
         icon: Shield,
+        path: '/module/operations-srm',
         items: [
           { id: 'ocrm_providers', label: 'Provider CRM', path: '/crm/providers' },
           { id: 'ocrm_registrations', label: 'Registrations', path: '/admin/registrations' },

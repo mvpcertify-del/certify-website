@@ -140,6 +140,7 @@ const BlogCategories = lazy(() => import('./pages/blog/BlogCategories'));
 const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'));
 const MainDashboard = lazy(() => import('./pages/dashboard/MainDashboard'));
 const DepartmentPage = lazy(() => import('./pages/dashboard/DepartmentPage'));
+const ModulePage = lazy(() => import('./pages/dashboard/ModulePage'));
 const Sales = lazy(() => import('./pages/admin/Sales'));
 const Settings = lazy(() => import('./pages/settings/Settings'));
 const Notifications = lazy(() => import('./pages/notifications/Notifications'));
@@ -279,6 +280,13 @@ function AppRoutes() {
             <Route path="/department/:slug" element={
               <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
                 <DepartmentPage />
+              </ProtectedRoute>
+            } />
+
+            {/* Landing page of a non-department module (Sales CRM, Operations SRM): dashboard + its pages. */}
+            <Route path="/module/:slug" element={
+              <ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
+                <ModulePage />
               </ProtectedRoute>
             } />
 

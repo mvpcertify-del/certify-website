@@ -38,10 +38,8 @@ function ServicesPanel({ services }) {
   );
 }
 
-// The "easy to see" dashboard at the top of a department page. Everything that was on the
-// page before is still below it. Reads straight from Supabase under the Super Admin's access.
-export default function DepartmentInsights({ slug, ownerId }) {
-  const config = DEPARTMENT_INSIGHTS[slug];
+// One dashboard: the tables it reads, counted into tiles and cards.
+function InsightPanel({ config, ownerId, heading }) {
   const [view, setView] = useState(null);
 
   useEffect(() => {
@@ -69,12 +67,12 @@ export default function DepartmentInsights({ slug, ownerId }) {
     return () => { live = false; };
   }, [config, ownerId]);
 
-  if (!config) return null;
-  if (!view) return <p>Loading dashboard…</p>;
+  if (!view) return <p>Loading {heading || 'dashboard'}…</p>;
   const { tiles, area, gauge, bars, ranks, failed, services } = view;
 
   return (
-    <section aria-label="Dashboard" style={{ marginBottom: 28 }}>
+    <section aria-label={heading || 'Dashboard'} style={{ marginBottom: 28 }}>
+      {heading && <h2 style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-secondary, #6b7280)', margin: '0 0 10px' }}>{heading}</h2>}
       <Tiles tiles={tiles} />
       {services && <ServicesPanel services={services} />}
       <div className="ins">
@@ -85,5 +83,19 @@ export default function DepartmentInsights({ slug, ownerId }) {
       </div>
       {failed.length > 0 && <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>Some figures could not be read ({failed.join(', ')}) and are shown as empty.</p>}
     </section>
+  );
+}
+
+// The "easy to see" dashboard at the top of a department or module page. A dashboard can carry more
+// dashboards of its own (`extras`), each under its own heading. Everything that was on the page before
+// is still below. Reads straight from Supabase under the Super Admin's access.
+export default function DepartmentInsights({ slug, ownerId }) {
+  const config = DEPARTMENT_INSIGHTS[slug];
+  if (!config) return null;
+  return (
+    <>
+      <InsightPanel config={config} ownerId={ownerId} />
+      {(config.extras || []).map((x) => <InsightPanel key={x.title} config={x} ownerId={ownerId} heading={x.title} />)}
+    </>
   );
 }
