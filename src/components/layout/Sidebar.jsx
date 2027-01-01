@@ -142,6 +142,7 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
     // no assigned_auditor_id or assigned_cb_id filter, so sending an auditor
     // there would show them every client's order in every country.
     { path: '/auditor/dashboard', labelKey: 'nav.myAudits', icon: ClipboardCheck, kind: KIND_CREATE, permissions: [PERMISSIONS.SUBMIT_AUDIT_REPORT], allowedRoles: [ROLES.AUDITOR] },
+    { path: '/auditor/client-reviews', labelKey: 'nav.sharedAudits', icon: ClipboardCheck, kind: KIND_VIEW, permissions: [PERMISSIONS.SUBMIT_AUDIT_REPORT], allowedRoles: [ROLES.AUDITOR] },
     { path: '/cert-body/dashboard', labelKey: 'nav.myReviews', icon: ShieldCheck, kind: KIND_CREATE, permissions: [PERMISSIONS.REVIEW_AUDIT_REPORTS], allowedRoles: [ROLES.CERTIFICATION_BODY] },
     { path: '/admin/applications', labelKey: 'nav.applications', icon: FileCheck2, kind: adminCreates, permissions: [PERMISSIONS.VIEW_ALL_CERTIFICATIONS] },
     { path: '/admin/companies', labelKey: 'nav.companies', icon: Building2, kind: adminCreates, permissions: [PERMISSIONS.VIEW_COMPANIES] },
