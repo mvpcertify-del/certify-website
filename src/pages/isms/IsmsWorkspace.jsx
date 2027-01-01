@@ -3,14 +3,15 @@ import { supabase } from '../../lib/supabase';
 import { Button } from '../../components/ui/FormElements';
 import '../agents/Agents.css';
 
-// The only screen the contracted ISMS developer can open (boss, 13 Dec). She builds the
-// ISO/IEC 27001 internal audit system on its own; here she reads the brief and logs progress,
-// which the Super Admin can follow at any time.
+// Requested ISMS scope from the client email. The Super Admin can follow build progress here;
+// deployment and pilot acceptance remain separate from this progress log.
 const SCOPE = [
-  'ISO/IEC 27001 ISMS internal audit system that a client company sets up for itself.',
-  'Monitoring 24 hours a day, 365 days a year, for non-conformities.',
-  'Management is notified on the Certify.cx™ dashboard and by email.',
-  'Built as a stand-alone system first. Integration with QMS and ERP comes after testing.',
+  'Objective: Build a stand-alone ISO/IEC 27001:2022 ISMS and internal-audit system that Certify.cx™ can set up for each client company.',
+  'Client enablement: Provide the system with its policies, procedures and operations manual for clients that do not have the resources to establish them.',
+  'Core workflow: Support risk assessment, a tailored Statement of Applicability (SoA) and risk-treatment plan, control evidence, nonconformities and corrective actions through closure verification.',
+  'Audit readiness: Generate internal-audit reports and provide third-party auditors with read-only review of the SoA, reports, evidence packages, and open or closed nonconformities.',
+  'Monitoring: Check continuously for overdue corrective actions, missing evidence and missed audits; notify management in the dashboard and by email.',
+  'Integration: Build standalone first, with an integration-ready design for ISO 9001, ISO 14001, SOC 2 and other systems or standards.',
 ];
 
 export default function IsmsWorkspace() {
