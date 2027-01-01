@@ -365,6 +365,11 @@ function AppRoutes() {
                 <Dashboard />
               </ProtectedRoute>
             } />
+            <Route path="/auditor/client-reviews" element={
+              <ProtectedRoute allowedRoles={[ROLES.AUDITOR]}>
+                <InternalAudits />
+              </ProtectedRoute>
+            } />
             <Route path="/cert-body/dashboard" element={
               <ProtectedRoute allowedRoles={[ROLES.CERTIFICATION_BODY]}>
                 <Dashboard />
